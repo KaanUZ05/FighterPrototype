@@ -207,6 +207,12 @@ FBox2D AFighterCharacter::GetHurtBox() const
 	return FightBoxes::Hurt(GetActorLocation(), SharedStats->CapsuleRadius, HalfHeight);
 }
 
+FBox2D AFighterCharacter::GetPushBox() const
+{
+	const UCapsuleComponent* Capsule = GetCapsuleComponent();
+	return FightBoxes::Hurt(Capsule->GetComponentLocation(), Capsule->GetScaledCapsuleRadius(), Capsule->GetScaledCapsuleHalfHeight());
+}
+
 FBox2D AFighterCharacter::GetAttackBox() const
 {
 	const FFightNormalMove* Move = SharedNormals ? SharedNormals->FindMove(GetLastNormal()) : nullptr;
@@ -312,6 +318,17 @@ FString AFighterCharacter::GetCombatInputDebug() const
 {
 	const FFightInputSnapshot& Input = CombatInput.GetSnapshot();
 	FString Debug = FString::Printf(TEXT("%s %s held=0x%x"), *FighterSlot.ToString(), GetDirectionName(Input.Direction), Input.Held);
+	if (Input.Held != 0)
+	{
+		for (EFightButton Button : { EFightButton::Jump, EFightButton::Crouch, EFightButton::LightPunch,
+			EFightButton::HeavyPunch, EFightButton::LightKick, EFightButton::HeavyKick })
+		{
+			if (Input.IsHeld(Button))
+			{
+				Debug += FString::Printf(TEXT(" [%s]"), GetButtonName(Button));
+			}
+		}
+	}
 	for (const FFightBufferedEdge& Command : CombatInput.GetBuffered())
 	{
 		Debug += FString::Printf(TEXT(" %s%s@%lld:%s%s"), GetButtonName(Command.Edge.Button),

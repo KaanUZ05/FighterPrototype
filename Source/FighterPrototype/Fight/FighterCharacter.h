@@ -27,6 +27,7 @@ public:
 	void SampleCombatInput(int64 Frame);
 	void StepCombat(int64 Frame);
 	FBox2D GetHurtBox() const;
+	FBox2D GetPushBox() const;
 	FBox2D GetAttackBox() const;
 	TOptional<FFightContact> TryContact(const AFighterCharacter& Defender, int64 Frame);
 	TOptional<FFightImpact> ReceiveContact(const AFighterCharacter& Attacker, const FFightContact& Contact);

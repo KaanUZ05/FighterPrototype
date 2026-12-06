@@ -21,13 +21,20 @@ namespace
 	const FName RightBoundTag(TEXT("FightStageRightBound"));
 
 #if !(UE_BUILD_SHIPPING || UE_BUILD_TEST)
-	FAutoConsoleCommandWithWorld CombatDebugCommand(
-		TEXT("Fight.CombatDebug"), TEXT("Show the logical combat frame in the greybox"),
-		FConsoleCommandWithWorldDelegate::CreateLambda([](UWorld* World)
+	FAutoConsoleCommandWithWorldAndArgs CombatDebugCommand(
+		TEXT("Fight.CombatDebug"), TEXT("Fight.CombatDebug 1 shows combat state and boxes. Use 0 to hide them."),
+		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
 		{
 			if (AFightGameMode* Mode = World ? World->GetAuthGameMode<AFightGameMode>() : nullptr)
 			{
-				Mode->SetCombatDebugEnabled(true);
+				if (Args.IsEmpty() || (Args.Num() == 1 && Args[0] == TEXT("1")))
+				{
+					Mode->SetCombatDebugEnabled(true);
+				}
+				else if (Args.Num() == 1 && Args[0] == TEXT("0"))
+				{
+					Mode->SetCombatDebugEnabled(false);
+				}
 			}
 		}));
 
@@ -271,16 +278,64 @@ void AFightGameMode::ResolveContacts(int64 Frame)
 	}
 }
 
+void AFightGameMode::SetCombatDebugEnabled(bool bEnabled)
+{
+#if !(UE_BUILD_SHIPPING || UE_BUILD_TEST)
+	bCombatDebug = bEnabled;
+#endif
+}
+
+TArray<FFightDebugBox> AFightGameMode::GetCombatDebugBoxes() const
+{
+	TArray<FFightDebugBox> Boxes;
+#if !(UE_BUILD_SHIPPING || UE_BUILD_TEST)
+	if (bCombatDebug && IsValid(FighterA) && IsValid(FighterB))
+	{
+		Boxes.Reserve(6);
+		for (const AFighterCharacter* Fighter : { FighterA.Get(), FighterB.Get() })
+		{
+			Boxes.Add({ Fighter->GetPushBox(), EFightDebugBoxType::Push });
+			Boxes.Add({ Fighter->GetHurtBox(), EFightDebugBoxType::Hurt });
+			const FBox2D Attack = Fighter->GetAttackBox();
+			if (Attack.bIsValid)
+			{
+				Boxes.Add({ Attack, EFightDebugBoxType::Attack });
+			}
+		}
+	}
+#endif
+	return Boxes;
+}
+
 TArray<FString> AFightGameMode::GetCombatDebugLines() const
 {
 #if !(UE_BUILD_SHIPPING || UE_BUILD_TEST)
 	if (bCombatDebug)
 	{
 		TArray<FString> Lines{ FString::Printf(TEXT("Combat frame %lld%s"), GetCombatFrame(), bCombatPaused ? TEXT(" (paused)") : TEXT("")) };
+		if (GetHitstopRemaining() > 0)
+		{
+			Lines[0] += FString::Printf(TEXT("   Hitstop %d"), GetHitstopRemaining());
+		}
+		Lines.Add(TEXT("Red attack   Cyan hurt   Green push"));
 		if (IsValid(FighterA) && IsValid(FighterB))
 		{
-			Lines.Add(FighterA->GetCombatInputDebug() + TEXT("  ") + FighterA->GetCombatStateDebug());
-			Lines.Add(FighterB->GetCombatInputDebug() + TEXT("  ") + FighterB->GetCombatStateDebug());
+			for (const AFighterCharacter* Fighter : { FighterA.Get(), FighterB.Get() })
+			{
+				Lines.Add(FString::Printf(TEXT("%s   %s  HP %d"), *Fighter->GetCombatInputDebug(),
+					*Fighter->GetCombatStateDebug(), Fighter->GetHealth()));
+			}
+			for (const AFighterCharacter* Fighter : { FighterA.Get(), FighterB.Get() })
+			{
+				const FFightImpact Impact = Fighter->GetLastReceivedImpact();
+				if (Impact.Contact.InstanceId > 0)
+				{
+					const FString Move = StaticEnum<EFightNormal>()->GetNameStringByValue(static_cast<int64>(Impact.Contact.Move));
+					Lines.Add(FString::Printf(TEXT("Frame %lld   %s -> %s   %s #%lld   Damage %d   Stun %d"),
+						Impact.Contact.Frame, *Impact.Attacker.ToString(), *Impact.Defender.ToString(), *Move,
+						Impact.Contact.InstanceId, Impact.Damage, Impact.HitstunFrames));
+				}
+			}
 		}
 		return Lines;
 	}

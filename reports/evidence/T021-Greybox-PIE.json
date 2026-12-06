@@ -1,0 +1,23 @@
+{
+  "world": "/Game/Fight/Maps/UEDPIE_0_Lvl_FightGreybox.Lvl_FightGreybox",
+  "same_paused_frame": 152,
+  "startup_boxes": 4,
+  "active_boxes": 5,
+  "recovery_boxes": 4,
+  "disabled_boxes": 0,
+  "impact_damage_stun_stop_knockback_on": [
+    65,
+    17,
+    4,
+    24.0
+  ],
+  "impact_damage_stun_stop_knockback_off": [
+    65,
+    17,
+    4,
+    24.0
+  ],
+  "boxes_on": "reports/evidence/T021-BoxesOn-PIE.png",
+  "boxes_off": "reports/evidence/T021-BoxesOff-PIE.png",
+  "pie_stopped": true
+}

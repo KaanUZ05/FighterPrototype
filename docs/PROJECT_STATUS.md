@@ -1,6 +1,6 @@
 # PROJECT STATUS — handoff log (update after every task)
 
-**Current engineering stage:** PHASE_02 / T020 verified. Owner requested Phase 02 work after the technical G1 pass.
+**Current engineering stage:** PHASE_02 / T021 verified. G2 technical checks passed. Owner sign-off is pending.
 
 ## Observed evidence from the user's Codex result (2026-11-25)
 
@@ -35,7 +35,7 @@
 ## Still UNVERIFIED
 
 - Physical dual-input local play and gamepad routing
-- Authored attack animation, hitbox contact and damage
+- Authored attack animation
 
 ## Completed task IDs
 
@@ -63,10 +63,12 @@
 
 `T020` — PASS. [32 mirrored normal fixtures](../reports/TASK_020_RESULT.md).
 
+`T021` — PASS. [Combat overlay and technical G2 evidence](../reports/TASK_021_RESULT.md).
+
 ## Blockers
 
-No technical blocker observed. The owner's two-minute G1 playtest remains unverified.
+The owner's two-minute G1 and G2 playtests remain unverified. T022 follows G2 owner approval.
 
-## Next requested task
+## Next task
 
-`T021` — Combat Gym Debug Display G2.
+`T022` — Directional Standing and Crouching Guard.

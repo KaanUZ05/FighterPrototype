@@ -13,6 +13,14 @@ struct FInputKeyEventArgs;
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FFightImpactEvent, const FFightImpact&, Impact);
 
+enum class EFightDebugBoxType : uint8 { Push, Hurt, Attack };
+
+struct FFightDebugBox
+{
+	FBox2D Bounds;
+	EFightDebugBoxType Type;
+};
+
 UCLASS()
 class FIGHTERPROTOTYPE_API AFightGameMode : public AGameModeBase
 {
@@ -36,9 +44,16 @@ public:
 	FFightImpactEvent OnNormalImpact;
 
 	UFUNCTION(BlueprintCallable, Category = "Combat")
-	void SetCombatDebugEnabled(bool bEnabled) { bCombatDebug = bEnabled; }
+	void SetCombatDebugEnabled(bool bEnabled);
+
+	UFUNCTION(BlueprintPure, Category = "Combat")
+	bool IsCombatDebugEnabled() const { return bCombatDebug; }
+
+	UFUNCTION(BlueprintPure, Category = "Combat")
+	int32 GetCombatDebugBoxCount() const { return GetCombatDebugBoxes().Num(); }
 
 	TArray<FString> GetCombatDebugLines() const;
+	TArray<FFightDebugBox> GetCombatDebugBoxes() const;
 
 #if !(UE_BUILD_SHIPPING || UE_BUILD_TEST)
 	bool RunDummyCommand(float Direction, float Duration, bool bJump, bool bCrouch);
