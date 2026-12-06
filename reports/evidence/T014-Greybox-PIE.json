@@ -1,0 +1,10 @@
+{
+  "world": "/Game/Fight/Maps/UEDPIE_0_Lvl_FightGreybox.Lvl_FightGreybox",
+  "start_frame": 142,
+  "pause_frame": 157,
+  "frozen_frame": 157,
+  "resumed_frame": 172,
+  "shared_normals_retained": true,
+  "screenshot": "reports/evidence/T014-Greybox-PIE.png",
+  "pie_stopped": true
+}

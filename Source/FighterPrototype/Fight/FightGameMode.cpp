@@ -11,6 +11,7 @@
 #include "GameFramework/PlayerStart.h"
 #include "HAL/IConsoleManager.h"
 #include "InputKeyEventArgs.h"
+#include "Kismet/GameplayStatics.h"
 
 namespace
 {
@@ -20,6 +21,16 @@ namespace
 	const FName RightBoundTag(TEXT("FightStageRightBound"));
 
 #if !(UE_BUILD_SHIPPING || UE_BUILD_TEST)
+	FAutoConsoleCommandWithWorld CombatDebugCommand(
+		TEXT("Fight.CombatDebug"), TEXT("Show the logical combat frame in the greybox"),
+		FConsoleCommandWithWorldDelegate::CreateLambda([](UWorld* World)
+		{
+			if (AFightGameMode* Mode = World ? World->GetAuthGameMode<AFightGameMode>() : nullptr)
+			{
+				Mode->SetCombatDebugEnabled(true);
+			}
+		}));
+
 	FAutoConsoleCommandWithWorldAndArgs DummyCommand(
 		TEXT("Fight.Dummy"), TEXT("Script FighterB before gamepad use: Fight.Dummy <world X -1..1> <seconds 0..5> [jump|crouch]"),
 		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
@@ -74,6 +85,7 @@ AFightGameMode::AFightGameMode()
 	PlayerControllerClass = AFightPlayerController::StaticClass();
 	PrimaryActorTick.bCanEverTick = true;
 	PrimaryActorTick.bStartWithTickEnabled = false;
+	PrimaryActorTick.bTickEvenWhenPaused = true;
 	PrimaryActorTick.TickGroup = TG_PostPhysics;
 }
 
@@ -183,6 +195,21 @@ void AFightGameMode::StartPlay()
 void AFightGameMode::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
+	const bool bPaused = UGameplayStatics::IsGamePaused(this);
+	if (bCombatPaused != bPaused)
+	{
+		bCombatPaused = bPaused;
+		UE_LOG(LogTemp, Display, TEXT("Fight combat clock %s at frame %lld"), bPaused ? TEXT("paused") : TEXT("resumed"), GetCombatFrame());
+	}
+	const FFightClockTick ClockTick = CombatClock.Advance(DeltaSeconds, bPaused, [](int64) {});
+	if (ClockTick.DroppedFrames > 0.0)
+	{
+		UE_LOG(LogTemp, Display, TEXT("Fight combat clock discarded %.0f overdue steps after its %d-step budget"), ClockTick.DroppedFrames, ClockTick.Steps);
+	}
+	if (bPaused)
+	{
+		return;
+	}
 	UpdateFightView();
 #if !(UE_BUILD_SHIPPING || UE_BUILD_TEST)
 	if (DummyEndsAt > 0.0)
@@ -197,6 +224,17 @@ void AFightGameMode::Tick(float DeltaSeconds)
 		}
 	}
 #endif
+}
+
+TArray<FString> AFightGameMode::GetCombatDebugLines() const
+{
+#if !(UE_BUILD_SHIPPING || UE_BUILD_TEST)
+	if (bCombatDebug)
+	{
+		return { FString::Printf(TEXT("Combat frame %lld%s"), GetCombatFrame(), bCombatPaused ? TEXT(" (paused)") : TEXT("")) };
+	}
+#endif
+	return {};
 }
 
 bool AFightGameMode::RouteGamepadKey(const FInputKeyEventArgs& Event)

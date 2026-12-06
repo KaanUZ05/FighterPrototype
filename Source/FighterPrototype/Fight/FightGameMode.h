@@ -1,5 +1,6 @@
 #pragma once
 
+#include "FightCombatClock.h"
 #include "GameFramework/GameModeBase.h"
 #include "FightGameMode.generated.h"
 
@@ -21,6 +22,14 @@ public:
 	void Tick(float DeltaSeconds) override;
 	void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
 	bool RouteGamepadKey(const FInputKeyEventArgs& Event);
+
+	UFUNCTION(BlueprintPure, Category = "Combat")
+	int64 GetCombatFrame() const { return CombatClock.GetFrame(); }
+
+	UFUNCTION(BlueprintCallable, Category = "Combat")
+	void SetCombatDebugEnabled(bool bEnabled) { bCombatDebug = bEnabled; }
+
+	TArray<FString> GetCombatDebugLines() const;
 
 #if !(UE_BUILD_SHIPPING || UE_BUILD_TEST)
 	bool RunDummyCommand(float Direction, float Duration, bool bJump, bool bCrouch);
@@ -44,6 +53,9 @@ private:
 	TWeakObjectPtr<ULocalPlayer> CreatedSecondPlayer;
 	bool bChangedSplitScreenOverride = false;
 	bool bPreviousSplitScreenOverride = false;
+	FFightCombatClock CombatClock;
+	bool bCombatPaused = false;
+	bool bCombatDebug = false;
 
 #if !(UE_BUILD_SHIPPING || UE_BUILD_TEST)
 	void StopDummyCommand();
