@@ -3,7 +3,7 @@
 #include "CoreMinimal.h"
 
 enum class EFightDirection : uint8 { Neutral, Forward, Back };
-enum class EFightButton : uint8 { Jump, Crouch };
+enum class EFightButton : uint8 { Jump, Crouch, LightPunch, HeavyPunch, LightKick, HeavyKick };
 
 struct FFightButtonEdge
 {
@@ -16,6 +16,7 @@ struct FFightBufferedEdge
 	FFightButtonEdge Edge;
 	int64 Frame;
 	EFightDirection Direction;
+	bool bConsumed = false;
 };
 
 struct FFightInputSnapshot
@@ -58,6 +59,19 @@ public:
 
 	const FFightInputSnapshot& GetSnapshot() const { return Snapshot; }
 	const TArray<FFightBufferedEdge>& GetBuffered() const { return Buffered; }
+
+	TOptional<EFightButton> ConsumeOldestPress(TConstArrayView<EFightButton> Buttons)
+	{
+		for (FFightBufferedEdge& Command : Buffered)
+		{
+			if (!Command.bConsumed && Command.Edge.bPressed && Buttons.Contains(Command.Edge.Button))
+			{
+				Command.bConsumed = true;
+				return Command.Edge.Button;
+			}
+		}
+		return {};
+	}
 
 private:
 	float Horizontal = 0.0f;

@@ -18,11 +18,25 @@ bool FFightCombatStateMachine::TryStartNormal(const FFightNormalMove& Move, int6
 	{
 		return false;
 	}
+	LastNormal = Move.Move;
+	++LastNormalInstanceId;
+	LastNormalStartFrame = Frame;
 	ActiveStartsAt = Frame + Move.StartupFrames;
 	RecoveryStartsAt = ActiveStartsAt + Move.ActiveFrames;
 	EndsAt = RecoveryStartsAt + Move.RecoveryFrames;
 	State = Move.StartupFrames > 0 ? EFightCombatState::NormalStartup : EFightCombatState::NormalActive;
 	return true;
+}
+
+int64 FFightCombatStateMachine::GetNormalPhaseFrame(int64 Frame) const
+{
+	switch (State)
+	{
+	case EFightCombatState::NormalStartup: return Frame - LastNormalStartFrame;
+	case EFightCombatState::NormalActive: return Frame - ActiveStartsAt;
+	case EFightCombatState::NormalRecovery: return Frame - RecoveryStartsAt;
+	default: return -1;
+	}
 }
 
 bool FFightCombatStateMachine::EnterReaction(EFightCombatState Reaction, int64 Frame, int32 Duration)

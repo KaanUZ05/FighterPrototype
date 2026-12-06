@@ -29,6 +29,18 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Combat")
 	EFightCombatState GetCombatState() const { return CombatState.GetState(); }
 
+	UFUNCTION(BlueprintPure, Category = "Combat")
+	EFightNormal GetLastNormal() const { return CombatState.GetLastNormal(); }
+
+	UFUNCTION(BlueprintPure, Category = "Combat")
+	int64 GetLastNormalInstanceId() const { return CombatState.GetLastNormalInstanceId(); }
+
+	UFUNCTION(BlueprintPure, Category = "Combat")
+	int64 GetLastNormalStartFrame() const { return CombatState.GetLastNormalStartFrame(); }
+
+	UFUNCTION(BlueprintPure, Category = "Combat")
+	int64 GetNormalPhaseFrame() const { return CombatState.GetNormalPhaseFrame(CombatInput.GetSnapshot().Frame); }
+
 	FString GetCombatStateDebug() const;
 
 	UFUNCTION(BlueprintPure, Category = "Combat")
@@ -40,6 +52,8 @@ protected:
 	void OnEndCrouch(float HalfHeightAdjust, float ScaledHalfHeightAdjust) override;
 
 private:
+	void TryActivateBufferedNormal(int64 Frame);
+
 	FFightInputBuffer CombatInput;
 	FFightCombatStateMachine CombatState;
 

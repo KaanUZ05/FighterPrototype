@@ -1,0 +1,231 @@
+{
+  "world": "/Game/Fight/Maps/UEDPIE_0_Lvl_FightGreybox.Lvl_FightGreybox",
+  "close_range_center_gap_cm": 78.76497220609765,
+  "mirrored_moves": {
+    "LP": {
+      "bindings": [
+        "J",
+        "Gamepad_FaceButton_Left"
+      ],
+      "instance_ids": [
+        1,
+        1
+      ],
+      "start_frames": [
+        170,
+        170
+      ],
+      "declared_phase_lengths": [
+        5,
+        2,
+        10
+      ],
+      "mirrored_phase_counters_seen": {
+        "startup": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "active": [
+          0,
+          1
+        ],
+        "recovery": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      }
+    },
+    "HP": {
+      "bindings": [
+        "K",
+        "Gamepad_FaceButton_Top"
+      ],
+      "instance_ids": [
+        2,
+        2
+      ],
+      "start_frames": [
+        188,
+        188
+      ],
+      "declared_phase_lengths": [
+        11,
+        3,
+        17
+      ],
+      "mirrored_phase_counters_seen": {
+        "startup": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "active": [
+          0,
+          1,
+          2
+        ],
+        "recovery": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ]
+      }
+    },
+    "LK": {
+      "bindings": [
+        "U",
+        "Gamepad_FaceButton_Right"
+      ],
+      "instance_ids": [
+        3,
+        3
+      ],
+      "start_frames": [
+        220,
+        220
+      ],
+      "declared_phase_lengths": [
+        7,
+        3,
+        12
+      ],
+      "mirrored_phase_counters_seen": {
+        "startup": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "active": [
+          0,
+          1,
+          2
+        ],
+        "recovery": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ]
+      }
+    },
+    "HK": {
+      "bindings": [
+        "I",
+        "Gamepad_RightShoulder"
+      ],
+      "instance_ids": [
+        4,
+        4
+      ],
+      "start_frames": [
+        243,
+        243
+      ],
+      "declared_phase_lengths": [
+        13,
+        3,
+        19
+      ],
+      "mirrored_phase_counters_seen": {
+        "startup": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "active": [
+          0,
+          1,
+          2
+        ],
+        "recovery": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ]
+      }
+    }
+  },
+  "recovery_spam_trace": "FighterA Neutral held=0x28 LP+@296:Neutral HP+@297:Neutral LP-@297:Neutral",
+  "ids_after_recovery_spam_and_hold": [
+    5,
+    4
+  ],
+  "queued_P2_LP_started_on_first_legal_frame": 358,
+  "health_after_attacks": [
+    1000,
+    1000
+  ],
+  "viewport_capture": "reports/evidence/T017-Greybox-PIE.png",
+  "pie_stopped": true
+}

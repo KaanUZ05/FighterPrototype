@@ -22,6 +22,10 @@ class FFightCombatStateMachine
 {
 public:
 	EFightCombatState GetState() const { return State; }
+	EFightNormal GetLastNormal() const { return LastNormal; }
+	int64 GetLastNormalInstanceId() const { return LastNormalInstanceId; }
+	int64 GetLastNormalStartFrame() const { return LastNormalStartFrame; }
+	int64 GetNormalPhaseFrame(int64 Frame) const;
 	bool IsLocomotionLocked() const;
 	bool CanStartNormal() const;
 	bool TryStartNormal(const FFightNormalMove& Move, int64 Frame);
@@ -30,6 +34,9 @@ public:
 
 private:
 	EFightCombatState State = EFightCombatState::Idle;
+	EFightNormal LastNormal = EFightNormal::LightPunch;
+	int64 LastNormalInstanceId = 0;
+	int64 LastNormalStartFrame = 0;
 	int64 ActiveStartsAt = 0;
 	int64 RecoveryStartsAt = 0;
 	int64 EndsAt = 0;

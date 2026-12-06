@@ -1,6 +1,6 @@
 # PROJECT STATUS — handoff log (update after every task)
 
-**Current engineering stage:** PHASE_02 / T016 verified. Owner requested Phase 02 work after the technical G1 pass.
+**Current engineering stage:** PHASE_02 / T017 verified. Owner requested Phase 02 work after the technical G1 pass.
 
 ## Observed evidence from the user's Codex result (2026-11-25)
 
@@ -35,7 +35,7 @@
 ## Still UNVERIFIED
 
 - Physical dual-input local play and gamepad routing
-- Authored root motion and combat
+- Authored attack animation, hitbox contact and damage
 
 ## Completed task IDs
 
@@ -55,10 +55,12 @@
 
 `T016` — PASS. [Mirrored combat states and transition guards](../reports/TASK_016_RESULT.md).
 
+`T017` — PASS. [Four normal attacks, live timing and recovery gating](../reports/TASK_017_RESULT.md).
+
 ## Blockers
 
 No technical blocker observed. The owner's two-minute G1 playtest remains unverified.
 
-## Next requested task
+## Next task
 
-`T017` — Normal Attack Activation.
+`T018` — Canonical Hit and Hurt Boxes.

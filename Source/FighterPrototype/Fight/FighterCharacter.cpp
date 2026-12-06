@@ -21,7 +21,28 @@ namespace
 
 	const TCHAR* GetButtonName(EFightButton Button)
 	{
-		return Button == EFightButton::Jump ? TEXT("Jump") : TEXT("Crouch");
+		switch (Button)
+		{
+		case EFightButton::Jump: return TEXT("Jump");
+		case EFightButton::Crouch: return TEXT("Crouch");
+		case EFightButton::LightPunch: return TEXT("LP");
+		case EFightButton::HeavyPunch: return TEXT("HP");
+		case EFightButton::LightKick: return TEXT("LK");
+		case EFightButton::HeavyKick: return TEXT("HK");
+		}
+		return TEXT("?");
+	}
+
+	EFightNormal ToNormal(EFightButton Button)
+	{
+		switch (Button)
+		{
+		case EFightButton::LightPunch: return EFightNormal::LightPunch;
+		case EFightButton::HeavyPunch: return EFightNormal::HeavyPunch;
+		case EFightButton::LightKick: return EFightNormal::LightKick;
+		case EFightButton::HeavyKick: return EFightNormal::HeavyKick;
+		default: checkNoEntry(); return EFightNormal::LightPunch;
+		}
 	}
 }
 
@@ -152,11 +173,40 @@ void AFighterCharacter::StepCombat(int64 Frame)
 		Locomotion = EFightCombatState::Walk;
 	}
 	CombatState.Step(Frame, Locomotion);
+	TryActivateBufferedNormal(Frame);
+}
+
+void AFighterCharacter::TryActivateBufferedNormal(int64 Frame)
+{
+	if (!CombatState.CanStartNormal() || !SharedNormals)
+	{
+		return;
+	}
+	static constexpr EFightButton NormalButtons[] = {
+		EFightButton::LightPunch, EFightButton::HeavyPunch, EFightButton::LightKick, EFightButton::HeavyKick
+	};
+	const TOptional<EFightButton> Button = CombatInput.ConsumeOldestPress(NormalButtons);
+	if (Button)
+	{
+		const FFightNormalMove* Move = SharedNormals->FindMove(ToNormal(*Button));
+		if (Move && CombatState.TryStartNormal(*Move, Frame))
+		{
+			ConsumeMovementInputVector();
+			GetCharacterMovement()->StopMovementImmediately();
+		}
+	}
 }
 
 FString AFighterCharacter::GetCombatStateDebug() const
 {
-	return StaticEnum<EFightCombatState>()->GetNameStringByValue(static_cast<int64>(GetCombatState()));
+	FString Debug = StaticEnum<EFightCombatState>()->GetNameStringByValue(static_cast<int64>(GetCombatState()));
+	const int64 PhaseFrame = GetNormalPhaseFrame();
+	if (PhaseFrame >= 0)
+	{
+		const FFightNormalMove* Move = SharedNormals ? SharedNormals->FindMove(GetLastNormal()) : nullptr;
+		Debug += FString::Printf(TEXT(" %s #%lld f%lld"), Move ? *Move->InputLabel.ToString() : TEXT("?"), GetLastNormalInstanceId(), PhaseFrame);
+	}
+	return Debug;
 }
 
 void AFighterCharacter::SampleCombatInput(int64 Frame)
@@ -173,8 +223,9 @@ FString AFighterCharacter::GetCombatInputDebug() const
 	FString Debug = FString::Printf(TEXT("%s %s held=0x%x"), *FighterSlot.ToString(), GetDirectionName(Input.Direction), Input.Held);
 	for (const FFightBufferedEdge& Command : CombatInput.GetBuffered())
 	{
-		Debug += FString::Printf(TEXT(" %s%s@%lld:%s"), GetButtonName(Command.Edge.Button),
-			Command.Edge.bPressed ? TEXT("+") : TEXT("-"), Command.Frame, GetDirectionName(Command.Direction));
+		Debug += FString::Printf(TEXT(" %s%s@%lld:%s%s"), GetButtonName(Command.Edge.Button),
+			Command.Edge.bPressed ? TEXT("+") : TEXT("-"), Command.Frame, GetDirectionName(Command.Direction),
+			Command.bConsumed ? TEXT("*") : TEXT(""));
 	}
 	return Debug;
 }

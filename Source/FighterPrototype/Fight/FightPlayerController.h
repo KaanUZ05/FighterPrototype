@@ -7,6 +7,7 @@ class UEnhancedInputLocalPlayerSubsystem;
 class UInputAction;
 class UInputMappingContext;
 struct FInputActionValue;
+enum class EFightButton : uint8;
 
 UCLASS()
 class FIGHTERPROTOTYPE_API AFightPlayerController : public APlayerController
@@ -25,6 +26,7 @@ private:
 	void HandleMove(const FInputActionValue& Value);
 	void HandleJump(const FInputActionValue& Value);
 	void HandleCrouch(const FInputActionValue& Value);
+	void HandleNormal(const FInputActionValue& Value, EFightButton Button);
 	UInputMappingContext* GetLocalMappingContext() const;
 
 	UPROPERTY()
@@ -32,6 +34,12 @@ private:
 
 	UPROPERTY()
 	TObjectPtr<UInputMappingContext> GamepadContext;
+
+	UPROPERTY()
+	TObjectPtr<UInputMappingContext> KeyboardNormalsContext;
+
+	UPROPERTY()
+	TObjectPtr<UInputMappingContext> GamepadNormalsContext;
 
 	UPROPERTY()
 	TObjectPtr<UInputAction> MoveAction;
@@ -42,8 +50,14 @@ private:
 	UPROPERTY()
 	TObjectPtr<UInputAction> CrouchAction;
 
+	UPROPERTY()
+	TArray<TObjectPtr<UInputAction>> NormalActions;
+
 	TWeakObjectPtr<UEnhancedInputLocalPlayerSubsystem> InputSubsystem;
 
 	UPROPERTY(Transient)
 	TObjectPtr<UInputMappingContext> AppliedContext;
+
+	UPROPERTY(Transient)
+	TObjectPtr<UInputMappingContext> AppliedNormalsContext;
 };
