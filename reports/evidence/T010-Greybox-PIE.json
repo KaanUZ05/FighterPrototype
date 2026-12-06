@@ -1,0 +1,15 @@
+{
+  "world": "/Game/Fight/Maps/UEDPIE_0_Lvl_FightGreybox.Lvl_FightGreybox",
+  "local_players": 2,
+  "shared_camera": true,
+  "dummy_dx_cm": 73.75849159112465,
+  "keyboard_p1_dx_cm": 117.96444949466894,
+  "pad_button_p2_dx_cm": -117.96419040234301,
+  "pad_axis_p2_dx_cm": 45.42894323090937,
+  "pad_jump_p2_sample_cm": 120.16654161660333,
+  "pad_crouch_half_height_cm": 52.0,
+  "dummy_rejected_after_gamepad_event": true,
+  "physical_input_devices": "NOT RUN",
+  "screenshot": "reports/evidence/T010-Greybox-PIE.png",
+  "pie_stopped": true
+}

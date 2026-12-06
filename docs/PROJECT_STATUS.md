@@ -1,6 +1,6 @@
 # PROJECT STATUS — handoff log (update after every task)
 
-**Current engineering stage:** PHASE_01 / T005 through T009 verified. Owner authorized the transition to Phase 01.
+**Current engineering stage:** PHASE_01 / T005 through T010 verified. Owner authorized the transition to Phase 01.
 
 ## Observed evidence from the user's Codex result (2026-11-25)
 
@@ -41,10 +41,12 @@
 
 `T001`–`T009` — PASS. [T005 stage evidence](../reports/TASK_005_RESULT.md). [T006 spawn evidence](../reports/TASK_006_RESULT.md). [T007 movement limits](../reports/TASK_007_RESULT.md). [T008 facing and camera](../reports/TASK_008_RESULT.md). [T009 keyboard and regression evidence](../reports/TASK_009_RESULT.md).
 
+`T010` — PASS. [Local input routing and dummy evidence](../reports/TASK_010_RESULT.md).
+
 ## Blockers
 
 No technical blocker observed.
 
 ## Next requested task
 
-`T010` — Player Two Input Routing.
+`T011` — Shared Locomotion Stats and Tests.

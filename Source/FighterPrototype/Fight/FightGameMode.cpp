@@ -5,9 +5,12 @@
 #include "FighterMovementComponent.h"
 #include "Engine/GameInstance.h"
 #include "Engine/GameViewportClient.h"
+#include "Engine/LocalPlayer.h"
 #include "EngineUtils.h"
 #include "GameFramework/PlayerController.h"
 #include "GameFramework/PlayerStart.h"
+#include "HAL/IConsoleManager.h"
+#include "InputKeyEventArgs.h"
 
 namespace
 {
@@ -15,6 +18,25 @@ namespace
 	const FName SlotB(TEXT("FighterB"));
 	const FName LeftBoundTag(TEXT("FightStageLeftBound"));
 	const FName RightBoundTag(TEXT("FightStageRightBound"));
+
+#if !(UE_BUILD_SHIPPING || UE_BUILD_TEST)
+	FAutoConsoleCommandWithWorldAndArgs DummyCommand(
+		TEXT("Fight.Dummy"), TEXT("Script FighterB before gamepad use: Fight.Dummy <world X -1..1> <seconds 0..5> [jump|crouch]"),
+		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+		{
+			AFightGameMode* Mode = World ? World->GetAuthGameMode<AFightGameMode>() : nullptr;
+			float Direction = 0.0f;
+			float Duration = 0.0f;
+			const bool bJump = Args.Num() == 3 && Args[2] == TEXT("jump");
+			const bool bCrouch = Args.Num() == 3 && Args[2] == TEXT("crouch");
+			if (!Mode || Args.Num() < 2 || Args.Num() > 3 || (Args.Num() == 3 && !bJump && !bCrouch)
+				|| !LexTryParseString(Direction, *Args[0]) || !LexTryParseString(Duration, *Args[1])
+				|| !Mode->RunDummyCommand(Direction, Duration, bJump, bCrouch))
+			{
+				UE_LOG(LogTemp, Display, TEXT("Fight.Dummy rejected. Use the greybox before gamepad activity: Fight.Dummy <X> <seconds> [jump|crouch]."));
+			}
+		}));
+#endif
 }
 
 void AFightGameMode::InitializeFighter(AFighterCharacter& Fighter, FName Slot) const
@@ -108,8 +130,31 @@ void AFightGameMode::StartPlay()
 {
 	Super::StartPlay();
 
+	APlayerStart* StartA = FindSlotStart(SlotA);
 	APlayerStart* StartB = FindSlotStart(SlotB);
-	if (!FighterB && StartB && FindSlotStart(SlotA))
+	if (!StartA || !StartB || GetNetMode() != NM_Standalone)
+	{
+		return;
+	}
+
+	UGameInstance* Instance = GetGameInstance();
+	if (UGameViewportClient* Viewport = GetWorld()->GetGameViewport())
+	{
+		bPreviousSplitScreenOverride = Viewport->IsSplitscreenForceDisabled();
+		Viewport->SetForceDisableSplitscreen(true);
+		bChangedSplitScreenOverride = true;
+		if (Instance->GetNumLocalPlayers() == 1)
+		{
+			FString Error;
+			CreatedSecondPlayer = Instance->CreateLocalPlayer(INDEX_NONE, Error, true);
+			if (!CreatedSecondPlayer.IsValid())
+			{
+				UE_LOG(LogTemp, Warning, TEXT("Could not create the second fighter's local player: %s"), *Error);
+			}
+		}
+	}
+
+	if (!FighterB)
 	{
 		FActorSpawnParameters Spawn;
 		Spawn.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::DontSpawnIfColliding;
@@ -125,12 +170,6 @@ void AFightGameMode::StartPlay()
 		FightCamera = GetWorld()->SpawnActor<AFightCameraActor>();
 		UpdateFightView();
 		SetActorTickEnabled(true);
-		if (UGameViewportClient* Viewport = GetWorld()->GetGameViewport())
-		{
-			bPreviousSplitScreenOverride = Viewport->IsSplitscreenForceDisabled();
-			Viewport->SetForceDisableSplitscreen(true);
-			bChangedSplitScreenOverride = true;
-		}
 		for (FConstPlayerControllerIterator Controller = GetWorld()->GetPlayerControllerIterator(); Controller; ++Controller)
 		{
 			if (APlayerController* Player = Controller->Get())
@@ -145,7 +184,78 @@ void AFightGameMode::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
 	UpdateFightView();
+#if !(UE_BUILD_SHIPPING || UE_BUILD_TEST)
+	if (DummyEndsAt > 0.0)
+	{
+		if (!IsValid(FighterB) || GetWorld()->GetTimeSeconds() >= DummyEndsAt)
+		{
+			StopDummyCommand();
+		}
+		else
+		{
+			FighterB->MoveHorizontal(DummyDirection);
+		}
+	}
+#endif
 }
+
+bool AFightGameMode::RouteGamepadKey(const FInputKeyEventArgs& Event)
+{
+	if (!FighterB)
+	{
+		return false;
+	}
+	const TArray<ULocalPlayer*>& Players = GetGameInstance()->GetLocalPlayers();
+	if (Players.IsValidIndex(1) && Players[1]->PlayerController)
+	{
+#if !(UE_BUILD_SHIPPING || UE_BUILD_TEST)
+		if (Event.Event == IE_Pressed || (Event.Event == IE_Axis && FMath::Abs(Event.AmountDepressed) > 0.2f))
+		{
+			bGamepadUsed = true;
+			StopDummyCommand();
+		}
+#endif
+		Players[1]->PlayerController->InputKey(Event);
+	}
+	return true;
+}
+
+#if !(UE_BUILD_SHIPPING || UE_BUILD_TEST)
+bool AFightGameMode::RunDummyCommand(float Direction, float Duration, bool bJump, bool bCrouch)
+{
+	if (bGamepadUsed || !IsValid(FighterB) || !FMath::IsFinite(Direction) || FMath::Abs(Direction) > 1.0f
+		|| !FMath::IsFinite(Duration) || Duration < 0.0f || Duration > 5.0f)
+	{
+		return false;
+	}
+	StopDummyCommand();
+	if (Duration > 0.0f)
+	{
+		DummyDirection = Direction;
+		DummyEndsAt = GetWorld()->GetTimeSeconds() + Duration;
+		if (bJump)
+		{
+			FighterB->Jump();
+		}
+		if (bCrouch)
+		{
+			FighterB->Crouch();
+		}
+	}
+	return true;
+}
+
+void AFightGameMode::StopDummyCommand()
+{
+	if (DummyEndsAt > 0.0 && IsValid(FighterB))
+	{
+		FighterB->ConsumeMovementInputVector();
+		FighterB->StopJumping();
+		FighterB->UnCrouch();
+	}
+	DummyEndsAt = 0.0;
+}
+#endif
 
 void AFightGameMode::UpdateFightView()
 {
@@ -171,12 +281,16 @@ void AFightGameMode::SetSharedView(APlayerController& Controller) const
 
 void AFightGameMode::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
-	if (bChangedSplitScreenOverride)
+	if (UGameViewportClient* Viewport = GetWorld()->GetGameViewport())
 	{
-		if (UGameViewportClient* Viewport = GetWorld()->GetGameViewport())
+		if (bChangedSplitScreenOverride)
 		{
 			Viewport->SetForceDisableSplitscreen(bPreviousSplitScreenOverride);
 		}
+	}
+	if (EndPlayReason == EEndPlayReason::LevelTransition && CreatedSecondPlayer.IsValid())
+	{
+		GetGameInstance()->RemoveLocalPlayer(CreatedSecondPlayer.Get());
 	}
 	Super::EndPlay(EndPlayReason);
 }

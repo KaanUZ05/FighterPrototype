@@ -6,6 +6,8 @@
 class AFighterCharacter;
 class AFightCameraActor;
 class APlayerStart;
+class ULocalPlayer;
+struct FInputKeyEventArgs;
 
 UCLASS()
 class FIGHTERPROTOTYPE_API AFightGameMode : public AGameModeBase
@@ -18,6 +20,11 @@ public:
 	void RestartPlayer(AController* NewPlayer) override;
 	void Tick(float DeltaSeconds) override;
 	void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
+	bool RouteGamepadKey(const FInputKeyEventArgs& Event);
+
+#if !(UE_BUILD_SHIPPING || UE_BUILD_TEST)
+	bool RunDummyCommand(float Direction, float Duration, bool bJump, bool bCrouch);
+#endif
 
 private:
 	APlayerStart* FindSlotStart(FName Slot) const;
@@ -34,6 +41,14 @@ private:
 	UPROPERTY(Transient)
 	TObjectPtr<AFightCameraActor> FightCamera;
 
+	TWeakObjectPtr<ULocalPlayer> CreatedSecondPlayer;
 	bool bChangedSplitScreenOverride = false;
 	bool bPreviousSplitScreenOverride = false;
+
+#if !(UE_BUILD_SHIPPING || UE_BUILD_TEST)
+	void StopDummyCommand();
+	double DummyEndsAt = 0.0;
+	float DummyDirection = 0.0f;
+	bool bGamepadUsed = false;
+#endif
 };

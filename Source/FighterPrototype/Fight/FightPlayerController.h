@@ -25,9 +25,13 @@ private:
 	void HandleMove(const FInputActionValue& Value);
 	void HandleJump(const FInputActionValue& Value);
 	void HandleCrouch(const FInputActionValue& Value);
+	UInputMappingContext* GetLocalMappingContext() const;
 
 	UPROPERTY()
 	TObjectPtr<UInputMappingContext> KeyboardContext;
+
+	UPROPERTY()
+	TObjectPtr<UInputMappingContext> GamepadContext;
 
 	UPROPERTY()
 	TObjectPtr<UInputAction> MoveAction;
@@ -38,5 +42,8 @@ private:
 	UPROPERTY()
 	TObjectPtr<UInputAction> CrouchAction;
 
-	TWeakObjectPtr<UEnhancedInputLocalPlayerSubsystem> KeyboardSubsystem;
+	TWeakObjectPtr<UEnhancedInputLocalPlayerSubsystem> InputSubsystem;
+
+	UPROPERTY(Transient)
+	TObjectPtr<UInputMappingContext> AppliedContext;
 };
