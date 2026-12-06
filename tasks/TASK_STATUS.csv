@@ -14,7 +14,7 @@ T012,01,G1,G1 Greybox Playability Gate,tasks/phase_01/T012_G1_GREYBOX_PLAYABILIT
 T013,02,G2,Shared Normal Move Data,tasks/phase_02/T013_SHARED_NORMAL_MOVE_DATA.md,T012,PASS,Inspect four move values in asset.
 T014,02,G2,Combat 60Hz Logic Clock,tasks/phase_02/T014_COMBAT_60HZ_LOGIC_CLOCK.md,T013,PASS,Watch displayed frame counter in PIE.
 T015,02,G2,Input Command Buffer,tasks/phase_02/T015_INPUT_COMMAND_BUFFER.md,T014,PASS,Press attack before recovery; should not always fire.
-T016,02,G2,Shared Combat State Machine,tasks/phase_02/T016_SHARED_COMBAT_STATE_MACHINE.md,T015,NOT_STARTED,Watch move startup/recovery with debug HUD.
+T016,02,G2,Shared Combat State Machine,tasks/phase_02/T016_SHARED_COMBAT_STATE_MACHINE.md,T015,PASS,Watch move startup/recovery with debug HUD.
 T017,02,G2,Normal Attack Activation,tasks/phase_02/T017_NORMAL_ATTACK_ACTIVATION.md,T016,NOT_STARTED,Test each normal at close range.
 T018,02,G2,Canonical Hit And Hurt Boxes,tasks/phase_02/T018_CANONICAL_HIT_AND_HURT_BOXES.md,T017,NOT_STARTED,Turn on box debug display and check contact.
 T019,02,G2,Damage Stun Knockback And Hitstop,tasks/phase_02/T019_DAMAGE_STUN_KNOCKBACK_AND_HITSTOP.md,T018,NOT_STARTED,Confirm LP/HP/Kick feel distinct but equal A/B.

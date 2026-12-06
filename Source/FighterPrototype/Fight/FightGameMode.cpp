@@ -211,6 +211,8 @@ void AFightGameMode::Tick(float DeltaSeconds)
 		{
 			FighterA->SampleCombatInput(Frame);
 			FighterB->SampleCombatInput(Frame);
+			FighterA->StepCombat(Frame);
+			FighterB->StepCombat(Frame);
 		}
 	});
 	if (ClockTick.DroppedFrames > 0.0)
@@ -244,8 +246,8 @@ TArray<FString> AFightGameMode::GetCombatDebugLines() const
 		TArray<FString> Lines{ FString::Printf(TEXT("Combat frame %lld%s"), GetCombatFrame(), bCombatPaused ? TEXT(" (paused)") : TEXT("")) };
 		if (IsValid(FighterA) && IsValid(FighterB))
 		{
-			Lines.Add(FighterA->GetCombatInputDebug());
-			Lines.Add(FighterB->GetCombatInputDebug());
+			Lines.Add(FighterA->GetCombatInputDebug() + TEXT("  ") + FighterA->GetCombatStateDebug());
+			Lines.Add(FighterB->GetCombatInputDebug() + TEXT("  ") + FighterB->GetCombatStateDebug());
 		}
 		return Lines;
 	}

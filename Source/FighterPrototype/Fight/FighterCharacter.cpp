@@ -111,12 +111,52 @@ void AFighterCharacter::PostInitializeComponents()
 
 void AFighterCharacter::MoveHorizontal(float WorldX)
 {
-	if (SharedStats && !IsCrouched())
+	if (SharedStats && !IsCrouched() && !CombatState.IsLocomotionLocked())
 	{
 		const bool bForward = WorldX * GetActorForwardVector().X > 0.0;
 		GetCharacterMovement()->MaxWalkSpeed = bForward ? SharedStats->ForwardWalkSpeed : SharedStats->BackwardWalkSpeed;
 		AddMovementInput(FVector::ForwardVector, WorldX);
 	}
+}
+
+void AFighterCharacter::Jump()
+{
+	if (!CombatState.IsLocomotionLocked())
+	{
+		Super::Jump();
+	}
+}
+
+void AFighterCharacter::Crouch(bool bClientSimulation)
+{
+	if (!CombatState.IsLocomotionLocked())
+	{
+		Super::Crouch(bClientSimulation);
+	}
+}
+
+void AFighterCharacter::StepCombat(int64 Frame)
+{
+	const UCharacterMovementComponent* Movement = GetCharacterMovement();
+	EFightCombatState Locomotion = EFightCombatState::Idle;
+	if (Movement->IsFalling())
+	{
+		Locomotion = EFightCombatState::Jump;
+	}
+	else if (IsCrouched())
+	{
+		Locomotion = EFightCombatState::Crouch;
+	}
+	else if (!FMath::IsNearlyZero(Movement->Velocity.X, 1.0))
+	{
+		Locomotion = EFightCombatState::Walk;
+	}
+	CombatState.Step(Frame, Locomotion);
+}
+
+FString AFighterCharacter::GetCombatStateDebug() const
+{
+	return StaticEnum<EFightCombatState>()->GetNameStringByValue(static_cast<int64>(GetCombatState()));
 }
 
 void AFighterCharacter::SampleCombatInput(int64 Frame)

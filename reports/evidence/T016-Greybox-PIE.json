@@ -1,0 +1,25 @@
+{
+  "world": "/Game/Fight/Maps/UEDPIE_0_Lvl_FightGreybox.Lvl_FightGreybox",
+  "idle": [
+    "<FightCombatState.IDLE: 0>",
+    "<FightCombatState.IDLE: 0>"
+  ],
+  "mirrored_walk": [
+    "<FightCombatState.WALK: 1>",
+    "<FightCombatState.WALK: 1>"
+  ],
+  "mirrored_crouch": [
+    "<FightCombatState.CROUCH: 2>",
+    "<FightCombatState.CROUCH: 2>"
+  ],
+  "mirrored_jump": [
+    "<FightCombatState.JUMP: 3>",
+    "<FightCombatState.JUMP: 3>"
+  ],
+  "landed": [
+    "<FightCombatState.IDLE: 0>",
+    "<FightCombatState.IDLE: 0>"
+  ],
+  "viewport_capture": "reports/evidence/T016-Greybox-PIE.png",
+  "pie_stopped": true
+}
