@@ -1,6 +1,6 @@
 # PROJECT STATUS — handoff log (update after every task)
 
-**Current engineering stage:** PHASE_01 / T005 through T010 verified. Owner authorized the transition to Phase 01.
+**Current engineering stage:** PHASE_01 / T005 through T011 verified. Owner authorized the transition to Phase 01.
 
 ## Observed evidence from the user's Codex result (2026-11-25)
 
@@ -35,7 +35,7 @@
 ## Still UNVERIFIED
 
 - Physical dual-input local play and gamepad routing
-- Authored root motion, full locomotion parity regression and combat
+- Authored root motion and combat
 
 ## Completed task IDs
 
@@ -43,10 +43,12 @@
 
 `T010` — PASS. [Local input routing and dummy evidence](../reports/TASK_010_RESULT.md).
 
+`T011` — PASS. [Shared stats and mirrored movement evidence](../reports/TASK_011_RESULT.md).
+
 ## Blockers
 
 No technical blocker observed.
 
 ## Next requested task
 
-`T011` — Shared Locomotion Stats and Tests.
+`T012` — G1 Greybox Playability Gate.

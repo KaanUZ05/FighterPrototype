@@ -16,6 +16,7 @@ protected:
 	bool MoveUpdatedComponentImpl(const FVector& Delta, const FQuat& NewRotation, bool bSweep,
 		FHitResult* OutHit, ETeleportType Teleport) override;
 	void OnMovementUpdated(float DeltaSeconds, const FVector& OldLocation, const FVector& OldVelocity) override;
+	bool CanCrouchInCurrentState() const override;
 
 private:
 	TOptional<FVector2D> StageFaces;

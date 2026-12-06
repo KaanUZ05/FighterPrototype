@@ -9,7 +9,7 @@ T007,01,G1,Lock Fighting Plane And Pushbox,tasks/phase_01/T007_LOCK_FIGHTING_PLA
 T008,01,G1,Facing And Shared Camera,tasks/phase_01/T008_FACING_AND_SHARED_CAMERA.md,T007,PASS,Watch camera when approaching edges.
 T009,01,G1,Player One Enhanced Input,tasks/phase_01/T009_PLAYER_ONE_ENHANCED_INPUT.md,T008,PASS,"Play with keyboard, check opposite-facing motion."
 T010,01,G1,Player Two Input Routing,tasks/phase_01/T010_PLAYER_TWO_INPUT_ROUTING.md,T009,PASS,Connect gamepad/controller and verify simultaneous control if available.
-T011,01,G1,Shared Locomotion Stats And Tests,tasks/phase_01/T011_SHARED_LOCOMOTION_STATS_AND_TESTS.md,T010,NOT_STARTED,Try movement from both sides; check jump height visually.
+T011,01,G1,Shared Locomotion Stats And Tests,tasks/phase_01/T011_SHARED_LOCOMOTION_STATS_AND_TESTS.md,T010,PASS,Try movement from both sides; check jump height visually.
 T012,01,G1,G1 Greybox Playability Gate,tasks/phase_01/T012_G1_GREYBOX_PLAYABILITY_GATE.md,T011,NOT_STARTED,User plays two minutes and explicitly approves G1.
 T013,02,G2,Shared Normal Move Data,tasks/phase_02/T013_SHARED_NORMAL_MOVE_DATA.md,T012,NOT_STARTED,Inspect four move values in asset.
 T014,02,G2,Combat 60Hz Logic Clock,tasks/phase_02/T014_COMBAT_60HZ_LOGIC_CLOCK.md,T013,NOT_STARTED,Watch displayed frame counter in PIE.

@@ -4,6 +4,7 @@
 #include "FighterCharacter.generated.h"
 
 class USharedFighterStats;
+class UStaticMeshComponent;
 
 UCLASS()
 class FIGHTERPROTOTYPE_API AFighterCharacter : public ACharacter
@@ -17,7 +18,7 @@ public:
 	void MoveHorizontal(float WorldX);
 
 protected:
-	void BeginPlay() override;
+	void PostInitializeComponents() override;
 	void OnStartCrouch(float HalfHeightAdjust, float ScaledHalfHeightAdjust) override;
 	void OnEndCrouch(float HalfHeightAdjust, float ScaledHalfHeightAdjust) override;
 
@@ -28,6 +29,18 @@ private:
 	UPROPERTY(VisibleDefaultsOnly, Category = "Fighter")
 	TObjectPtr<USharedFighterStats> SharedStats;
 
+	UPROPERTY(VisibleInstanceOnly, Transient, Category = "Fighter")
+	int32 Health = 0;
+
 	UPROPERTY()
 	TObjectPtr<USceneComponent> CapsuleVisual;
+
+	UPROPERTY()
+	TObjectPtr<UStaticMeshComponent> CapsuleBody;
+
+	UPROPERTY()
+	TObjectPtr<UStaticMeshComponent> CapsuleTop;
+
+	UPROPERTY()
+	TObjectPtr<UStaticMeshComponent> CapsuleBottom;
 };

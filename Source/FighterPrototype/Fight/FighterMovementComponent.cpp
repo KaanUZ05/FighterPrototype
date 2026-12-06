@@ -16,6 +16,11 @@ void UFighterMovementComponent::SetStageFaces(double LeftX, double RightX)
 	StageFaces.Emplace(LeftX, RightX);
 }
 
+bool UFighterMovementComponent::CanCrouchInCurrentState() const
+{
+	return IsMovingOnGround() && Super::CanCrouchInCurrentState();
+}
+
 bool UFighterMovementComponent::MoveUpdatedComponentImpl(const FVector& Delta, const FQuat& NewRotation,
 	bool bSweep, FHitResult* OutHit, ETeleportType Teleport)
 {

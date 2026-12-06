@@ -16,8 +16,10 @@
     "backward_walk_cm_s": 340,
     "max_horizontal_acceleration_cm_s2": 2200,
     "jump_apex_height_cm": 140,
+    "gravity_scale": 1.0,
     "pushbox_capsule_radius_cm": 38,
     "pushbox_capsule_halfheight_cm": 90,
+    "crouching_capsule_halfheight_cm": 52,
     "input_buffer_frames": 6
   },
   "fighter_definitions": {

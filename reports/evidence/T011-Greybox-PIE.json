@@ -1,0 +1,41 @@
+{
+  "world": "/Game/Fight/Maps/UEDPIE_0_Lvl_FightGreybox.Lvl_FightGreybox",
+  "shared_asset": "/Game/Fight/Core/DA_SharedFighterStats.DA_SharedFighterStats",
+  "health": [
+    1000,
+    1000
+  ],
+  "forward": {
+    "speed_cm_per_s": [
+      450.0,
+      450.0
+    ],
+    "dx_cm": [
+      152.66785736392126,
+      -152.66785736392126
+    ]
+  },
+  "backward": {
+    "speed_cm_per_s": [
+      340.0,
+      340.0
+    ],
+    "dx_cm": [
+      -123.84655677451391,
+      123.84655677451391
+    ]
+  },
+  "jump_apex_cm": [
+    139.99931109899958,
+    139.99931109899958
+  ],
+  "ground_only_stationary_crouch": true,
+  "minimum_pushbox_gap_cm": 76.1006100983709,
+  "wall_centers_cm": [
+    -722.0,
+    722.0
+  ],
+  "max_abs_y_cm": 0.0,
+  "screenshot": "reports/evidence/T011-Greybox-PIE.png",
+  "pie_stopped": true
+}
