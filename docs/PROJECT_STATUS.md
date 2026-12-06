@@ -1,6 +1,6 @@
 # PROJECT STATUS — handoff log (update after every task)
 
-**Current engineering stage:** PHASE_01 / T005 through T012 technically verified. G1 owner playtest and approval pending.
+**Current engineering stage:** PHASE_02 / T013 verified. Owner requested Phase 02 work after the technical G1 pass.
 
 ## Observed evidence from the user's Codex result (2026-11-25)
 
@@ -47,10 +47,12 @@
 
 `T012` — Technical PASS, 10/10 PIE cycles. [G1 gate evidence](../reports/TASK_012_RESULT.md).
 
+`T013` — PASS. [Shared normal-move asset and CSV parity](../reports/TASK_013_RESULT.md).
+
 ## Blockers
 
-No technical blocker observed. G1 requires the owner's two-minute playtest and explicit approval.
+No technical blocker observed. The owner's two-minute G1 playtest remains unverified.
 
 ## Next requested task
 
-`T013` — Shared Normal Move Data, after G1 approval.
+`T014` — Combat 60 Hz Logic Clock.

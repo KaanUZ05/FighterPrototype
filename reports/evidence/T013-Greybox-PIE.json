@@ -1,0 +1,70 @@
+{
+  "world": "/Game/Fight/Maps/UEDPIE_0_Lvl_FightGreybox.Lvl_FightGreybox",
+  "shared_asset": "/Game/Fight/Core/DA_SharedNormalMoves.DA_SharedNormalMoves",
+  "csv_rows": [
+    {
+      "MoveId": "LightPunch",
+      "Input": "LP",
+      "AttackLevel": "High",
+      "StartupFrames": "5",
+      "ActiveFrames": "2",
+      "RecoveryFrames": "10",
+      "Damage": "30",
+      "HitstunFrames": "12",
+      "BlockstunFrames": "7",
+      "RangeCm": "75",
+      "HitboxWidthCm": "40",
+      "HitboxHeightCm": "25",
+      "Notes": "Provisional shared normal"
+    },
+    {
+      "MoveId": "HeavyPunch",
+      "Input": "HP",
+      "AttackLevel": "Mid",
+      "StartupFrames": "11",
+      "ActiveFrames": "3",
+      "RecoveryFrames": "17",
+      "Damage": "65",
+      "HitstunFrames": "17",
+      "BlockstunFrames": "11",
+      "RangeCm": "90",
+      "HitboxWidthCm": "45",
+      "HitboxHeightCm": "32",
+      "Notes": "Provisional shared normal"
+    },
+    {
+      "MoveId": "LightKick",
+      "Input": "LK",
+      "AttackLevel": "Mid",
+      "StartupFrames": "7",
+      "ActiveFrames": "3",
+      "RecoveryFrames": "12",
+      "Damage": "35",
+      "HitstunFrames": "13",
+      "BlockstunFrames": "8",
+      "RangeCm": "92",
+      "HitboxWidthCm": "45",
+      "HitboxHeightCm": "25",
+      "Notes": "Provisional shared normal"
+    },
+    {
+      "MoveId": "HeavyKick",
+      "Input": "HK",
+      "AttackLevel": "Mid",
+      "StartupFrames": "13",
+      "ActiveFrames": "3",
+      "RecoveryFrames": "19",
+      "Damage": "70",
+      "HitstunFrames": "18",
+      "BlockstunFrames": "12",
+      "RangeCm": "115",
+      "HitboxWidthCm": "52",
+      "HitboxHeightCm": "30",
+      "Notes": "Provisional shared normal"
+    }
+  ],
+  "same_object": true,
+  "shared_locomotion_and_health_retained": true,
+  "in_memory_edit_seen_by_both_and_restored": true,
+  "pie_stopped": true
+}

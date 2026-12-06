@@ -4,6 +4,7 @@
 #include "FighterCharacter.generated.h"
 
 class USharedFighterStats;
+class USharedNormalMoves;
 class UStaticMeshComponent;
 
 UCLASS()
@@ -28,6 +29,12 @@ private:
 
 	UPROPERTY(VisibleDefaultsOnly, Category = "Fighter")
 	TObjectPtr<USharedFighterStats> SharedStats;
+
+	UPROPERTY(VisibleDefaultsOnly, Category = "Fighter")
+	TSoftObjectPtr<USharedNormalMoves> SharedNormalsAsset;
+
+	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Transient, Category = "Combat", meta = (AllowPrivateAccess = "true"))
+	TObjectPtr<USharedNormalMoves> SharedNormals;
 
 	UPROPERTY(VisibleInstanceOnly, Transient, Category = "Fighter")
 	int32 Health = 0;

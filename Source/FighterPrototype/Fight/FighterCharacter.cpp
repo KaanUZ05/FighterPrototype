@@ -1,6 +1,7 @@
 #include "FighterCharacter.h"
 #include "FighterMovementComponent.h"
 #include "SharedFighterStats.h"
+#include "SharedNormalMoves.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
@@ -11,6 +12,7 @@ AFighterCharacter::AFighterCharacter(const FObjectInitializer& ObjectInitializer
 {
 	static ConstructorHelpers::FObjectFinder<USharedFighterStats> Stats(TEXT("/Game/Fight/Core/DA_SharedFighterStats.DA_SharedFighterStats"));
 	SharedStats = Stats.Object;
+	SharedNormalsAsset = TSoftObjectPtr<USharedNormalMoves>(FSoftObjectPath(TEXT("/Game/Fight/Core/DA_SharedNormalMoves.DA_SharedNormalMoves")));
 	if (SharedStats && SharedStats->CapsuleRadius > 0.0f && SharedStats->StandingHalfHeight >= SharedStats->CapsuleRadius)
 	{
 		// CharacterMovement restores this class-default capsule when uncrouching.
@@ -60,6 +62,7 @@ void AFighterCharacter::FaceOpponent(const AFighterCharacter& Opponent)
 void AFighterCharacter::PostInitializeComponents()
 {
 	Super::PostInitializeComponents();
+	SharedNormals = SharedNormalsAsset.LoadSynchronous();
 	if (!ensureMsgf(SharedStats && SharedStats->CapsuleRadius > 0.0f
 		&& SharedStats->StandingHalfHeight > SharedStats->CrouchingHalfHeight
 		&& SharedStats->CrouchingHalfHeight >= SharedStats->CapsuleRadius,
