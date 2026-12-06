@@ -18,7 +18,7 @@ T016,02,G2,Shared Combat State Machine,tasks/phase_02/T016_SHARED_COMBAT_STATE_M
 T017,02,G2,Normal Attack Activation,tasks/phase_02/T017_NORMAL_ATTACK_ACTIVATION.md,T016,PASS,Test each normal at close range.
 T018,02,G2,Canonical Hit And Hurt Boxes,tasks/phase_02/T018_CANONICAL_HIT_AND_HURT_BOXES.md,T017,PASS,Turn on box debug display and check contact.
 T019,02,G2,Damage Stun Knockback And Hitstop,tasks/phase_02/T019_DAMAGE_STUN_KNOCKBACK_AND_HITSTOP.md,T018,PASS,Confirm LP/HP/Kick feel distinct but equal A/B.
-T020,02,G2,Normals Symmetry Automation,tasks/phase_02/T020_NORMALS_SYMMETRY_AUTOMATION.md,T019,NOT_STARTED,Review actual test report; approve correction if any parity fails.
+T020,02,G2,Normals Symmetry Automation,tasks/phase_02/T020_NORMALS_SYMMETRY_AUTOMATION.md,T019,PASS,Review actual test report; approve correction if any parity fails.
 T021,02,G2,Combat Gym Debug Display G2,tasks/phase_02/T021_COMBAT_GYM_DEBUG_DISPLAY_G2.md,T020,NOT_STARTED,Play 2 minutes with boxes; approve G2.
 T022,03,G3,Directional Standing Crouch Guard,tasks/phase_03/T022_DIRECTIONAL_STANDING_CROUCH_GUARD.md,T021,NOT_STARTED,Stand/crouch block on both sides.
 T023,03,G3,Hitstun Blockstun Recovery Rules,tasks/phase_03/T023_HITSTUN_BLOCKSTUN_RECOVERY_RULES.md,T022,NOT_STARTED,Spam inputs during block to check no exploit.

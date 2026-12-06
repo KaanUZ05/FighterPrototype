@@ -1,6 +1,6 @@
 # PROJECT STATUS — handoff log (update after every task)
 
-**Current engineering stage:** PHASE_02 / T019 verified. Owner requested Phase 02 work after the technical G1 pass.
+**Current engineering stage:** PHASE_02 / T020 verified. Owner requested Phase 02 work after the technical G1 pass.
 
 ## Observed evidence from the user's Codex result (2026-11-25)
 
@@ -61,10 +61,12 @@
 
 `T019` — PASS. [Damage, stun, swept knockback and hitstop](../reports/TASK_019_RESULT.md).
 
+`T020` — PASS. [32 mirrored normal fixtures](../reports/TASK_020_RESULT.md).
+
 ## Blockers
 
 No technical blocker observed. The owner's two-minute G1 playtest remains unverified.
 
 ## Next requested task
 
-`T020` — Normals Symmetry Automation.
+`T021` — Combat Gym Debug Display G2.
