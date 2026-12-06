@@ -1,6 +1,6 @@
 # PROJECT STATUS — handoff log (update after every task)
 
-**Current engineering stage:** PHASE_01 / T005 through T011 verified. Owner authorized the transition to Phase 01.
+**Current engineering stage:** PHASE_01 / T005 through T012 technically verified. G1 owner playtest and approval pending.
 
 ## Observed evidence from the user's Codex result (2026-11-25)
 
@@ -45,10 +45,12 @@
 
 `T011` — PASS. [Shared stats and mirrored movement evidence](../reports/TASK_011_RESULT.md).
 
+`T012` — Technical PASS, 10/10 PIE cycles. [G1 gate evidence](../reports/TASK_012_RESULT.md).
+
 ## Blockers
 
-No technical blocker observed.
+No technical blocker observed. G1 requires the owner's two-minute playtest and explicit approval.
 
 ## Next requested task
 
-`T012` — G1 Greybox Playability Gate.
+`T013` — Shared Normal Move Data, after G1 approval.

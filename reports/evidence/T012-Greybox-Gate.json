@@ -1,0 +1,253 @@
+{
+  "stage": "/Game/Fight/Maps/Lvl_FightGreybox",
+  "cycles": [
+    {
+      "world": "/Game/Fight/Maps/UEDPIE_0_Lvl_FightGreybox.Lvl_FightGreybox",
+      "local_players": 2,
+      "fighters_after_restart": 2,
+      "shared_camera": true,
+      "automatic_facing": true,
+      "spawn_x_cm": [
+        -220.0,
+        220.0
+      ],
+      "cycle": 1,
+      "scenario": {
+        "T010": {
+          "world": "/Game/Fight/Maps/UEDPIE_0_Lvl_FightGreybox.Lvl_FightGreybox",
+          "local_players": 2,
+          "shared_camera": true,
+          "dummy_dx_cm": 73.75785315791995,
+          "keyboard_p1_dx_cm": 117.9739001427046,
+          "pad_button_p2_dx_cm": -110.4655057857272,
+          "pad_axis_p2_dx_cm": 45.42424708232906,
+          "pad_jump_p2_sample_cm": 116.74425237497312,
+          "pad_crouch_half_height_cm": 52.0,
+          "dummy_rejected_after_gamepad_event": true,
+          "physical_input_devices": "NOT RUN"
+        }
+      },
+      "screenshot": "T012-Cycle01-PIE.png",
+      "pie_stopped": true
+    },
+    {
+      "world": "/Game/Fight/Maps/UEDPIE_0_Lvl_FightGreybox.Lvl_FightGreybox",
+      "local_players": 2,
+      "fighters_after_restart": 2,
+      "shared_camera": true,
+      "automatic_facing": true,
+      "spawn_x_cm": [
+        -220.0,
+        220.0
+      ],
+      "cycle": 2,
+      "scenario": {
+        "T011": {
+          "world": "/Game/Fight/Maps/UEDPIE_0_Lvl_FightGreybox.Lvl_FightGreybox",
+          "shared_asset": "/Game/Fight/Core/DA_SharedFighterStats.DA_SharedFighterStats",
+          "health": [
+            1000,
+            1000
+          ],
+          "forward": {
+            "speed_cm_per_s": [
+              450.0,
+              450.0
+            ],
+            "dx_cm": [
+              152.66757892706886,
+              -152.66757892706886
+            ]
+          },
+          "backward": {
+            "speed_cm_per_s": [
+              340.0,
+              340.0
+            ],
+            "dx_cm": [
+              -123.83398104265167,
+              123.83398104265167
+            ]
+          },
+          "jump_apex_cm": [
+            139.99933183341204,
+            139.99933183341204
+          ],
+          "ground_only_stationary_crouch": true,
+          "minimum_pushbox_gap_cm": 76.10093745584498,
+          "wall_centers_cm": [
+            -722.0,
+            722.0
+          ],
+          "max_abs_y_cm": 0.0
+        }
+      },
+      "pie_stopped": true
+    },
+    {
+      "world": "/Game/Fight/Maps/UEDPIE_0_Lvl_FightGreybox.Lvl_FightGreybox",
+      "local_players": 2,
+      "fighters_after_restart": 2,
+      "shared_camera": true,
+      "automatic_facing": true,
+      "spawn_x_cm": [
+        -220.0,
+        220.0
+      ],
+      "cycle": 3,
+      "pie_stopped": true
+    },
+    {
+      "world": "/Game/Fight/Maps/UEDPIE_0_Lvl_FightGreybox.Lvl_FightGreybox",
+      "local_players": 2,
+      "fighters_after_restart": 2,
+      "shared_camera": true,
+      "automatic_facing": true,
+      "spawn_x_cm": [
+        -220.0,
+        220.0
+      ],
+      "cycle": 4,
+      "pie_stopped": true
+    },
+    {
+      "world": "/Game/Fight/Maps/UEDPIE_0_Lvl_FightGreybox.Lvl_FightGreybox",
+      "local_players": 2,
+      "fighters_after_restart": 2,
+      "shared_camera": true,
+      "automatic_facing": true,
+      "spawn_x_cm": [
+        -220.0,
+        220.0
+      ],
+      "cycle": 5,
+      "pie_stopped": true
+    },
+    {
+      "world": "/Game/Fight/Maps/UEDPIE_0_Lvl_FightGreybox.Lvl_FightGreybox",
+      "local_players": 2,
+      "fighters_after_restart": 2,
+      "shared_camera": true,
+      "automatic_facing": true,
+      "spawn_x_cm": [
+        -220.0,
+        220.0
+      ],
+      "cycle": 6,
+      "pie_stopped": true
+    },
+    {
+      "world": "/Game/Fight/Maps/UEDPIE_0_Lvl_FightGreybox.Lvl_FightGreybox",
+      "local_players": 2,
+      "fighters_after_restart": 2,
+      "shared_camera": true,
+      "automatic_facing": true,
+      "spawn_x_cm": [
+        -220.0,
+        220.0
+      ],
+      "cycle": 7,
+      "pie_stopped": true
+    },
+    {
+      "world": "/Game/Fight/Maps/UEDPIE_0_Lvl_FightGreybox.Lvl_FightGreybox",
+      "local_players": 2,
+      "fighters_after_restart": 2,
+      "shared_camera": true,
+      "automatic_facing": true,
+      "spawn_x_cm": [
+        -220.0,
+        220.0
+      ],
+      "cycle": 8,
+      "pie_stopped": true
+    },
+    {
+      "world": "/Game/Fight/Maps/UEDPIE_0_Lvl_FightGreybox.Lvl_FightGreybox",
+      "local_players": 2,
+      "fighters_after_restart": 2,
+      "shared_camera": true,
+      "automatic_facing": true,
+      "spawn_x_cm": [
+        -220.0,
+        220.0
+      ],
+      "cycle": 9,
+      "scenario": {
+        "T010": {
+          "world": "/Game/Fight/Maps/UEDPIE_0_Lvl_FightGreybox.Lvl_FightGreybox",
+          "local_players": 2,
+          "shared_camera": true,
+          "dummy_dx_cm": 73.78331228168884,
+          "keyboard_p1_dx_cm": 110.46871715643518,
+          "pad_button_p2_dx_cm": -117.96409030940083,
+          "pad_axis_p2_dx_cm": 51.09103540437667,
+          "pad_jump_p2_sample_cm": 116.74429611869982,
+          "pad_crouch_half_height_cm": 52.0,
+          "dummy_rejected_after_gamepad_event": true,
+          "physical_input_devices": "NOT RUN"
+        }
+      },
+      "pie_stopped": true
+    },
+    {
+      "world": "/Game/Fight/Maps/UEDPIE_0_Lvl_FightGreybox.Lvl_FightGreybox",
+      "local_players": 2,
+      "fighters_after_restart": 2,
+      "shared_camera": true,
+      "automatic_facing": true,
+      "spawn_x_cm": [
+        -220.0,
+        220.0
+      ],
+      "cycle": 10,
+      "scenario": {
+        "T011": {
+          "world": "/Game/Fight/Maps/UEDPIE_0_Lvl_FightGreybox.Lvl_FightGreybox",
+          "shared_asset": "/Game/Fight/Core/DA_SharedFighterStats.DA_SharedFighterStats",
+          "health": [
+            1000,
+            1000
+          ],
+          "forward": {
+            "speed_cm_per_s": [
+              450.0,
+              450.0
+            ],
+            "dx_cm": [
+              160.16750524381533,
+              -160.16750524381533
+            ]
+          },
+          "backward": {
+            "speed_cm_per_s": [
+              340.0,
+              340.0
+            ],
+            "dx_cm": [
+              -123.85768201489235,
+              123.85768201489235
+            ]
+          },
+          "jump_apex_cm": [
+            139.99930958912304,
+            139.99930958912304
+          ],
+          "ground_only_stationary_crouch": true,
+          "minimum_pushbox_gap_cm": 76.05812781577916,
+          "wall_centers_cm": [
+            -722.0,
+            722.0
+          ],
+          "max_abs_y_cm": 0.0
+        }
+      },
+      "screenshot": "T012-Cycle10-PIE.png",
+      "pie_stopped": true
+    }
+  ],
+  "engine_error_categories": [],
+  "engine_warning_categories": [],
+  "physical_input_devices": "NOT RUN",
+  "owner_playtest": "NOT RUN"
+}
