@@ -197,6 +197,44 @@ void AFighterCharacter::TryActivateBufferedNormal(int64 Frame)
 	}
 }
 
+FBox2D AFighterCharacter::GetHurtBox() const
+{
+	if (!SharedStats)
+	{
+		return FBox2D(ForceInit);
+	}
+	const double HalfHeight = IsCrouched() ? SharedStats->CrouchingHalfHeight : SharedStats->StandingHalfHeight;
+	return FightBoxes::Hurt(GetActorLocation(), SharedStats->CapsuleRadius, HalfHeight);
+}
+
+FBox2D AFighterCharacter::GetAttackBox() const
+{
+	const FFightNormalMove* Move = SharedNormals ? SharedNormals->FindMove(GetLastNormal()) : nullptr;
+	if (!SharedStats || GetCombatState() != EFightCombatState::NormalActive || !Move)
+	{
+		return FBox2D(ForceInit);
+	}
+	return FightBoxes::Attack(GetActorLocation(), GetActorForwardVector().X > 0.0 ? 1 : -1,
+		SharedStats->StandingHalfHeight, *Move);
+}
+
+TOptional<FFightContact> AFighterCharacter::TryContact(const AFighterCharacter& Defender, int64 Frame)
+{
+	const int64 InstanceId = GetLastNormalInstanceId();
+	if (this == &Defender || !Contacts.CanContact(InstanceId) || !FightBoxes::Overlaps(GetAttackBox(), Defender.GetHurtBox()))
+	{
+		return {};
+	}
+
+	FFightContact Contact;
+	Contact.Frame = Frame;
+	Contact.InstanceId = InstanceId;
+	Contact.Move = GetLastNormal();
+	Contact.Direction = GetActorForwardVector().X > 0.0 ? 1 : -1;
+	Contacts.Record(Contact);
+	return Contact;
+}
+
 FString AFighterCharacter::GetCombatStateDebug() const
 {
 	FString Debug = StaticEnum<EFightCombatState>()->GetNameStringByValue(static_cast<int64>(GetCombatState()));

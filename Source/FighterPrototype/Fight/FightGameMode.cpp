@@ -213,6 +213,8 @@ void AFightGameMode::Tick(float DeltaSeconds)
 			FighterB->SampleCombatInput(Frame);
 			FighterA->StepCombat(Frame);
 			FighterB->StepCombat(Frame);
+			FighterA->TryContact(*FighterB, Frame);
+			FighterB->TryContact(*FighterA, Frame);
 		}
 	});
 	if (ClockTick.DroppedFrames > 0.0)

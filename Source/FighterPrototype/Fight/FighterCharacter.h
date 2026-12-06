@@ -1,6 +1,7 @@
 #pragma once
 
 #include "FightCombatState.h"
+#include "FightContact.h"
 #include "FightInputBuffer.h"
 #include "GameFramework/Character.h"
 #include "FighterCharacter.generated.h"
@@ -25,6 +26,15 @@ public:
 	void RecordCombatButton(EFightButton Button, bool bPressed) { CombatInput.RecordButton(Button, bPressed); }
 	void SampleCombatInput(int64 Frame);
 	void StepCombat(int64 Frame);
+	FBox2D GetHurtBox() const;
+	FBox2D GetAttackBox() const;
+	TOptional<FFightContact> TryContact(const AFighterCharacter& Defender, int64 Frame);
+
+	UFUNCTION(BlueprintPure, Category = "Combat")
+	FFightContact GetLastContact() const { return Contacts.GetLastContact(); }
+
+	UFUNCTION(BlueprintPure, Category = "Combat")
+	int64 GetContactCount() const { return Contacts.GetCount(); }
 
 	UFUNCTION(BlueprintPure, Category = "Combat")
 	EFightCombatState GetCombatState() const { return CombatState.GetState(); }
@@ -56,6 +66,7 @@ private:
 
 	FFightInputBuffer CombatInput;
 	FFightCombatStateMachine CombatState;
+	FFightContactTracker Contacts;
 
 	UPROPERTY(VisibleInstanceOnly, Category = "Fighter")
 	FName FighterSlot;

@@ -1,0 +1,59 @@
+{
+  "world": "/Game/Fight/Maps/UEDPIE_0_Lvl_FightGreybox.Lvl_FightGreybox",
+  "LP_threshold_cm": 113.0,
+  "checks": [
+    {
+      "slot": 0,
+      "facing": 1,
+      "center_gap_cm": 112.0,
+      "contacts": 1
+    },
+    {
+      "slot": 0,
+      "facing": 1,
+      "center_gap_cm": 114.0,
+      "contacts": 0
+    },
+    {
+      "slot": 1,
+      "facing": -1,
+      "center_gap_cm": 112.0,
+      "contacts": 1
+    },
+    {
+      "slot": 1,
+      "facing": -1,
+      "center_gap_cm": 114.0,
+      "contacts": 0
+    },
+    {
+      "slot": 0,
+      "facing": -1,
+      "center_gap_cm": 112.0,
+      "contacts": 1
+    },
+    {
+      "slot": 0,
+      "facing": -1,
+      "center_gap_cm": 114.0,
+      "contacts": 0
+    },
+    {
+      "slot": 1,
+      "facing": 1,
+      "center_gap_cm": 112.0,
+      "contacts": 1
+    },
+    {
+      "slot": 1,
+      "facing": 1,
+      "center_gap_cm": 114.0,
+      "contacts": 0
+    }
+  ],
+  "health": [
+    1000,
+    1000
+  ],
+  "pie_stopped": true
+}
