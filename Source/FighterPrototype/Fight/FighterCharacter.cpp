@@ -7,6 +7,24 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "UObject/ConstructorHelpers.h"
 
+namespace
+{
+	const TCHAR* GetDirectionName(EFightDirection Direction)
+	{
+		switch (Direction)
+		{
+		case EFightDirection::Forward: return TEXT("Forward");
+		case EFightDirection::Back: return TEXT("Back");
+		default: return TEXT("Neutral");
+		}
+	}
+
+	const TCHAR* GetButtonName(EFightButton Button)
+	{
+		return Button == EFightButton::Jump ? TEXT("Jump") : TEXT("Crouch");
+	}
+}
+
 AFighterCharacter::AFighterCharacter(const FObjectInitializer& ObjectInitializer)
 	: Super(ObjectInitializer.SetDefaultSubobjectClass<UFighterMovementComponent>(CharacterMovementComponentName))
 {
@@ -99,6 +117,26 @@ void AFighterCharacter::MoveHorizontal(float WorldX)
 		GetCharacterMovement()->MaxWalkSpeed = bForward ? SharedStats->ForwardWalkSpeed : SharedStats->BackwardWalkSpeed;
 		AddMovementInput(FVector::ForwardVector, WorldX);
 	}
+}
+
+void AFighterCharacter::SampleCombatInput(int64 Frame)
+{
+	if (SharedStats)
+	{
+		CombatInput.Sample(Frame, GetActorForwardVector().X > 0.0, FMath::Max(1, SharedStats->InputBufferFrames));
+	}
+}
+
+FString AFighterCharacter::GetCombatInputDebug() const
+{
+	const FFightInputSnapshot& Input = CombatInput.GetSnapshot();
+	FString Debug = FString::Printf(TEXT("%s %s held=0x%x"), *FighterSlot.ToString(), GetDirectionName(Input.Direction), Input.Held);
+	for (const FFightBufferedEdge& Command : CombatInput.GetBuffered())
+	{
+		Debug += FString::Printf(TEXT(" %s%s@%lld:%s"), GetButtonName(Command.Edge.Button),
+			Command.Edge.bPressed ? TEXT("+") : TEXT("-"), Command.Frame, GetDirectionName(Command.Direction));
+	}
+	return Debug;
 }
 
 void AFighterCharacter::OnStartCrouch(float HalfHeightAdjust, float ScaledHalfHeightAdjust)

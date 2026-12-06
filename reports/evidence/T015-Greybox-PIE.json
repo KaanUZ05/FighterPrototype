@@ -1,0 +1,28 @@
+{
+  "world": "/Game/Fight/Maps/UEDPIE_0_Lvl_FightGreybox.Lvl_FightGreybox",
+  "p1_only": [
+    "FighterA Neutral held=0x2 Crouch+@139:Neutral",
+    "FighterB Neutral held=0x0"
+  ],
+  "ordered_edges": [
+    "FighterA Neutral held=0x0 Crouch+@139:Neutral Crouch-@141:Neutral",
+    "FighterB Neutral held=0x0"
+  ],
+  "expired": [
+    "FighterA Neutral held=0x0",
+    "FighterB Neutral held=0x0"
+  ],
+  "p2_only": [
+    "FighterA Neutral held=0x0",
+    "FighterB Neutral held=0x2 Crouch+@152:Neutral"
+  ],
+  "mirrored_forward": [
+    "FighterA Forward held=0x0",
+    "FighterB Forward held=0x0"
+  ],
+  "released_to_neutral": [
+    "FighterA Neutral held=0x0",
+    "FighterB Neutral held=0x0"
+  ],
+  "pie_stopped": true
+}

@@ -24,6 +24,7 @@ values = {
     'jump_apex': float(base['jump_apex_height_cm']),
     'gravity_scale': float(base['gravity_scale']),
     'max_health': rules['max_health'],
+    'input_buffer_frames': base['input_buffer_frames'],
 }
 for property_name, value in values.items():
     asset.set_editor_property(property_name, value)

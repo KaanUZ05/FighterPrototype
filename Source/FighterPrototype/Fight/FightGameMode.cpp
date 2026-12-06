@@ -201,7 +201,18 @@ void AFightGameMode::Tick(float DeltaSeconds)
 		bCombatPaused = bPaused;
 		UE_LOG(LogTemp, Display, TEXT("Fight combat clock %s at frame %lld"), bPaused ? TEXT("paused") : TEXT("resumed"), GetCombatFrame());
 	}
-	const FFightClockTick ClockTick = CombatClock.Advance(DeltaSeconds, bPaused, [](int64) {});
+	if (!bPaused)
+	{
+		UpdateFightView();
+	}
+	const FFightClockTick ClockTick = CombatClock.Advance(DeltaSeconds, bPaused, [this](int64 Frame)
+	{
+		if (IsValid(FighterA) && IsValid(FighterB))
+		{
+			FighterA->SampleCombatInput(Frame);
+			FighterB->SampleCombatInput(Frame);
+		}
+	});
 	if (ClockTick.DroppedFrames > 0.0)
 	{
 		UE_LOG(LogTemp, Display, TEXT("Fight combat clock discarded %.0f overdue steps after its %d-step budget"), ClockTick.DroppedFrames, ClockTick.Steps);
@@ -210,7 +221,6 @@ void AFightGameMode::Tick(float DeltaSeconds)
 	{
 		return;
 	}
-	UpdateFightView();
 #if !(UE_BUILD_SHIPPING || UE_BUILD_TEST)
 	if (DummyEndsAt > 0.0)
 	{
@@ -231,7 +241,13 @@ TArray<FString> AFightGameMode::GetCombatDebugLines() const
 #if !(UE_BUILD_SHIPPING || UE_BUILD_TEST)
 	if (bCombatDebug)
 	{
-		return { FString::Printf(TEXT("Combat frame %lld%s"), GetCombatFrame(), bCombatPaused ? TEXT(" (paused)") : TEXT("")) };
+		TArray<FString> Lines{ FString::Printf(TEXT("Combat frame %lld%s"), GetCombatFrame(), bCombatPaused ? TEXT(" (paused)") : TEXT("")) };
+		if (IsValid(FighterA) && IsValid(FighterB))
+		{
+			Lines.Add(FighterA->GetCombatInputDebug());
+			Lines.Add(FighterB->GetCombatInputDebug());
+		}
+		return Lines;
 	}
 #endif
 	return {};

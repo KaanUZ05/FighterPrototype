@@ -55,6 +55,8 @@ void AFightPlayerController::SetupInputComponent()
 		Input && GetLocalMappingContext() && MoveAction && JumpAction && CrouchAction)
 	{
 		Input->BindAction(MoveAction, ETriggerEvent::Triggered, this, &AFightPlayerController::HandleMove);
+		Input->BindAction(MoveAction, ETriggerEvent::Completed, this, &AFightPlayerController::HandleMove);
+		Input->BindAction(MoveAction, ETriggerEvent::Canceled, this, &AFightPlayerController::HandleMove);
 		Input->BindAction(JumpAction, ETriggerEvent::Started, this, &AFightPlayerController::HandleJump);
 		Input->BindAction(JumpAction, ETriggerEvent::Completed, this, &AFightPlayerController::HandleJump);
 		Input->BindAction(JumpAction, ETriggerEvent::Canceled, this, &AFightPlayerController::HandleJump);
@@ -77,7 +79,12 @@ void AFightPlayerController::HandleMove(const FInputActionValue& Value)
 {
 	if (AFighterCharacter* Fighter = GetPawn<AFighterCharacter>())
 	{
-		Fighter->MoveHorizontal(Value.Get<float>());
+		const float WorldX = Value.Get<float>();
+		Fighter->SetCombatHorizontal(WorldX);
+		if (WorldX != 0.0f)
+		{
+			Fighter->MoveHorizontal(WorldX);
+		}
 	}
 }
 
@@ -85,7 +92,9 @@ void AFightPlayerController::HandleJump(const FInputActionValue& Value)
 {
 	if (AFighterCharacter* Fighter = GetPawn<AFighterCharacter>())
 	{
-		if (Value.Get<bool>())
+		const bool bPressed = Value.Get<bool>();
+		Fighter->RecordCombatButton(EFightButton::Jump, bPressed);
+		if (bPressed)
 		{
 			Fighter->Jump();
 		}
@@ -100,7 +109,9 @@ void AFightPlayerController::HandleCrouch(const FInputActionValue& Value)
 {
 	if (AFighterCharacter* Fighter = GetPawn<AFighterCharacter>())
 	{
-		if (Value.Get<bool>())
+		const bool bPressed = Value.Get<bool>();
+		Fighter->RecordCombatButton(EFightButton::Crouch, bPressed);
+		if (bPressed)
 		{
 			Fighter->Crouch();
 		}

@@ -35,4 +35,7 @@ public:
 
 	UPROPERTY(EditDefaultsOnly, Category = "Fighter", meta = (ClampMin = "1"))
 	int32 MaxHealth = 0;
+
+	UPROPERTY(EditDefaultsOnly, Category = "Fighter", meta = (ClampMin = "1"))
+	int32 InputBufferFrames = 6;
 };

@@ -1,6 +1,6 @@
 # PROJECT STATUS — handoff log (update after every task)
 
-**Current engineering stage:** PHASE_02 / T014 verified. Owner requested Phase 02 work after the technical G1 pass.
+**Current engineering stage:** PHASE_02 / T015 verified. Owner requested Phase 02 work after the technical G1 pass.
 
 ## Observed evidence from the user's Codex result (2026-11-25)
 
@@ -51,10 +51,12 @@
 
 `T014` — PASS. [Combat-clock and pause evidence](../reports/TASK_014_RESULT.md).
 
+`T015` — PASS. [Input expiry, direction and slot isolation](../reports/TASK_015_RESULT.md).
+
 ## Blockers
 
 No technical blocker observed. The owner's two-minute G1 playtest remains unverified.
 
 ## Next requested task
 
-`T015` — Input Command Buffer.
+`T016` — Shared Combat State Machine.

@@ -1,5 +1,6 @@
 #pragma once
 
+#include "FightInputBuffer.h"
 #include "GameFramework/Character.h"
 #include "FighterCharacter.generated.h"
 
@@ -17,6 +18,12 @@ public:
 	void AssignSlot(FName Slot);
 	void FaceOpponent(const AFighterCharacter& Opponent);
 	void MoveHorizontal(float WorldX);
+	void SetCombatHorizontal(float WorldX) { CombatInput.SetHorizontal(WorldX); }
+	void RecordCombatButton(EFightButton Button, bool bPressed) { CombatInput.RecordButton(Button, bPressed); }
+	void SampleCombatInput(int64 Frame);
+
+	UFUNCTION(BlueprintPure, Category = "Combat")
+	FString GetCombatInputDebug() const;
 
 protected:
 	void PostInitializeComponents() override;
@@ -24,6 +31,8 @@ protected:
 	void OnEndCrouch(float HalfHeightAdjust, float ScaledHalfHeightAdjust) override;
 
 private:
+	FFightInputBuffer CombatInput;
+
 	UPROPERTY(VisibleInstanceOnly, Category = "Fighter")
 	FName FighterSlot;
 
