@@ -221,7 +221,8 @@ FBox2D AFighterCharacter::GetAttackBox() const
 TOptional<FFightContact> AFighterCharacter::TryContact(const AFighterCharacter& Defender, int64 Frame)
 {
 	const int64 InstanceId = GetLastNormalInstanceId();
-	if (this == &Defender || !Contacts.CanContact(InstanceId) || !FightBoxes::Overlaps(GetAttackBox(), Defender.GetHurtBox()))
+	if (this == &Defender || Defender.GetCombatState() == EFightCombatState::KO
+		|| !Contacts.CanContact(InstanceId) || !FightBoxes::Overlaps(GetAttackBox(), Defender.GetHurtBox()))
 	{
 		return {};
 	}
@@ -233,6 +234,58 @@ TOptional<FFightContact> AFighterCharacter::TryContact(const AFighterCharacter& 
 	Contact.Direction = GetActorForwardVector().X > 0.0 ? 1 : -1;
 	Contacts.Record(Contact);
 	return Contact;
+}
+
+TOptional<FFightImpact> AFighterCharacter::ReceiveContact(const AFighterCharacter& Attacker, const FFightContact& Contact)
+{
+	const USharedNormalMoves* Normals = Attacker.SharedNormals;
+	const FFightNormalMove* Move = Normals ? Normals->FindMove(Contact.Move) : nullptr;
+	if (!Move || Health <= 0)
+	{
+		return {};
+	}
+
+	const int32 Damage = FMath::Clamp(Move->Damage, 0, Health);
+	Health -= Damage;
+	const int32 Stun = Health > 0 ? FMath::Max(0, Move->HitstunFrames) : 0;
+	if (Health == 0)
+	{
+		CombatState.EnterReaction(EFightCombatState::KO, Contact.Frame, 0);
+	}
+	else if (Stun > 0)
+	{
+		CombatState.EnterReaction(EFightCombatState::Hitstun, Contact.Frame, Stun);
+	}
+
+	ConsumeMovementInputVector();
+	StopJumping();
+	auto* Movement = CastChecked<UFighterMovementComponent>(GetCharacterMovement());
+	Movement->Velocity.X = 0.0;
+	const float KnockbackX = Movement->ResolveKnockback(Contact.Direction * FMath::Max(0.0f, Normals->KnockbackCm));
+	LastReceivedImpact.Contact = Contact;
+	LastReceivedImpact.Attacker = Attacker.FighterSlot;
+	LastReceivedImpact.Defender = FighterSlot;
+	LastReceivedImpact.Damage = Damage;
+	LastReceivedImpact.HealthAfter = Health;
+	LastReceivedImpact.HitstunFrames = Stun;
+	LastReceivedImpact.HitstopFrames = FMath::Max(0, Normals->HitstopFrames);
+	LastReceivedImpact.KnockbackX = KnockbackX;
+	return LastReceivedImpact;
+}
+
+void AFighterCharacter::SetCombatMovementFrozen(bool bFrozen)
+{
+	UCharacterMovementComponent* Movement = GetCharacterMovement();
+	if (bFrozen)
+	{
+		bRestoreMovementTick = Movement->IsComponentTickEnabled();
+		Movement->SetComponentTickEnabled(false);
+	}
+	else if (bRestoreMovementTick)
+	{
+		Movement->SetComponentTickEnabled(true);
+		bRestoreMovementTick = false;
+	}
 }
 
 FString AFighterCharacter::GetCombatStateDebug() const

@@ -26,16 +26,28 @@ public:
 		const int32 Steps = static_cast<int32>(FMath::Min(Due, static_cast<double>(MaxStepsPerTick)));
 		// Drop whole overdue steps beyond the budget, keeping the sub-frame phase.
 		FractionalFrames = FMath::Max(0.0, PendingFrames - Due);
+		int32 CombatSteps = 0;
 		for (int32 Step = 0; Step < Steps; ++Step)
 		{
-			OnStep(++Frame);
+			if (HitstopRemaining > 0)
+			{
+				--HitstopRemaining;
+			}
+			else
+			{
+				++CombatSteps;
+				OnStep(++Frame);
+			}
 		}
-		return { Steps, Due - Steps };
+		return { CombatSteps, Due - Steps };
 	}
 
 	int64 GetFrame() const { return Frame; }
+	int32 GetHitstopRemaining() const { return HitstopRemaining; }
+	void RequestHitstop(int32 Frames) { HitstopRemaining = FMath::Max(HitstopRemaining, Frames); }
 
 private:
 	int64 Frame = 0;
 	double FractionalFrames = 0.0;
+	int32 HitstopRemaining = 0;
 };

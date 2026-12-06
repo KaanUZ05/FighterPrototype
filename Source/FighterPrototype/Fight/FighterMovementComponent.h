@@ -11,6 +11,7 @@ class FIGHTERPROTOTYPE_API UFighterMovementComponent : public UCharacterMovement
 public:
 	UFighterMovementComponent();
 	void SetStageFaces(double LeftX, double RightX);
+	float ResolveKnockback(float DistanceX);
 
 protected:
 	bool MoveUpdatedComponentImpl(const FVector& Delta, const FQuat& NewRotation, bool bSweep,

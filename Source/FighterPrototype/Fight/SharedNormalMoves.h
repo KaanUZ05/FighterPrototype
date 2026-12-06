@@ -79,4 +79,10 @@ public:
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Normals", meta = (TitleProperty = "InputLabel"))
 	TArray<FFightNormalMove> Moves;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Impact", meta = (ClampMin = "0", Units = "cm"))
+	float KnockbackCm = 24.0f;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Impact", meta = (ClampMin = "0"))
+	int32 HitstopFrames = 4;
 };

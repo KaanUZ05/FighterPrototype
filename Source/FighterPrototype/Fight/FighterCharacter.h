@@ -1,7 +1,7 @@
 #pragma once
 
 #include "FightCombatState.h"
-#include "FightContact.h"
+#include "FightImpact.h"
 #include "FightInputBuffer.h"
 #include "GameFramework/Character.h"
 #include "FighterCharacter.generated.h"
@@ -29,6 +29,14 @@ public:
 	FBox2D GetHurtBox() const;
 	FBox2D GetAttackBox() const;
 	TOptional<FFightContact> TryContact(const AFighterCharacter& Defender, int64 Frame);
+	TOptional<FFightImpact> ReceiveContact(const AFighterCharacter& Attacker, const FFightContact& Contact);
+	void SetCombatMovementFrozen(bool bFrozen);
+
+	UFUNCTION(BlueprintPure, Category = "Combat")
+	FFightImpact GetLastReceivedImpact() const { return LastReceivedImpact; }
+
+	UFUNCTION(BlueprintPure, Category = "Combat")
+	int32 GetHealth() const { return Health; }
 
 	UFUNCTION(BlueprintPure, Category = "Combat")
 	FFightContact GetLastContact() const { return Contacts.GetLastContact(); }
@@ -67,6 +75,8 @@ private:
 	FFightInputBuffer CombatInput;
 	FFightCombatStateMachine CombatState;
 	FFightContactTracker Contacts;
+	FFightImpact LastReceivedImpact;
+	bool bRestoreMovementTick = false;
 
 	UPROPERTY(VisibleInstanceOnly, Category = "Fighter")
 	FName FighterSlot;

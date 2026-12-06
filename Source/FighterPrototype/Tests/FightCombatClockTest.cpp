@@ -33,6 +33,20 @@ bool FFightCombatClockTest::RunTest(const FString& Parameters)
 	TestEqual(TEXT("Whole overdue steps are dropped"), Hitch.DroppedFrames, 52.0);
 	TestEqual(TEXT("Fraction survives an overloaded tick"), Clock.Advance(1.0 / 120.0, false, NoOp).Steps, 1);
 	TestEqual(TEXT("No catch-up backlog remains"), Clock.GetFrame(), static_cast<int64>(10));
+
+	FFightCombatClock HitstopClock;
+	HitstopClock.Advance(1.0 / 60.0, false, [&HitstopClock](int64)
+	{
+		HitstopClock.RequestHitstop(4);
+		HitstopClock.RequestHitstop(4);
+	});
+	TestEqual(TEXT("Simultaneous impact requests use the longest stop"), HitstopClock.GetHitstopRemaining(), 4);
+	HitstopClock.Advance(1.0, true, NoOp);
+	TestEqual(TEXT("Paused gameplay preserves hitstop"), HitstopClock.GetHitstopRemaining(), 4);
+	TestEqual(TEXT("Four stop steps emit no combat frames"), HitstopClock.Advance(4.0 / 60.0, false, NoOp).Steps, 0);
+	TestEqual(TEXT("Hitstop leaves combat frame unchanged"), HitstopClock.GetFrame(), int64(1));
+	HitstopClock.Advance(1.0 / 60.0, false, NoOp);
+	TestEqual(TEXT("The next step resumes consecutively"), HitstopClock.GetFrame(), int64(2));
 	return !HasAnyErrors();
 }
 

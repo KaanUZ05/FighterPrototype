@@ -1,0 +1,71 @@
+{
+  "world": "/Game/Fight/Maps/UEDPIE_0_Lvl_FightGreybox.Lvl_FightGreybox",
+  "normal_hits": [
+    {
+      "move": "LP",
+      "attacker_slot": 0,
+      "damage": 30,
+      "hitstun": 12,
+      "hitstop_remaining_on_contact_sample": 4,
+      "knockback_x": 24.0,
+      "defender_x": 69.0,
+      "defender_y": 0.0
+    },
+    {
+      "move": "HP",
+      "attacker_slot": 0,
+      "damage": 65,
+      "hitstun": 17,
+      "hitstop_remaining_on_contact_sample": 4,
+      "knockback_x": 24.0,
+      "defender_x": 69.0,
+      "defender_y": 0.0
+    },
+    {
+      "move": "LK",
+      "attacker_slot": 0,
+      "damage": 35,
+      "hitstun": 13,
+      "hitstop_remaining_on_contact_sample": 4,
+      "knockback_x": 24.0,
+      "defender_x": 69.0,
+      "defender_y": 0.0
+    },
+    {
+      "move": "HK",
+      "attacker_slot": 0,
+      "damage": 70,
+      "hitstun": 18,
+      "hitstop_remaining_on_contact_sample": 4,
+      "knockback_x": 24.0,
+      "defender_x": 69.0,
+      "defender_y": 0.0
+    }
+  ],
+  "wall_hits": [
+    {
+      "move": "HP",
+      "attacker_slot": 0,
+      "damage": 65,
+      "hitstun": 17,
+      "hitstop_remaining_on_contact_sample": 4,
+      "knockback_x": 1.7979999780654907,
+      "defender_x": 721.7979999780655,
+      "defender_y": 0.0
+    },
+    {
+      "move": "HP",
+      "attacker_slot": 1,
+      "damage": 65,
+      "hitstun": 17,
+      "hitstop_remaining_on_contact_sample": 4,
+      "knockback_x": -1.7979999780654907,
+      "defender_x": -721.7979999780655,
+      "defender_y": 0.0
+    }
+  ],
+  "trade_frame": 322,
+  "KO_final_damage": 5,
+  "KO_final_health": 0,
+  "pie_stopped": true
+}

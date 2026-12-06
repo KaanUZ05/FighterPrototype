@@ -1,6 +1,7 @@
 #pragma once
 
 #include "FightCombatClock.h"
+#include "FightImpact.h"
 #include "GameFramework/GameModeBase.h"
 #include "FightGameMode.generated.h"
 
@@ -9,6 +10,8 @@ class AFightCameraActor;
 class APlayerStart;
 class ULocalPlayer;
 struct FInputKeyEventArgs;
+
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FFightImpactEvent, const FFightImpact&, Impact);
 
 UCLASS()
 class FIGHTERPROTOTYPE_API AFightGameMode : public AGameModeBase
@@ -26,6 +29,12 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Combat")
 	int64 GetCombatFrame() const { return CombatClock.GetFrame(); }
 
+	UFUNCTION(BlueprintPure, Category = "Combat")
+	int32 GetHitstopRemaining() const { return CombatClock.GetHitstopRemaining(); }
+
+	UPROPERTY(BlueprintAssignable, Category = "Combat")
+	FFightImpactEvent OnNormalImpact;
+
 	UFUNCTION(BlueprintCallable, Category = "Combat")
 	void SetCombatDebugEnabled(bool bEnabled) { bCombatDebug = bEnabled; }
 
@@ -40,6 +49,7 @@ private:
 	void InitializeFighter(AFighterCharacter& Fighter, FName Slot) const;
 	void UpdateFightView();
 	void SetSharedView(APlayerController& Controller) const;
+	void ResolveContacts(int64 Frame);
 
 	UPROPERTY(Transient)
 	TObjectPtr<AFighterCharacter> FighterA;
@@ -56,6 +66,7 @@ private:
 	FFightCombatClock CombatClock;
 	bool bCombatPaused = false;
 	bool bCombatDebug = false;
+	bool bMovementFrozenByHitstop = false;
 
 #if !(UE_BUILD_SHIPPING || UE_BUILD_TEST)
 	void StopDummyCommand();

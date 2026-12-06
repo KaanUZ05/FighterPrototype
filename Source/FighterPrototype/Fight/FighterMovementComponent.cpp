@@ -21,6 +21,18 @@ bool UFighterMovementComponent::CanCrouchInCurrentState() const
 	return IsMovingOnGround() && Super::CanCrouchInCurrentState();
 }
 
+float UFighterMovementComponent::ResolveKnockback(float DistanceX)
+{
+	if (!UpdatedComponent)
+	{
+		return 0.0f;
+	}
+	const double BeforeX = UpdatedComponent->GetComponentLocation().X;
+	FHitResult Hit;
+	SafeMoveUpdatedComponent(FVector(DistanceX, 0.0, 0.0), UpdatedComponent->GetComponentQuat(), true, Hit);
+	return static_cast<float>(UpdatedComponent->GetComponentLocation().X - BeforeX);
+}
+
 bool UFighterMovementComponent::MoveUpdatedComponentImpl(const FVector& Delta, const FQuat& NewRotation,
 	bool bSweep, FHitResult* OutHit, ETeleportType Teleport)
 {

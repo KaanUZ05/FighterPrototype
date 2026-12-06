@@ -213,13 +213,20 @@ void AFightGameMode::Tick(float DeltaSeconds)
 			FighterB->SampleCombatInput(Frame);
 			FighterA->StepCombat(Frame);
 			FighterB->StepCombat(Frame);
-			FighterA->TryContact(*FighterB, Frame);
-			FighterB->TryContact(*FighterA, Frame);
+			ResolveContacts(Frame);
 		}
 	});
 	if (ClockTick.DroppedFrames > 0.0)
 	{
-		UE_LOG(LogTemp, Display, TEXT("Fight combat clock discarded %.0f overdue steps after its %d-step budget"), ClockTick.DroppedFrames, ClockTick.Steps);
+		UE_LOG(LogTemp, Display, TEXT("Fight combat clock discarded %.0f overdue steps after its %d-step budget"),
+			ClockTick.DroppedFrames, FFightCombatClock::MaxStepsPerTick);
+	}
+	const bool bShouldFreeze = GetHitstopRemaining() > 0;
+	if (bShouldFreeze != bMovementFrozenByHitstop && IsValid(FighterA) && IsValid(FighterB))
+	{
+		bMovementFrozenByHitstop = bShouldFreeze;
+		FighterA->SetCombatMovementFrozen(bShouldFreeze);
+		FighterB->SetCombatMovementFrozen(bShouldFreeze);
 	}
 	if (bPaused)
 	{
@@ -238,6 +245,30 @@ void AFightGameMode::Tick(float DeltaSeconds)
 		}
 	}
 #endif
+}
+
+void AFightGameMode::ResolveContacts(int64 Frame)
+{
+	const TOptional<FFightContact> FromA = FighterA->TryContact(*FighterB, Frame);
+	const TOptional<FFightContact> FromB = FighterB->TryContact(*FighterA, Frame);
+
+	// Resolve both contacts from the same state and geometry before publishing either result.
+	const TOptional<FFightImpact> ToB = FromA ? FighterB->ReceiveContact(*FighterA, *FromA) : TOptional<FFightImpact>();
+	const TOptional<FFightImpact> ToA = FromB ? FighterA->ReceiveContact(*FighterB, *FromB) : TOptional<FFightImpact>();
+	for (const TOptional<FFightImpact>* Impact : { &ToA, &ToB })
+	{
+		if (Impact->IsSet())
+		{
+			CombatClock.RequestHitstop((*Impact)->HitstopFrames);
+		}
+	}
+	for (const TOptional<FFightImpact>* Impact : { &ToA, &ToB })
+	{
+		if (Impact->IsSet())
+		{
+			OnNormalImpact.Broadcast(Impact->GetValue());
+		}
+	}
 }
 
 TArray<FString> AFightGameMode::GetCombatDebugLines() const
