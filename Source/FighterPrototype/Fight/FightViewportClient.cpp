@@ -87,7 +87,7 @@ void UFightViewportClient::PostRender(UCanvas* Canvas)
 				DrawCombatOutline(*Canvas, *Player, Box);
 			}
 		}
-		float Y = 24.0f;
+		float Y = Mode->GetFightHUD() ? 158.0f : 24.0f;
 		for (const FString& Line : Mode->GetCombatDebugLines())
 		{
 			FCanvasTextItem Text(FVector2D(24.0f, Y), FText::FromString(Line), GEngine->GetSmallFont(), FLinearColor::White);

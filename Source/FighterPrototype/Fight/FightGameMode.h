@@ -8,6 +8,7 @@
 
 class AFighterCharacter;
 class AFightCameraActor;
+class UFightHUDWidget;
 class APlayerStart;
 class ULocalPlayer;
 struct FInputKeyEventArgs;
@@ -79,6 +80,12 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Combat|Round")
 	int32 GetCountdownFramesRemaining() const { return Match.GetCountdownFrames(); }
 
+	UFUNCTION(BlueprintPure, Category = "Combat|HUD")
+	UFightHUDWidget* GetFightHUD() const { return FightHUD; }
+
+	int32 GetFighterHealth(int32 Slot) const;
+	int32 GetFighterMaxHealth(int32 Slot) const;
+
 #if WITH_EDITOR && WITH_DEV_AUTOMATION_TESTS
 	void LimitRoundFramesForPIE(int32 Frames) { Match.LimitRoundFramesForPIE(Frames); }
 #endif
@@ -123,6 +130,9 @@ private:
 
 	UPROPERTY(Transient)
 	TObjectPtr<AFightCameraActor> FightCamera;
+
+	UPROPERTY(Transient)
+	TObjectPtr<UFightHUDWidget> FightHUD;
 
 	TWeakObjectPtr<ULocalPlayer> CreatedSecondPlayer;
 	bool bChangedSplitScreenOverride = false;

@@ -21,7 +21,7 @@ public class FighterPrototype : ModuleRules
 			"Slate"
 		});
 
-		PrivateDependencyModuleNames.Add("EngineSettings");
+		PrivateDependencyModuleNames.AddRange(new string[] { "EngineSettings", "SlateCore" });
 
 		PublicIncludePaths.AddRange(new string[] {
 			"FighterPrototype",

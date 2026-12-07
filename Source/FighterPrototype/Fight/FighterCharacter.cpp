@@ -93,6 +93,11 @@ void AFighterCharacter::AssignSlot(FName Slot)
 	FighterSlot = Slot;
 }
 
+int32 AFighterCharacter::GetMaxHealth() const
+{
+	return SharedStats ? SharedStats->MaxHealth : 0;
+}
+
 void AFighterCharacter::FaceOpponent(const AFighterCharacter& Opponent)
 {
 	const double DeltaX = Opponent.GetActorLocation().X - GetActorLocation().X;

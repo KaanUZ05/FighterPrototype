@@ -1,5 +1,6 @@
 #include "FightGameMode.h"
 #include "FightCameraActor.h"
+#include "FightHUDWidget.h"
 #include "FightPlayerController.h"
 #include "FighterCharacter.h"
 #include "FighterMovementComponent.h"
@@ -209,6 +210,15 @@ void AFightGameMode::StartPlay()
 				SetSharedView(*Player);
 			}
 		}
+		if (APlayerController* FirstPlayer = UGameplayStatics::GetPlayerController(this, 0);
+			FirstPlayer && FirstPlayer->IsLocalController())
+		{
+			FightHUD = CreateWidget<UFightHUDWidget>(FirstPlayer, UFightHUDWidget::StaticClass());
+			if (FightHUD)
+			{
+				FightHUD->AddToViewport();
+			}
+		}
 		OnMatchStateChanged.Broadcast();
 	}
 }
@@ -317,6 +327,18 @@ void AFightGameMode::StepMatch(int64 Frame)
 FName AFightGameMode::GetRoundWinner() const
 {
 	return Match.GetRoundWinner() == 0 ? SlotA : (Match.GetRoundWinner() == 1 ? SlotB : NAME_None);
+}
+
+int32 AFightGameMode::GetFighterHealth(int32 Slot) const
+{
+	const AFighterCharacter* Fighter = Slot == 0 ? FighterA.Get() : (Slot == 1 ? FighterB.Get() : nullptr);
+	return IsValid(Fighter) ? Fighter->GetHealth() : 0;
+}
+
+int32 AFightGameMode::GetFighterMaxHealth(int32 Slot) const
+{
+	const AFighterCharacter* Fighter = Slot == 0 ? FighterA.Get() : (Slot == 1 ? FighterB.Get() : nullptr);
+	return IsValid(Fighter) ? Fighter->GetMaxHealth() : 0;
 }
 
 void AFightGameMode::FinishRound(EFightRoundEnd Reason, int64 Frame)
@@ -548,6 +570,10 @@ void AFightGameMode::SetSharedView(APlayerController& Controller) const
 
 void AFightGameMode::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
+	if (IsValid(FightHUD))
+	{
+		FightHUD->RemoveFromParent();
+	}
 	if (UGameViewportClient* Viewport = GetWorld()->GetGameViewport())
 	{
 		if (bChangedSplitScreenOverride)

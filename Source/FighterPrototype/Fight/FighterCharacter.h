@@ -44,6 +44,8 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Combat")
 	int32 GetHealth() const { return Health; }
 
+	int32 GetMaxHealth() const;
+
 	UFUNCTION(BlueprintPure, Category = "Combat")
 	EFightGuard GetGuard() const;
 

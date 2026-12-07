@@ -1,0 +1,58 @@
+{
+  "world": "/Game/Fight/Maps/UEDPIE_0_Lvl_FightGreybox.Lvl_FightGreybox",
+  "initial_hud": {
+    "health": [
+      1000,
+      1000
+    ],
+    "time": 99,
+    "score": [
+      0,
+      0
+    ],
+    "message": "FIGHT",
+    "cue": ""
+  },
+  "combo_hud": {
+    "health": [
+      1000,
+      870
+    ],
+    "time": 99,
+    "score": [
+      0,
+      0
+    ],
+    "message": "FIGHT",
+    "cue": "3 HIT COMBO"
+  },
+  "ko_hud": {
+    "health": [
+      1000,
+      0
+    ],
+    "time": 91,
+    "score": [
+      1,
+      0
+    ],
+    "message": "Fighter A wins",
+    "cue": "HIT  30"
+  },
+  "reset_hud": {
+    "health": [
+      1000,
+      1000
+    ],
+    "time": 99,
+    "score": [
+      1,
+      0
+    ],
+    "message": "3",
+    "cue": ""
+  },
+  "same_widget": true,
+  "screenshot": "reports/evidence/T028-HUD-PIE.png",
+  "pie_stopped": true
+}

@@ -26,7 +26,7 @@ T024,03,G3,Shared Crouch And Jump Normals,tasks/phase_03/T024_SHARED_CROUCH_AND_
 T025,03,G3,Simple Universal Combo Chain,tasks/phase_03/T025_SIMPLE_UNIVERSAL_COMBO_CHAIN.md,T024,PASS,Perform full chain on each fighter.
 T026,03,G3,Health Ko And Round Reset,tasks/phase_03/T026_HEALTH_KO_AND_ROUND_RESET.md,T025,PASS,Finish and restart round twice.
 T027,03,G3,Round Timer And Best Of Three,tasks/phase_03/T027_ROUND_TIMER_AND_BEST_OF_THREE.md,T026,PASS,Play full match and inspect score.
-T028,03,G3,Authoritative Hud,tasks/phase_03/T028_AUTHORITATIVE_HUD.md,T027,NOT_STARTED,Visually compare HUD with debugger.
+T028,03,G3,Authoritative Hud,tasks/phase_03/T028_AUTHORITATIVE_HUD.md,T027,PASS,Visually compare HUD with debugger.
 T029,03,G3,Pause Match Result Rematch,tasks/phase_03/T029_PAUSE_MATCH_RESULT_REMATCH.md,T028,NOT_STARTED,Pause/restart twice; ensure no accidental inputs.
 T030,03,G3,G3 Full Match Regression,tasks/phase_03/T030_G3_FULL_MATCH_REGRESSION.md,T029,NOT_STARTED,Play and approve complete best-of-three match.
 T031,04,G4,Special Data And Behavior Interface,tasks/phase_04/T031_SPECIAL_DATA_AND_BEHAVIOR_INTERFACE.md,T030,NOT_STARTED,Inspect data asset values and unique slot references.
