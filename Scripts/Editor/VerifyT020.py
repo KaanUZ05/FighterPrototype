@@ -40,6 +40,7 @@ for label, move in moves.items():
     for column, prop in fields.items():
         check(label, column, move.get_editor_property(prop), float(rows[label][column]))
     check(label, 'attack level', move.attack_level, getattr(unreal.FightAttackLevel, rows[label]['AttackLevel'].upper()))
+    check(label, 'stance', move.stance, getattr(unreal.FightNormalStance, rows[label]['Stance'].upper()))
 
 bindings = {'LP': ('J', 'Gamepad_FaceButton_Left'), 'HP': ('K', 'Gamepad_FaceButton_Top'),
             'LK': ('U', 'Gamepad_FaceButton_Right'), 'HK': ('I', 'Gamepad_RightShoulder')}

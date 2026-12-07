@@ -9,8 +9,13 @@ enum class EFightNormal : uint8
 	LightPunch,
 	HeavyPunch,
 	LightKick,
-	HeavyKick
+	HeavyKick,
+	CrouchLightKick,
+	JumpLightKick
 };
+
+UENUM(BlueprintType)
+enum class EFightNormalStance : uint8 { Standing, Crouching, Airborne };
 
 UENUM(BlueprintType)
 enum class EFightAttackLevel : uint8
@@ -34,6 +39,9 @@ struct FFightNormalMove
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Normal")
 	EFightAttackLevel AttackLevel = EFightAttackLevel::High;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Normal")
+	EFightNormalStance Stance = EFightNormalStance::Standing;
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Timing", meta = (ClampMin = "0"))
 	int32 StartupFrames = 0;

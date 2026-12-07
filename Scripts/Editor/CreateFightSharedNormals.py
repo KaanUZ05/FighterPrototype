@@ -5,11 +5,12 @@ from pathlib import Path
 folder = '/Game/Fight/Core'
 name = 'DA_SharedNormalMoves'
 assert not await call_tool('EditorToolset.EditorAppToolset.IsPIERunning')
-assert not await call_tool('EditorToolset.AssetToolset.Exists', path=f'{folder}/{name}')
 ids = {'LightPunch': ('LP', unreal.FightNormal.LIGHT_PUNCH),
        'HeavyPunch': ('HP', unreal.FightNormal.HEAVY_PUNCH),
        'LightKick': ('LK', unreal.FightNormal.LIGHT_KICK),
-       'HeavyKick': ('HK', unreal.FightNormal.HEAVY_KICK)}
+       'HeavyKick': ('HK', unreal.FightNormal.HEAVY_KICK),
+       'CrouchLightKick': ('cLK', unreal.FightNormal.CROUCH_LIGHT_KICK),
+       'JumpLightKick': ('jLK', unreal.FightNormal.JUMP_LIGHT_KICK)}
 fields = {'StartupFrames': 'startup_frames', 'ActiveFrames': 'active_frames',
           'RecoveryFrames': 'recovery_frames', 'Damage': 'damage',
           'HitstunFrames': 'hitstun_frames', 'BlockstunFrames': 'blockstun_frames',
@@ -25,6 +26,7 @@ for row in rows:
     move.set_editor_property('move', move_id)
     move.set_editor_property('input_label', unreal.Name(label))
     move.set_editor_property('attack_level', getattr(unreal.FightAttackLevel, row['AttackLevel'].upper()))
+    move.set_editor_property('stance', getattr(unreal.FightNormalStance, row['Stance'].upper()))
     move.set_editor_property('notes', row['Notes'])
     for column, prop in fields.items():
         number = float(row[column]) if column.endswith('Cm') else int(row[column])
@@ -32,11 +34,25 @@ for row in rows:
         move.set_editor_property(prop, number)
     moves.append(move)
 
-asset_class = unreal.load_class(None, '/Script/FighterPrototype.SharedNormalMoves')
-factory = unreal.DataAssetFactory()
-factory.set_editor_property('data_asset_class', asset_class)
-asset = unreal.AssetToolsHelpers.get_asset_tools().create_asset(name, folder, asset_class, factory)
+path = f'{folder}/{name}'
+if await call_tool('EditorToolset.AssetToolset.Exists', path=path):
+    asset = unreal.load_asset(path)
+else:
+    asset_class = unreal.load_class(None, '/Script/FighterPrototype.SharedNormalMoves')
+    factory = unreal.DataAssetFactory()
+    factory.set_editor_property('data_asset_class', asset_class)
+    asset = unreal.AssetToolsHelpers.get_asset_tools().create_asset(name, folder, asset_class, factory)
 assert asset
-asset.set_editor_property('moves', moves)
-assert unreal.get_editor_subsystem(unreal.EditorAssetSubsystem).save_loaded_asset(asset, False)
-{'asset': asset.get_path_name(), 'moves': len(moves)}
+existing = list(asset.get_editor_property('moves'))
+existing_by_id = {move.move: move for move in existing}
+assert len(existing) == len(existing_by_id) and set(existing_by_id) <= {move.move for move in moves}
+for move in moves:
+    prior = existing_by_id.get(move.move)
+    if prior is not None:
+        for field in ('input_label', 'attack_level', 'stance', 'notes', *fields.values()):
+            assert prior.get_editor_property(field) == move.get_editor_property(field), (str(move.input_label), field)
+added = [move for move in moves if move.move not in existing_by_id]
+if added:
+    asset.set_editor_property('moves', existing + added)
+    assert unreal.get_editor_subsystem(unreal.EditorAssetSubsystem).save_loaded_asset(asset, False)
+{'asset': asset.get_path_name(), 'moves': len(existing) + len(added), 'added': [str(move.input_label) for move in added]}

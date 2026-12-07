@@ -1,4 +1,4 @@
-"""Run a Phase 02 probe in the live greybox through local Unreal MCP."""
+"""Run a fight probe in the live greybox through local Unreal MCP."""
 
 import argparse
 import json
@@ -9,9 +9,9 @@ from RunGreyboxGate import Editor
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('task', choices=('T018', 'T019', 'T020', 'T021'))
+    parser.add_argument('task', choices=('T018', 'T019', 'T020', 'T021', 'T022', 'T023', 'T024'))
     parser.add_argument('--port', type=int, default=8001)
-    parser.add_argument('--output', type=Path, default=Path('Saved/Automation/Phase02'))
+    parser.add_argument('--output', type=Path, default=Path('Saved/Automation/FightProbes'))
     args = parser.parse_args()
     editor = Editor(args.port)
     app = 'EditorToolset.EditorAppToolset'

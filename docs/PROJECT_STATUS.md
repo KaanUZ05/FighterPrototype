@@ -1,6 +1,6 @@
 # PROJECT STATUS — handoff log (update after every task)
 
-**Current engineering stage:** PHASE_03 / T023 verified.
+**Current engineering stage:** PHASE_03 / T024 verified.
 
 ## Observed evidence from the user's Codex result (2026-11-25)
 
@@ -69,10 +69,12 @@
 
 `T023` — PASS. [Stun priority and first legal buffered frame](../reports/TASK_023_RESULT.md).
 
+`T024` — PASS. [Canonical crouch and jump kicks](../reports/TASK_024_RESULT.md).
+
 ## Blockers
 
 Physical G1 and G2 owner playtests remain unverified. The owner's request for T022–T026 authorized the engineering transition into Phase 03.
 
 ## Next task
 
-`T024` — Shared Crouch and Jump Normals.
+`T025` — Universal Combo Chain.

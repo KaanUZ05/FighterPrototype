@@ -23,6 +23,7 @@ public:
 	void MoveHorizontal(float WorldX);
 	void Jump() override;
 	void Crouch(bool bClientSimulation = false) override;
+	void UnCrouch(bool bClientSimulation = false) override;
 	void SetCombatHorizontal(float WorldX) { CombatInput.SetHorizontal(WorldX); }
 	void RecordCombatButton(EFightButton Button, bool bPressed) { CombatInput.RecordButton(Button, bPressed); }
 	void SampleCombatInput(int64 Frame);
@@ -85,6 +86,7 @@ private:
 	FFightContactTracker Contacts;
 	FFightImpact LastReceivedImpact;
 	bool bRestoreMovementTick = false;
+	bool bDeferredUncrouch = false;
 
 	UPROPERTY(VisibleInstanceOnly, Category = "Fighter")
 	FName FighterSlot;

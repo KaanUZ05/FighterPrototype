@@ -16,10 +16,11 @@ fields = {'StartupFrames': 'startup_frames', 'ActiveFrames': 'active_frames',
 moves = {str(move.input_label): move for move in first.moves}
 with (Path(unreal.Paths.project_dir()) / 'data/shared_normals.csv').open(encoding='utf-8', newline='') as seed:
     rows = list(csv.DictReader(seed))
-assert len(first.moves) == len(moves) == len(rows) == 4
+assert len(first.moves) == len(moves) == len(rows)
 for row in rows:
     move = moves[row['Input']]
     assert move.attack_level == getattr(unreal.FightAttackLevel, row['AttackLevel'].upper())
+    assert move.stance == getattr(unreal.FightNormalStance, row['Stance'].upper())
     assert move.notes == row['Notes']
     assert all(move.get_editor_property(prop) == float(row[column]) for column, prop in fields.items())
 

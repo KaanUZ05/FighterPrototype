@@ -32,7 +32,8 @@ namespace FightBoxes
 			FVector2D(Origin.X + Radius, Origin.Z + HalfHeight));
 	}
 
-	inline FBox2D Attack(const FVector& Origin, int32 Direction, double StandingHalfHeight, const FFightNormalMove& Move)
+	inline FBox2D Attack(const FVector& Origin, int32 Direction, double OriginHalfHeight, double StandingHalfHeight,
+		const FFightNormalMove& Move)
 	{
 		if (Move.RangeCm <= 0 || Move.HitboxWidthCm <= 0 || Move.HitboxHeightCm <= 0)
 		{
@@ -47,7 +48,12 @@ namespace FightBoxes
 		case EFightAttackLevel::Overhead: HeightFraction = 0.9; break;
 		case EFightAttackLevel::Mid: break;
 		}
-		const double CenterZ = Origin.Z + StandingHalfHeight * (2.0 * HeightFraction - 1.0);
+		// The jump kick strikes down near the feet while retaining overhead guard rules.
+		if (Move.Stance == EFightNormalStance::Airborne)
+		{
+			HeightFraction = 0.27;
+		}
+		const double CenterZ = Origin.Z - OriginHalfHeight + StandingHalfHeight * (2.0 * HeightFraction);
 		const double HalfBoxHeight = Move.HitboxHeightCm * 0.5;
 		const double Front = Origin.X + Direction * Move.RangeCm;
 		const double Back = Origin.X + Direction * FMath::Max(0.0f, Move.RangeCm - Move.HitboxWidthCm);

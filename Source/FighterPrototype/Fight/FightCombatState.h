@@ -28,14 +28,17 @@ public:
 	int64 GetNormalPhaseFrame(int64 Frame) const;
 	int64 GetStunEndFrame() const;
 	bool IsLocomotionLocked() const;
-	bool CanStartNormal() const;
+	bool CanStartNormal(EFightNormalStance Stance = EFightNormalStance::Standing) const;
 	bool TryStartNormal(const FFightNormalMove& Move, int64 Frame);
+	void Land(int64 Frame);
+	bool IsCrouchNormal() const;
 	bool EnterReaction(EFightCombatState Reaction, int64 Frame, int32 Duration);
 	void Step(int64 Frame, EFightCombatState Locomotion);
 
 private:
 	EFightCombatState State = EFightCombatState::Idle;
 	EFightNormal LastNormal = EFightNormal::LightPunch;
+	EFightNormalStance NormalStance = EFightNormalStance::Standing;
 	int64 LastNormalInstanceId = 0;
 	int64 LastNormalStartFrame = 0;
 	int64 ActiveStartsAt = 0;

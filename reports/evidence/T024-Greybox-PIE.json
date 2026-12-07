@@ -1,0 +1,21 @@
+{
+  "world": "/Game/Fight/Maps/UEDPIE_0_Lvl_FightGreybox.Lvl_FightGreybox",
+  "shared_asset": "/Game/Fight/Core/DA_SharedNormalMoves.DA_SharedNormalMoves",
+  "moves": [
+    "HK",
+    "HP",
+    "LK",
+    "LP",
+    "cLK",
+    "jLK"
+  ],
+  "crouching_started_at": 138,
+  "jumping_started_at": 185,
+  "late_air_started_at": 307,
+  "landing_recovery_observed_at": 312,
+  "max_abs_y_cm": [
+    0.0,
+    0.0
+  ],
+  "pie_stopped": true
+}

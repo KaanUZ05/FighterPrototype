@@ -15,7 +15,7 @@ bool FFightNormalActivationTest::RunTest(const FString& Parameters)
 	{
 		return false;
 	}
-	TestEqual(TEXT("Four canonical entries"), Normals->Moves.Num(), 4);
+	TestEqual(TEXT("Six canonical entries"), Normals->Moves.Num(), 6);
 	FFightCombatStateMachine A;
 	FFightCombatStateMachine B;
 	int64 Frame = 1;
@@ -54,6 +54,28 @@ bool FFightNormalActivationTest::RunTest(const FString& Parameters)
 		A.Step(Frame, State::Idle);
 		B.Step(Frame, State::Idle);
 		TestTrue(TEXT("First post-recovery frame is neutral"), A.GetState() == State::Idle && B.GetState() == State::Idle);
+	}
+	for (bool bAir : { false, true })
+	{
+		const EFightNormal Normal = bAir ? EFightNormal::JumpLightKick : EFightNormal::CrouchLightKick;
+		const FFightNormalMove* Move = Normals->FindMove(Normal);
+		if (!TestNotNull(TEXT("Shared stance normal"), Move))
+		{
+			continue;
+		}
+		FFightCombatStateMachine Fighter;
+		TestFalse(TEXT("Stance normal cannot start while standing"), Fighter.TryStartNormal(*Move, 1));
+		Fighter.Step(2, bAir ? State::Jump : State::Crouch);
+		TestTrue(TEXT("Correct stance starts the normal"), Fighter.TryStartNormal(*Move, 2));
+		if (bAir)
+		{
+			Fighter.Land(3);
+			Fighter.Step(3, State::Idle);
+			TestTrue(TEXT("Landing cancels airborne startup into recovery"), Fighter.GetState() == State::NormalRecovery);
+			Fighter.Land(4);
+			Fighter.Step(3 + Move->RecoveryFrames, State::Idle);
+			TestTrue(TEXT("Landing recovery exits on the expected frame"), Fighter.GetState() == State::Idle);
+		}
 	}
 	FFightInputBuffer Buffer;
 	constexpr EFightButton Buttons[] = { EFightButton::LightPunch, EFightButton::HeavyPunch };

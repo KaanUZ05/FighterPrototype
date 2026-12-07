@@ -14,7 +14,7 @@ bool FFightContactTest::RunTest(const FString& Parameters)
 	LP.HitboxHeightCm = 25;
 	for (int32 Facing : { 1, -1 })
 	{
-		const FBox2D Box = FightBoxes::Attack(FVector(300, 0, 90), Facing, 90, LP);
+		const FBox2D Box = FightBoxes::Attack(FVector(300, 0, 90), Facing, 90, 90, LP);
 		const auto Hurt = [Facing](double Gap, double CenterZ, double HalfHeight)
 		{
 			return FightBoxes::Hurt(FVector(300 + Facing * Gap, 0, CenterZ), 38, HalfHeight);

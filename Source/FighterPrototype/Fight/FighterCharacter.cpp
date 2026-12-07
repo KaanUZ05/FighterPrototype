@@ -150,9 +150,19 @@ void AFighterCharacter::Jump()
 
 void AFighterCharacter::Crouch(bool bClientSimulation)
 {
+	bDeferredUncrouch = false;
 	if (!CombatState.IsLocomotionLocked())
 	{
 		Super::Crouch(bClientSimulation);
+	}
+}
+
+void AFighterCharacter::UnCrouch(bool bClientSimulation)
+{
+	bDeferredUncrouch = CombatState.IsCrouchNormal();
+	if (!bDeferredUncrouch)
+	{
+		Super::UnCrouch(bClientSimulation);
 	}
 }
 
@@ -172,13 +182,21 @@ void AFighterCharacter::StepCombat(int64 Frame)
 	{
 		Locomotion = EFightCombatState::Walk;
 	}
+	if (Movement->IsMovingOnGround())
+	{
+		CombatState.Land(Frame);
+	}
 	CombatState.Step(Frame, Locomotion);
+	if (bDeferredUncrouch && !CombatState.IsLocomotionLocked())
+	{
+		UnCrouch();
+	}
 	TryActivateBufferedNormal(Frame);
 }
 
 void AFighterCharacter::TryActivateBufferedNormal(int64 Frame)
 {
-	if (!CombatState.CanStartNormal() || !SharedNormals)
+	if (CombatState.IsLocomotionLocked() || !SharedNormals)
 	{
 		return;
 	}
@@ -188,11 +206,26 @@ void AFighterCharacter::TryActivateBufferedNormal(int64 Frame)
 	const TOptional<EFightButton> Button = CombatInput.ConsumeOldestPress(NormalButtons);
 	if (Button)
 	{
-		const FFightNormalMove* Move = SharedNormals->FindMove(ToNormal(*Button));
+		EFightNormal Normal = ToNormal(*Button);
+		if (Normal == EFightNormal::LightKick)
+		{
+			if (GetCombatState() == EFightCombatState::Crouch)
+			{
+				Normal = EFightNormal::CrouchLightKick;
+			}
+			else if (GetCombatState() == EFightCombatState::Jump)
+			{
+				Normal = EFightNormal::JumpLightKick;
+			}
+		}
+		const FFightNormalMove* Move = SharedNormals->FindMove(Normal);
 		if (Move && CombatState.TryStartNormal(*Move, Frame))
 		{
 			ConsumeMovementInputVector();
-			GetCharacterMovement()->StopMovementImmediately();
+			if (Move->Stance != EFightNormalStance::Airborne)
+			{
+				GetCharacterMovement()->StopMovementImmediately();
+			}
 		}
 	}
 }
@@ -221,6 +254,7 @@ FBox2D AFighterCharacter::GetAttackBox() const
 		return FBox2D(ForceInit);
 	}
 	return FightBoxes::Attack(GetActorLocation(), GetActorForwardVector().X > 0.0 ? 1 : -1,
+		IsCrouched() ? SharedStats->CrouchingHalfHeight : SharedStats->StandingHalfHeight,
 		SharedStats->StandingHalfHeight, *Move);
 }
 

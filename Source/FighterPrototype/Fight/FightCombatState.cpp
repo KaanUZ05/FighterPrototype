@@ -6,19 +6,25 @@ bool FFightCombatStateMachine::IsLocomotionLocked() const
 		&& State != EFightCombatState::Crouch && State != EFightCombatState::Jump;
 }
 
-bool FFightCombatStateMachine::CanStartNormal() const
+bool FFightCombatStateMachine::CanStartNormal(EFightNormalStance Stance) const
 {
-	// Shared eligibility point for later cancel rules. These standing normals have no cancel windows.
-	return State == EFightCombatState::Idle || State == EFightCombatState::Walk;
+	switch (Stance)
+	{
+	case EFightNormalStance::Standing: return State == EFightCombatState::Idle || State == EFightCombatState::Walk;
+	case EFightNormalStance::Crouching: return State == EFightCombatState::Crouch;
+	case EFightNormalStance::Airborne: return State == EFightCombatState::Jump;
+	}
+	return false;
 }
 
 bool FFightCombatStateMachine::TryStartNormal(const FFightNormalMove& Move, int64 Frame)
 {
-	if (!CanStartNormal() || Move.StartupFrames < 0 || Move.ActiveFrames < 1 || Move.RecoveryFrames < 0)
+	if (!CanStartNormal(Move.Stance) || Move.StartupFrames < 0 || Move.ActiveFrames < 1 || Move.RecoveryFrames < 0)
 	{
 		return false;
 	}
 	LastNormal = Move.Move;
+	NormalStance = Move.Stance;
 	++LastNormalInstanceId;
 	LastNormalStartFrame = Frame;
 	ActiveStartsAt = Frame + Move.StartupFrames;
@@ -26,6 +32,26 @@ bool FFightCombatStateMachine::TryStartNormal(const FFightNormalMove& Move, int6
 	EndsAt = RecoveryStartsAt + Move.RecoveryFrames;
 	State = Move.StartupFrames > 0 ? EFightCombatState::NormalStartup : EFightCombatState::NormalActive;
 	return true;
+}
+
+void FFightCombatStateMachine::Land(int64 Frame)
+{
+	if (NormalStance == EFightNormalStance::Airborne &&
+		(State == EFightCombatState::NormalStartup || State == EFightCombatState::NormalActive))
+	{
+		if (Frame < RecoveryStartsAt)
+		{
+			EndsAt = Frame + (EndsAt - RecoveryStartsAt);
+			RecoveryStartsAt = Frame;
+		}
+		State = EFightCombatState::NormalRecovery;
+	}
+}
+
+bool FFightCombatStateMachine::IsCrouchNormal() const
+{
+	return NormalStance == EFightNormalStance::Crouching && (
+		State == EFightCombatState::NormalStartup || State == EFightCombatState::NormalActive || State == EFightCombatState::NormalRecovery);
 }
 
 int64 FFightCombatStateMachine::GetNormalPhaseFrame(int64 Frame) const
