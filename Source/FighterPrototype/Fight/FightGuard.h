@@ -20,6 +20,7 @@ namespace FightGuard
 		case EFightCombatState::Idle:
 		case EFightCombatState::Walk:
 		case EFightCombatState::Crouch:
+		case EFightCombatState::Blockstun:
 			return bCrouched ? EFightGuard::Crouching : EFightGuard::Standing;
 		default:
 			return EFightGuard::None;

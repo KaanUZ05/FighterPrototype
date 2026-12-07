@@ -60,6 +60,12 @@ public:
 	const FFightInputSnapshot& GetSnapshot() const { return Snapshot; }
 	const TArray<FFightBufferedEdge>& GetBuffered() const { return Buffered; }
 
+	void ClearCommands()
+	{
+		Pending.Reset();
+		Buffered.Reset();
+	}
+
 	TOptional<EFightButton> ConsumeOldestPress(TConstArrayView<EFightButton> Buttons)
 	{
 		for (FFightBufferedEdge& Command : Buffered)

@@ -1,0 +1,30 @@
+{
+  "world": "/Game/Fight/Maps/UEDPIE_0_Lvl_FightGreybox.Lvl_FightGreybox",
+  "cases": [
+    {
+      "slot": 0,
+      "blocked": false,
+      "duration": 17,
+      "reply_frame_offset": 17
+    },
+    {
+      "slot": 0,
+      "blocked": true,
+      "duration": 11,
+      "reply_frame_offset": 11
+    },
+    {
+      "slot": 1,
+      "blocked": false,
+      "duration": 17,
+      "reply_frame_offset": 17
+    },
+    {
+      "slot": 1,
+      "blocked": true,
+      "duration": 11,
+      "reply_frame_offset": 11
+    }
+  ],
+  "pie_stopped": true
+}

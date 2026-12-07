@@ -26,6 +26,7 @@ public:
 	int64 GetLastNormalInstanceId() const { return LastNormalInstanceId; }
 	int64 GetLastNormalStartFrame() const { return LastNormalStartFrame; }
 	int64 GetNormalPhaseFrame(int64 Frame) const;
+	int64 GetStunEndFrame() const;
 	bool IsLocomotionLocked() const;
 	bool CanStartNormal() const;
 	bool TryStartNormal(const FFightNormalMove& Move, int64 Frame);

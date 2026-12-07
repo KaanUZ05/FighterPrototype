@@ -265,6 +265,7 @@ TOptional<FFightImpact> AFighterCharacter::ReceiveContact(const AFighterCharacte
 	if (Health == 0)
 	{
 		CombatState.EnterReaction(EFightCombatState::KO, Contact.Frame, 0);
+		CombatInput.ClearCommands();
 	}
 	else if (Hitstun > 0)
 	{
@@ -324,6 +325,10 @@ void AFighterCharacter::SampleCombatInput(int64 Frame)
 	if (SharedStats)
 	{
 		CombatInput.Sample(Frame, GetActorForwardVector().X > 0.0, FMath::Max(1, SharedStats->InputBufferFrames));
+		if (GetCombatState() == EFightCombatState::KO)
+		{
+			CombatInput.ClearCommands();
+		}
 	}
 }
 

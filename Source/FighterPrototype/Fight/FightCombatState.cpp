@@ -46,9 +46,19 @@ bool FFightCombatStateMachine::EnterReaction(EFightCombatState Reaction, int64 F
 	{
 		return false;
 	}
+	if (State == EFightCombatState::Hitstun && Reaction == EFightCombatState::Blockstun)
+	{
+		return false;
+	}
+	const int64 NewEnd = Reaction == EFightCombatState::KO ? 0 : Frame + Duration;
+	EndsAt = State == Reaction ? FMath::Max(EndsAt, NewEnd) : NewEnd;
 	State = Reaction;
-	EndsAt = Frame + Duration;
 	return true;
+}
+
+int64 FFightCombatStateMachine::GetStunEndFrame() const
+{
+	return State == EFightCombatState::Hitstun || State == EFightCombatState::Blockstun ? EndsAt : 0;
 }
 
 void FFightCombatStateMachine::Step(int64 Frame, EFightCombatState Locomotion)

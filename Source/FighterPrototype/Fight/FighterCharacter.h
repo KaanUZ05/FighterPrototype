@@ -53,6 +53,9 @@ public:
 	EFightCombatState GetCombatState() const { return CombatState.GetState(); }
 
 	UFUNCTION(BlueprintPure, Category = "Combat")
+	int64 GetStunEndFrame() const { return CombatState.GetStunEndFrame(); }
+
+	UFUNCTION(BlueprintPure, Category = "Combat")
 	EFightNormal GetLastNormal() const { return CombatState.GetLastNormal(); }
 
 	UFUNCTION(BlueprintPure, Category = "Combat")

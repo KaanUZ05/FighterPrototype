@@ -58,6 +58,18 @@ bool FFightCombatStateTest::RunTest(const FString& Parameters)
 		|| A.EnterReaction(State::Hitstun, Frame + 4, 5));
 	A.Step(Frame + 20, State::Idle);
 	TestTrue(TEXT("KO remains terminal"), A.GetState() == State::KO && !A.CanStartNormal());
+
+	FFightCombatStateMachine Reaction;
+	TestTrue(TEXT("Blockstun can begin from attack startup"), Reaction.TryStartNormal(Move, 100)
+		&& Reaction.EnterReaction(State::Blockstun, 101, 12));
+	TestTrue(TEXT("Shorter refresh preserves existing blockstun"), Reaction.EnterReaction(State::Blockstun, 102, 3));
+	TestEqual(TEXT("Blockstun expiry stays at longest deadline"), Reaction.GetStunEndFrame(), int64(113));
+	TestTrue(TEXT("A hit beats blockstun"), Reaction.EnterReaction(State::Hitstun, 103, 6));
+	TestFalse(TEXT("Blockstun cannot replace hitstun"), Reaction.EnterReaction(State::Blockstun, 104, 12));
+	Reaction.Step(108, State::Idle);
+	TestFalse(TEXT("Attack blocked on final stunned frame"), Reaction.TryStartNormal(Move, 108));
+	Reaction.Step(109, State::Idle);
+	TestTrue(TEXT("Attack allowed on first unstunned frame"), Reaction.TryStartNormal(Move, 109));
 	return true;
 }
 #endif

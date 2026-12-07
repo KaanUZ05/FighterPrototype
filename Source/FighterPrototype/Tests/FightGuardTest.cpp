@@ -25,6 +25,7 @@ bool FFightGuardTest::RunTest(const FString& Parameters)
 		const FFightInputSnapshot& Input = Buffer.GetSnapshot();
 		TestTrue(TEXT("Back permits symmetrical standing guard"), FightGuard::Resolve(State::Idle, Input, true, false) == EFightGuard::Standing);
 		TestTrue(TEXT("Down and back permit symmetrical crouching guard"), FightGuard::Resolve(State::Crouch, Input, true, true) == EFightGuard::Crouching);
+		TestTrue(TEXT("Held back can maintain blockstun guard"), FightGuard::Resolve(State::Blockstun, Input, true, false) == EFightGuard::Standing);
 		for (State Locked : { State::Jump, State::NormalStartup, State::NormalActive, State::NormalRecovery, State::Hitstun, State::KO })
 		{
 			TestTrue(TEXT("Unavailable state cannot guard"), FightGuard::Resolve(Locked, Input, true, false) == EFightGuard::None);

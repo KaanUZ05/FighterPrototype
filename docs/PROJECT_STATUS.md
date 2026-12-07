@@ -1,6 +1,6 @@
 # PROJECT STATUS — handoff log (update after every task)
 
-**Current engineering stage:** PHASE_03 / T022 verified.
+**Current engineering stage:** PHASE_03 / T023 verified.
 
 ## Observed evidence from the user's Codex result (2026-11-25)
 
@@ -67,10 +67,12 @@
 
 `T022` — PASS. [Directional guard and block outcomes](../reports/TASK_022_RESULT.md).
 
+`T023` — PASS. [Stun priority and first legal buffered frame](../reports/TASK_023_RESULT.md).
+
 ## Blockers
 
 Physical G1 and G2 owner playtests remain unverified. The owner's request for T022–T026 authorized the engineering transition into Phase 03.
 
 ## Next task
 
-`T023` — Hitstun, Blockstun and Recovery.
+`T024` — Shared Crouch and Jump Normals.
