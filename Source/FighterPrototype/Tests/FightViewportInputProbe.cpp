@@ -8,6 +8,20 @@
 
 namespace
 {
+	FAutoConsoleCommandWithWorldAndArgs RoundClockProbe(
+		TEXT("Fight.TestRoundFrames"), TEXT("PIE input probe: limit the current round to <frames>"),
+		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+		{
+			if (AFightGameMode* Mode = World && World->IsPlayInEditor() ? World->GetAuthGameMode<AFightGameMode>() : nullptr)
+			{
+				int32 Frames;
+				if (Args.Num() == 1 && LexTryParseString(Frames, *Args[0]) && Frames > 0)
+				{
+					Mode->LimitRoundFramesForPIE(Frames);
+				}
+			}
+		}));
+
 	// Send synthetic device events through the actual viewport, including its input overrides.
 	FAutoConsoleCommandWithWorldAndArgs ViewportInputProbe(
 		TEXT("Fight.TestViewportInput"), TEXT("PIE input probe: <key> <press|release|axis> [axis value]"),

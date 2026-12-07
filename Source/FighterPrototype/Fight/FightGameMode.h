@@ -2,6 +2,7 @@
 
 #include "FightCombatClock.h"
 #include "FightImpact.h"
+#include "FightMatch.h"
 #include "GameFramework/GameModeBase.h"
 #include "FightGameMode.generated.h"
 
@@ -13,6 +14,7 @@ struct FInputKeyEventArgs;
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FFightImpactEvent, const FFightImpact&, Impact);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FFightRoundKOEvent, FName, WinnerSlot, int64, Frame);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE(FFightMatchStateEvent);
 
 enum class EFightDebugBoxType : uint8 { Push, Hurt, Attack };
 
@@ -50,11 +52,36 @@ public:
 	UPROPERTY(BlueprintAssignable, Category = "Combat|Round")
 	FFightRoundKOEvent OnRoundKO;
 
-	UFUNCTION(BlueprintPure, Category = "Combat|Round")
-	bool IsRoundEnded() const { return bRoundEnded; }
+	UPROPERTY(BlueprintAssignable, Category = "Combat|Round")
+	FFightMatchStateEvent OnMatchStateChanged;
 
 	UFUNCTION(BlueprintPure, Category = "Combat|Round")
-	FName GetRoundWinner() const { return RoundWinner; }
+	bool IsRoundEnded() const { return Match.IsRoundEnded(); }
+
+	UFUNCTION(BlueprintPure, Category = "Combat|Round")
+	FName GetRoundWinner() const;
+
+	UFUNCTION(BlueprintPure, Category = "Combat|Round")
+	EFightMatchPhase GetMatchPhase() const { return Match.GetPhase(); }
+
+	UFUNCTION(BlueprintPure, Category = "Combat|Round")
+	EFightRoundEnd GetRoundEndReason() const { return Match.GetRoundEnd(); }
+
+	UFUNCTION(BlueprintPure, Category = "Combat|Round")
+	int32 GetRoundNumber() const { return Match.GetRoundNumber(); }
+
+	UFUNCTION(BlueprintPure, Category = "Combat|Round")
+	int32 GetRoundWins(int32 Slot) const { return Match.GetWins(Slot); }
+
+	UFUNCTION(BlueprintPure, Category = "Combat|Round")
+	int32 GetRoundFramesRemaining() const { return Match.GetRoundFrames(); }
+
+	UFUNCTION(BlueprintPure, Category = "Combat|Round")
+	int32 GetCountdownFramesRemaining() const { return Match.GetCountdownFrames(); }
+
+#if WITH_EDITOR && WITH_DEV_AUTOMATION_TESTS
+	void LimitRoundFramesForPIE(int32 Frames) { Match.LimitRoundFramesForPIE(Frames); }
+#endif
 
 	UFUNCTION(BlueprintPure, Category = "Combat|Round")
 	int32 GetRoundKOCount() const { return RoundKOCount; }
@@ -84,7 +111,8 @@ private:
 	void UpdateFightView();
 	void SetSharedView(APlayerController& Controller) const;
 	void ResolveContacts(int64 Frame);
-	void ResolveRoundKO(int64 Frame);
+	void StepMatch(int64 Frame);
+	void FinishRound(EFightRoundEnd Reason, int64 Frame);
 	void UpdateMovementFreeze();
 
 	UPROPERTY(Transient)
@@ -100,11 +128,10 @@ private:
 	bool bChangedSplitScreenOverride = false;
 	bool bPreviousSplitScreenOverride = false;
 	FFightCombatClock CombatClock;
+	FFightMatch Match;
 	bool bCombatPaused = false;
 	bool bCombatDebug = false;
 	bool bCombatMovementFrozen = false;
-	bool bRoundEnded = false;
-	FName RoundWinner;
 	int32 RoundKOCount = 0;
 
 #if !(UE_BUILD_SHIPPING || UE_BUILD_TEST)

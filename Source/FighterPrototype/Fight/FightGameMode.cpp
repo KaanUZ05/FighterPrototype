@@ -196,6 +196,9 @@ void AFightGameMode::StartPlay()
 
 	if (FighterA && FighterB)
 	{
+		FighterA->FinishRound();
+		FighterB->FinishRound();
+		UpdateMovementFreeze();
 		FightCamera = GetWorld()->SpawnActor<AFightCameraActor>();
 		UpdateFightView();
 		SetActorTickEnabled(true);
@@ -206,6 +209,7 @@ void AFightGameMode::StartPlay()
 				SetSharedView(*Player);
 			}
 		}
+		OnMatchStateChanged.Broadcast();
 	}
 }
 
@@ -224,14 +228,9 @@ void AFightGameMode::Tick(float DeltaSeconds)
 	}
 	const FFightClockTick ClockTick = CombatClock.Advance(DeltaSeconds, bPaused, [this](int64 Frame)
 	{
-		if (!bRoundEnded && IsValid(FighterA) && IsValid(FighterB))
+		if (IsValid(FighterA) && IsValid(FighterB))
 		{
-			FighterA->SampleCombatInput(Frame);
-			FighterB->SampleCombatInput(Frame);
-			FighterA->StepCombat(Frame);
-			FighterB->StepCombat(Frame);
-			ResolveContacts(Frame);
-			ResolveRoundKO(Frame);
+			StepMatch(Frame);
 		}
 	});
 	if (ClockTick.DroppedFrames > 0.0)
@@ -240,7 +239,7 @@ void AFightGameMode::Tick(float DeltaSeconds)
 			ClockTick.DroppedFrames, FFightCombatClock::MaxStepsPerTick);
 	}
 	UpdateMovementFreeze();
-	if (bPaused || bRoundEnded)
+	if (bPaused || Match.GetPhase() != EFightMatchPhase::Fighting)
 	{
 		return;
 	}
@@ -261,7 +260,7 @@ void AFightGameMode::Tick(float DeltaSeconds)
 
 void AFightGameMode::UpdateMovementFreeze()
 {
-	const bool bShouldFreeze = bRoundEnded || GetHitstopRemaining() > 0;
+	const bool bShouldFreeze = Match.GetPhase() != EFightMatchPhase::Fighting || GetHitstopRemaining() > 0;
 	if (bShouldFreeze != bCombatMovementFrozen && IsValid(FighterA) && IsValid(FighterB))
 	{
 		bCombatMovementFrozen = bShouldFreeze;
@@ -270,40 +269,93 @@ void AFightGameMode::UpdateMovementFreeze()
 	}
 }
 
-void AFightGameMode::ResolveRoundKO(int64 Frame)
+void AFightGameMode::StepMatch(int64 Frame)
 {
-	const bool bAKO = FighterA->GetCombatState() == EFightCombatState::KO;
-	const bool bBKO = FighterB->GetCombatState() == EFightCombatState::KO;
-	if (!bAKO && !bBKO)
+	const EFightMatchPhase Phase = Match.GetPhase();
+	if (Phase == EFightMatchPhase::Countdown)
+	{
+		if (Match.StepCountdown())
+		{
+			FighterA->OpenRoundInput();
+			FighterB->OpenRoundInput();
+		}
+		if (Match.GetCountdownFrames() % FFightCombatClock::FramesPerSecond == 0)
+		{
+			OnMatchStateChanged.Broadcast();
+		}
+		return;
+	}
+	if (Phase == EFightMatchPhase::RoundOver && Match.StepResult())
+	{
+		ResetRound();
+		return;
+	}
+	if (Phase != EFightMatchPhase::Fighting)
 	{
 		return;
 	}
-	bRoundEnded = true;
-	RoundWinner = bAKO == bBKO ? NAME_None : bAKO ? SlotB : SlotA;
-	++RoundKOCount;
+	FighterA->SampleCombatInput(Frame);
+	FighterB->SampleCombatInput(Frame);
+	FighterA->StepCombat(Frame);
+	FighterB->StepCombat(Frame);
+	ResolveContacts(Frame);
+	const bool bTimedOut = Match.StepRoundClock();
+	if (FighterA->GetHealth() == 0 || FighterB->GetHealth() == 0)
+	{
+		FinishRound(EFightRoundEnd::KO, Frame);
+	}
+	else if (bTimedOut)
+	{
+		FinishRound(EFightRoundEnd::Timeout, Frame);
+	}
+	else if (Match.GetRoundFrames() % FFightCombatClock::FramesPerSecond == 0)
+	{
+		OnMatchStateChanged.Broadcast();
+	}
+}
+
+FName AFightGameMode::GetRoundWinner() const
+{
+	return Match.GetRoundWinner() == 0 ? SlotA : (Match.GetRoundWinner() == 1 ? SlotB : NAME_None);
+}
+
+void AFightGameMode::FinishRound(EFightRoundEnd Reason, int64 Frame)
+{
+	if (!Match.FinishRound(Reason, FighterA->GetHealth(), FighterB->GetHealth()))
+	{
+		return;
+	}
 	FighterA->FinishRound();
 	FighterB->FinishRound();
 #if !(UE_BUILD_SHIPPING || UE_BUILD_TEST)
 	StopDummyCommand();
 #endif
-	OnRoundKO.Broadcast(RoundWinner, Frame);
+	if (Reason == EFightRoundEnd::KO)
+	{
+		++RoundKOCount;
+		OnRoundKO.Broadcast(GetRoundWinner(), Frame);
+	}
+	OnMatchStateChanged.Broadcast();
 }
 
 bool AFightGameMode::ResetRound()
 {
+	if (Match.GetPhase() != EFightMatchPhase::RoundOver || !IsValid(FighterA) || !IsValid(FighterB))
+	{
+		return false;
+	}
 	const APlayerStart* StartA = FindSlotStart(SlotA);
 	const APlayerStart* StartB = FindSlotStart(SlotB);
-	if (!bRoundEnded || !IsValid(FighterA) || !IsValid(FighterB) || !StartA || !StartB)
+	if (!StartA || !StartB || !Match.BeginNextRound())
 	{
 		return false;
 	}
 	CombatClock.ClearHitstop();
 	FighterA->ResetForRound(StartA->GetActorTransform());
 	FighterB->ResetForRound(StartB->GetActorTransform());
-	RoundWinner = NAME_None;
-	bRoundEnded = false;
 	UpdateMovementFreeze();
 	UpdateFightView();
+	OnMatchStateChanged.Broadcast();
 	return true;
 }
 
@@ -375,9 +427,13 @@ TArray<FString> AFightGameMode::GetCombatDebugLines() const
 			Lines[0] += FString::Printf(TEXT("   Hitstop %d"), GetHitstopRemaining());
 		}
 		Lines.Add(TEXT("Red attack   Cyan hurt   Green push"));
-		if (bRoundEnded)
+		Lines.Add(FString::Printf(TEXT("Round %d  %d-%d  Time %.1f  %s"), GetRoundNumber(), GetRoundWins(0), GetRoundWins(1),
+			static_cast<double>(GetRoundFramesRemaining()) / FFightCombatClock::FramesPerSecond,
+			*StaticEnum<EFightMatchPhase>()->GetNameStringByValue(static_cast<int64>(GetMatchPhase()))));
+		if (IsRoundEnded())
 		{
-			Lines.Add(RoundWinner.IsNone() ? TEXT("Double KO") : FString::Printf(TEXT("KO   Winner %s"), *RoundWinner.ToString()));
+			const FName Winner = GetRoundWinner();
+			Lines.Add(Winner.IsNone() ? FString(TEXT("Draw")) : FString::Printf(TEXT("Round winner %s"), *Winner.ToString()));
 		}
 		if (IsValid(FighterA) && IsValid(FighterB))
 		{
@@ -434,7 +490,7 @@ bool AFightGameMode::RouteGamepadKey(const FInputKeyEventArgs& Event)
 #if !(UE_BUILD_SHIPPING || UE_BUILD_TEST)
 bool AFightGameMode::RunDummyCommand(float Direction, float Duration, bool bJump, bool bCrouch)
 {
-	if (bRoundEnded || bGamepadUsed || !IsValid(FighterB) || !FMath::IsFinite(Direction) || FMath::Abs(Direction) > 1.0f
+	if (Match.GetPhase() != EFightMatchPhase::Fighting || bGamepadUsed || !IsValid(FighterB) || !FMath::IsFinite(Direction) || FMath::Abs(Direction) > 1.0f
 		|| !FMath::IsFinite(Duration) || Duration < 0.0f || Duration > 5.0f)
 	{
 		return false;

@@ -424,6 +424,11 @@ void AFighterCharacter::ResetForRound(const FTransform& Spawn)
 	Movement->SetMovementMode(MOVE_Walking);
 	Movement->StopMovementImmediately();
 	Movement->MaxWalkSpeed = SharedStats->ForwardWalkSpeed;
+}
+
+void AFighterCharacter::OpenRoundInput()
+{
+	CombatInput.ResetForRound();
 	bRoundLocked = false;
 }
 

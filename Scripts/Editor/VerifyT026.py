@@ -104,6 +104,8 @@ async def reset(slot):
     send('D', 'release')
     send('J' if slot != 0 else 'Gamepad_FaceButton_Left', 'release')
     send(heavy[slot], 'release')
+    if hasattr(mode, 'get_match_phase'):
+        await wait_for(lambda: mode.get_match_phase() == unreal.FightMatchPhase.FIGHTING, 'next round opens')
     await wait_frames(3)
     send(heavy[slot], 'press')
     await wait_for(lambda: fighters[slot].get_last_normal_instance_id() == 1, 'fresh action after reset')

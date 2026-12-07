@@ -1,0 +1,43 @@
+{
+  "world": "/Game/Fight/Maps/UEDPIE_0_Lvl_FightGreybox.Lvl_FightGreybox",
+  "timer_seed_frames": 5940,
+  "paused_countdown": [
+    308,
+    180,
+    5940
+  ],
+  "paused_round": [
+    180,
+    0,
+    5940
+  ],
+  "draw_replayed_round": 1,
+  "scores": [
+    {
+      "score": [
+        1,
+        0
+      ],
+      "winner": "FighterA",
+      "round": 1
+    },
+    {
+      "score": [
+        1,
+        1
+      ],
+      "winner": "FighterB",
+      "round": 2
+    },
+    {
+      "score": [
+        1,
+        2
+      ],
+      "winner": "FighterB",
+      "round": 3
+    }
+  ],
+  "final_phase": "<FightMatchPhase.MATCH_OVER: 3>",
+  "pie_stopped": true
+}

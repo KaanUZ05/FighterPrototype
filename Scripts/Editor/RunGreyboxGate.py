@@ -62,6 +62,16 @@ class Editor:
 
     def probe(self, task):
         script = Path(__file__).with_name(f'Verify{task}.py').read_text(encoding='utf-8')
+        if task not in ('T027', 'T028', 'T029', 'T030'):
+            script = """_probe_world = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_game_world()
+_probe_mode = unreal.GameplayStatics.get_game_mode(_probe_world)
+if hasattr(_probe_mode, 'get_match_phase'):
+    for _probe_tick in range(1500):
+        if _probe_mode.get_match_phase() == unreal.FightMatchPhase.FIGHTING:
+            break
+        await asyncio.sleep(0)
+    assert _probe_mode.get_match_phase() == unreal.FightMatchPhase.FIGHTING
+""" + script
         return json.loads(self.value(self.tool('editor_toolset.toolsets.python_scripting.PythonScriptingTools',
             'execute_python', {'script': {'language': 'Python', 'content': script}})))
 

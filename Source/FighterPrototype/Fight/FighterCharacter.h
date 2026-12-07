@@ -35,6 +35,7 @@ public:
 	TOptional<FFightImpact> ReceiveContact(const AFighterCharacter& Attacker, const FFightContact& Contact);
 	void SetCombatMovementFrozen(bool bFrozen);
 	void FinishRound();
+	void OpenRoundInput();
 	void ResetForRound(const FTransform& Spawn);
 
 	UFUNCTION(BlueprintPure, Category = "Combat")
