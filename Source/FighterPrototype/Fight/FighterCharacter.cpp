@@ -136,7 +136,7 @@ void AFighterCharacter::PostInitializeComponents()
 
 void AFighterCharacter::MoveHorizontal(float WorldX)
 {
-	if (SharedStats && !IsCrouched() && !CombatState.IsLocomotionLocked())
+	if (SharedStats && !bRoundLocked && !CombatInput.IsHorizontalSuppressed() && !IsCrouched() && !CombatState.IsLocomotionLocked())
 	{
 		const bool bForward = WorldX * GetActorForwardVector().X > 0.0;
 		GetCharacterMovement()->MaxWalkSpeed = bForward ? SharedStats->ForwardWalkSpeed : SharedStats->BackwardWalkSpeed;
@@ -146,7 +146,7 @@ void AFighterCharacter::MoveHorizontal(float WorldX)
 
 void AFighterCharacter::Jump()
 {
-	if (!CombatState.IsLocomotionLocked())
+	if (!bRoundLocked && !CombatState.IsLocomotionLocked())
 	{
 		Super::Jump();
 	}
@@ -155,7 +155,7 @@ void AFighterCharacter::Jump()
 void AFighterCharacter::Crouch(bool bClientSimulation)
 {
 	bDeferredUncrouch = false;
-	if (!CombatState.IsLocomotionLocked())
+	if (!bRoundLocked && !CombatState.IsLocomotionLocked())
 	{
 		Super::Crouch(bClientSimulation);
 	}
@@ -388,6 +388,43 @@ void AFighterCharacter::SetCombatMovementFrozen(bool bFrozen)
 		Movement->SetComponentTickEnabled(true);
 		bRestoreMovementTick = false;
 	}
+}
+
+void AFighterCharacter::FinishRound()
+{
+	bRoundLocked = true;
+	CombatInput.ClearCommands();
+	CombatState.FinishRound();
+	ChainCancels = 0;
+	ConfirmedComboHits = 0;
+	ConsumeMovementInputVector();
+	StopJumping();
+	GetCharacterMovement()->StopMovementImmediately();
+}
+
+void AFighterCharacter::ResetForRound(const FTransform& Spawn)
+{
+	CombatInput.ResetForRound();
+	CombatState = FFightCombatStateMachine();
+	Contacts = FFightContactTracker();
+	LastReceivedImpact = FFightImpact();
+	bDeferredUncrouch = false;
+	Health = SharedStats->MaxHealth;
+
+	UCharacterMovementComponent* Movement = GetCharacterMovement();
+	ConsumeMovementInputVector();
+	StopJumping();
+	Super::UnCrouch();
+	SetActorLocationAndRotation(Spawn.GetLocation(), Spawn.GetRotation(), false, nullptr, ETeleportType::TeleportPhysics);
+	if (IsCrouched())
+	{
+		Movement->UnCrouch(false);
+		SetActorLocation(Spawn.GetLocation(), false, nullptr, ETeleportType::TeleportPhysics);
+	}
+	Movement->SetMovementMode(MOVE_Walking);
+	Movement->StopMovementImmediately();
+	Movement->MaxWalkSpeed = SharedStats->ForwardWalkSpeed;
+	bRoundLocked = false;
 }
 
 FString AFighterCharacter::GetCombatStateDebug() const

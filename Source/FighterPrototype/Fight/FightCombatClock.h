@@ -45,6 +45,7 @@ public:
 	int64 GetFrame() const { return Frame; }
 	int32 GetHitstopRemaining() const { return HitstopRemaining; }
 	void RequestHitstop(int32 Frames) { HitstopRemaining = FMath::Max(HitstopRemaining, Frames); }
+	void ClearHitstop() { HitstopRemaining = 0; }
 
 private:
 	int64 Frame = 0;

@@ -72,6 +72,15 @@ bool FFightCombatStateMachine::IsCrouchNormal() const
 		State == EFightCombatState::NormalStartup || State == EFightCombatState::NormalActive || State == EFightCombatState::NormalRecovery);
 }
 
+void FFightCombatStateMachine::FinishRound()
+{
+	if (State != EFightCombatState::KO)
+	{
+		State = EFightCombatState::Idle;
+	}
+	EndsAt = 0;
+}
+
 int64 FFightCombatStateMachine::GetNormalPhaseFrame(int64 Frame) const
 {
 	switch (State)

@@ -1,0 +1,39 @@
+{
+  "world": "/Game/Fight/Maps/UEDPIE_0_Lvl_FightGreybox.Lvl_FightGreybox",
+  "rounds": [
+    {
+      "winner": "FighterA",
+      "round": 1,
+      "hits": 15,
+      "final_damage": 20,
+      "ko_frame": 689,
+      "reset_spawn_x": [
+        -220.0,
+        220.0
+      ]
+    },
+    {
+      "winner": "FighterB",
+      "round": 2,
+      "hits": 15,
+      "final_damage": 20,
+      "ko_frame": 1317,
+      "reset_spawn_x": [
+        -220.0,
+        220.0
+      ]
+    }
+  ],
+  "delegate_events": [
+    {
+      "winner": "FighterA",
+      "frame": 689
+    },
+    {
+      "winner": "FighterB",
+      "frame": 1317
+    }
+  ],
+  "screenshot": "reports/evidence/T026-KO-PIE.png",
+  "pie_stopped": true
+}

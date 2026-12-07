@@ -25,7 +25,7 @@ public:
 	void Crouch(bool bClientSimulation = false) override;
 	void UnCrouch(bool bClientSimulation = false) override;
 	void SetCombatHorizontal(float WorldX) { CombatInput.SetHorizontal(WorldX); }
-	void RecordCombatButton(EFightButton Button, bool bPressed) { CombatInput.RecordButton(Button, bPressed); }
+	void RecordCombatButton(EFightButton Button, bool bPressed) { CombatInput.RecordButton(Button, bPressed, !bRoundLocked); }
 	void SampleCombatInput(int64 Frame);
 	void StepCombat(int64 Frame);
 	FBox2D GetHurtBox() const;
@@ -34,6 +34,8 @@ public:
 	TOptional<FFightContact> TryContact(const AFighterCharacter& Defender, int64 Frame);
 	TOptional<FFightImpact> ReceiveContact(const AFighterCharacter& Attacker, const FFightContact& Contact);
 	void SetCombatMovementFrozen(bool bFrozen);
+	void FinishRound();
+	void ResetForRound(const FTransform& Spawn);
 
 	UFUNCTION(BlueprintPure, Category = "Combat")
 	FFightImpact GetLastReceivedImpact() const { return LastReceivedImpact; }
@@ -89,6 +91,7 @@ private:
 	FFightImpact LastReceivedImpact;
 	bool bRestoreMovementTick = false;
 	bool bDeferredUncrouch = false;
+	bool bRoundLocked = false;
 	int32 ChainCancels = 0;
 	int32 ConfirmedComboHits = 0;
 

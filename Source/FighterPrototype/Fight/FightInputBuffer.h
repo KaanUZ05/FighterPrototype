@@ -31,24 +31,40 @@ struct FFightInputSnapshot
 class FFightInputBuffer
 {
 public:
-	void SetHorizontal(float Value) { Horizontal = Value; }
+	void SetHorizontal(float Value)
+	{
+		Horizontal = Value;
+		if (FMath::IsNearlyZero(Value))
+		{
+			bHorizontalSuppressed = false;
+		}
+	}
 
-	void RecordButton(EFightButton Button, bool bPressed)
+	bool IsHorizontalSuppressed() const { return bHorizontalSuppressed; }
+
+	void RecordButton(EFightButton Button, bool bPressed, bool bQueue = true)
 	{
 		const uint32 Mask = 1u << static_cast<uint8>(Button);
 		if (((Held & Mask) != 0) != bPressed)
 		{
 			Held = bPressed ? Held | Mask : Held & ~Mask;
-			Pending.Add({ Button, bPressed });
+			if ((SuppressedHeld & Mask) != 0)
+			{
+				SuppressedHeld &= ~Mask;
+			}
+			else if (bQueue)
+			{
+				Pending.Add({ Button, bPressed });
+			}
 		}
 	}
 
 	void Sample(int64 Frame, bool bFacingRight, int32 Window)
 	{
-		const float RelativeX = bFacingRight ? Horizontal : -Horizontal;
+		const float RelativeX = bHorizontalSuppressed ? 0.0f : (bFacingRight ? Horizontal : -Horizontal);
 		const EFightDirection Direction = FMath::IsNearlyZero(RelativeX) ? EFightDirection::Neutral
 			: RelativeX > 0.0f ? EFightDirection::Forward : EFightDirection::Back;
-		Snapshot = { Frame, Direction, Held };
+		Snapshot = { Frame, Direction, Held & ~SuppressedHeld };
 		Buffered.RemoveAll([Frame, Window](const FFightBufferedEdge& Command) { return Frame - Command.Frame >= Window; });
 		for (const FFightButtonEdge& Edge : Pending)
 		{
@@ -64,6 +80,14 @@ public:
 	{
 		Pending.Reset();
 		Buffered.Reset();
+	}
+
+	void ResetForRound()
+	{
+		ClearCommands();
+		SuppressedHeld = Held;
+		bHorizontalSuppressed = !FMath::IsNearlyZero(Horizontal);
+		Snapshot = {};
 	}
 
 	TOptional<EFightButton> ConsumeOldestPress(TConstArrayView<EFightButton> Buttons)
@@ -82,6 +106,8 @@ public:
 private:
 	float Horizontal = 0.0f;
 	uint32 Held = 0;
+	uint32 SuppressedHeld = 0;
+	bool bHorizontalSuppressed = false;
 	FFightInputSnapshot Snapshot;
 	TArray<FFightButtonEdge> Pending;
 	TArray<FFightBufferedEdge> Buffered;

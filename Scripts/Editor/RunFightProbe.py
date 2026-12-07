@@ -9,7 +9,7 @@ from RunGreyboxGate import Editor
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('task', choices=('T018', 'T019', 'T020', 'T021', 'T022', 'T023', 'T024', 'T025'))
+    parser.add_argument('task', choices=('T018', 'T019', 'T020', 'T021', 'T022', 'T023', 'T024', 'T025', 'T026'))
     parser.add_argument('--port', type=int, default=8001)
     parser.add_argument('--output', type=Path, default=Path('Saved/Automation/FightProbes'))
     args = parser.parse_args()

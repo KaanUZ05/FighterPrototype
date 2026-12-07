@@ -1,6 +1,6 @@
 # PROJECT STATUS — handoff log (update after every task)
 
-**Current engineering stage:** PHASE_03 / T025 verified.
+**Current engineering stage:** PHASE_03 / T026 verified.
 
 ## Observed evidence from the user's Codex result (2026-11-25)
 
@@ -73,10 +73,12 @@
 
 `T025` — PASS. [Shared LP–LK–HP cancel windows](../reports/TASK_025_RESULT.md).
 
+`T026` — PASS. [One KO event and clean symmetric resets](../reports/TASK_026_RESULT.md).
+
 ## Blockers
 
 Physical G1 and G2 owner playtests remain unverified. The owner's request for T022–T026 authorized the engineering transition into Phase 03.
 
 ## Next task
 
-`T026` — Health, KO and Round Reset.
+`T027` — Round Timer and Best of Three.

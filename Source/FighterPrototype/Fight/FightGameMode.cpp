@@ -38,6 +38,16 @@ namespace
 			}
 		}));
 
+	FAutoConsoleCommandWithWorld ResetRoundCommand(
+		TEXT("Fight.ResetRound"), TEXT("Reset the completed greybox round"),
+		FConsoleCommandWithWorldDelegate::CreateLambda([](UWorld* World)
+		{
+			if (AFightGameMode* Mode = World ? World->GetAuthGameMode<AFightGameMode>() : nullptr)
+			{
+				Mode->ResetRound();
+			}
+		}));
+
 	FAutoConsoleCommandWithWorldAndArgs DummyCommand(
 		TEXT("Fight.Dummy"), TEXT("Script FighterB before gamepad use: Fight.Dummy <world X -1..1> <seconds 0..5> [jump|crouch]"),
 		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
@@ -214,13 +224,14 @@ void AFightGameMode::Tick(float DeltaSeconds)
 	}
 	const FFightClockTick ClockTick = CombatClock.Advance(DeltaSeconds, bPaused, [this](int64 Frame)
 	{
-		if (IsValid(FighterA) && IsValid(FighterB))
+		if (!bRoundEnded && IsValid(FighterA) && IsValid(FighterB))
 		{
 			FighterA->SampleCombatInput(Frame);
 			FighterB->SampleCombatInput(Frame);
 			FighterA->StepCombat(Frame);
 			FighterB->StepCombat(Frame);
 			ResolveContacts(Frame);
+			ResolveRoundKO(Frame);
 		}
 	});
 	if (ClockTick.DroppedFrames > 0.0)
@@ -228,14 +239,8 @@ void AFightGameMode::Tick(float DeltaSeconds)
 		UE_LOG(LogTemp, Display, TEXT("Fight combat clock discarded %.0f overdue steps after its %d-step budget"),
 			ClockTick.DroppedFrames, FFightCombatClock::MaxStepsPerTick);
 	}
-	const bool bShouldFreeze = GetHitstopRemaining() > 0;
-	if (bShouldFreeze != bMovementFrozenByHitstop && IsValid(FighterA) && IsValid(FighterB))
-	{
-		bMovementFrozenByHitstop = bShouldFreeze;
-		FighterA->SetCombatMovementFrozen(bShouldFreeze);
-		FighterB->SetCombatMovementFrozen(bShouldFreeze);
-	}
-	if (bPaused)
+	UpdateMovementFreeze();
+	if (bPaused || bRoundEnded)
 	{
 		return;
 	}
@@ -252,6 +257,54 @@ void AFightGameMode::Tick(float DeltaSeconds)
 		}
 	}
 #endif
+}
+
+void AFightGameMode::UpdateMovementFreeze()
+{
+	const bool bShouldFreeze = bRoundEnded || GetHitstopRemaining() > 0;
+	if (bShouldFreeze != bCombatMovementFrozen && IsValid(FighterA) && IsValid(FighterB))
+	{
+		bCombatMovementFrozen = bShouldFreeze;
+		FighterA->SetCombatMovementFrozen(bShouldFreeze);
+		FighterB->SetCombatMovementFrozen(bShouldFreeze);
+	}
+}
+
+void AFightGameMode::ResolveRoundKO(int64 Frame)
+{
+	const bool bAKO = FighterA->GetCombatState() == EFightCombatState::KO;
+	const bool bBKO = FighterB->GetCombatState() == EFightCombatState::KO;
+	if (!bAKO && !bBKO)
+	{
+		return;
+	}
+	bRoundEnded = true;
+	RoundWinner = bAKO == bBKO ? NAME_None : bAKO ? SlotB : SlotA;
+	++RoundKOCount;
+	FighterA->FinishRound();
+	FighterB->FinishRound();
+#if !(UE_BUILD_SHIPPING || UE_BUILD_TEST)
+	StopDummyCommand();
+#endif
+	OnRoundKO.Broadcast(RoundWinner, Frame);
+}
+
+bool AFightGameMode::ResetRound()
+{
+	const APlayerStart* StartA = FindSlotStart(SlotA);
+	const APlayerStart* StartB = FindSlotStart(SlotB);
+	if (!bRoundEnded || !IsValid(FighterA) || !IsValid(FighterB) || !StartA || !StartB)
+	{
+		return false;
+	}
+	CombatClock.ClearHitstop();
+	FighterA->ResetForRound(StartA->GetActorTransform());
+	FighterB->ResetForRound(StartB->GetActorTransform());
+	RoundWinner = NAME_None;
+	bRoundEnded = false;
+	UpdateMovementFreeze();
+	UpdateFightView();
+	return true;
 }
 
 void AFightGameMode::ResolveContacts(int64 Frame)
@@ -322,6 +375,10 @@ TArray<FString> AFightGameMode::GetCombatDebugLines() const
 			Lines[0] += FString::Printf(TEXT("   Hitstop %d"), GetHitstopRemaining());
 		}
 		Lines.Add(TEXT("Red attack   Cyan hurt   Green push"));
+		if (bRoundEnded)
+		{
+			Lines.Add(RoundWinner.IsNone() ? TEXT("Double KO") : FString::Printf(TEXT("KO   Winner %s"), *RoundWinner.ToString()));
+		}
 		if (IsValid(FighterA) && IsValid(FighterB))
 		{
 			for (const AFighterCharacter* Fighter : { FighterA.Get(), FighterB.Get() })
@@ -377,7 +434,7 @@ bool AFightGameMode::RouteGamepadKey(const FInputKeyEventArgs& Event)
 #if !(UE_BUILD_SHIPPING || UE_BUILD_TEST)
 bool AFightGameMode::RunDummyCommand(float Direction, float Duration, bool bJump, bool bCrouch)
 {
-	if (bGamepadUsed || !IsValid(FighterB) || !FMath::IsFinite(Direction) || FMath::Abs(Direction) > 1.0f
+	if (bRoundEnded || bGamepadUsed || !IsValid(FighterB) || !FMath::IsFinite(Direction) || FMath::Abs(Direction) > 1.0f
 		|| !FMath::IsFinite(Duration) || Duration < 0.0f || Duration > 5.0f)
 	{
 		return false;

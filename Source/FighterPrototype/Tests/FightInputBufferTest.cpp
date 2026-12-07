@@ -42,6 +42,21 @@ bool FFightInputBufferTest::RunTest(const FString& Parameters)
 	}
 	A.Sample(21, false, 6);
 	TestTrue(TEXT("Release expires independently"), A.GetBuffered().IsEmpty());
+
+	A.RecordButton(EFightButton::LightPunch, true, false);
+	A.ResetForRound();
+	A.Sample(22, true, 6);
+	TestTrue(TEXT("Round reset quarantines held controls and empties the buffer"), A.IsHorizontalSuppressed()
+		&& A.GetSnapshot().Direction == EFightDirection::Neutral && A.GetSnapshot().Held == 0 && A.GetBuffered().IsEmpty());
+	A.SetHorizontal(0.0f);
+	A.RecordButton(EFightButton::LightPunch, false);
+	A.Sample(23, true, 6);
+	TestTrue(TEXT("Release rearms without queuing an old command"), !A.IsHorizontalSuppressed() && A.GetBuffered().IsEmpty());
+	A.SetHorizontal(1.0f);
+	A.RecordButton(EFightButton::LightPunch, true);
+	A.Sample(24, true, 6);
+	TestTrue(TEXT("Fresh movement and button work in the next round"), A.GetSnapshot().Direction == EFightDirection::Forward
+		&& A.GetSnapshot().IsHeld(EFightButton::LightPunch) && A.GetBuffered().Num() == 1);
 	return true;
 }
 #endif
