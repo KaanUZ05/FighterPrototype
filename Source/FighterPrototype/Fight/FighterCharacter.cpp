@@ -224,6 +224,11 @@ FBox2D AFighterCharacter::GetAttackBox() const
 		SharedStats->StandingHalfHeight, *Move);
 }
 
+EFightGuard AFighterCharacter::GetGuard() const
+{
+	return FightGuard::Resolve(GetCombatState(), CombatInput.GetSnapshot(), GetCharacterMovement()->IsMovingOnGround(), IsCrouched());
+}
+
 TOptional<FFightContact> AFighterCharacter::TryContact(const AFighterCharacter& Defender, int64 Frame)
 {
 	const int64 InstanceId = GetLastNormalInstanceId();
@@ -238,6 +243,8 @@ TOptional<FFightContact> AFighterCharacter::TryContact(const AFighterCharacter& 
 	Contact.InstanceId = InstanceId;
 	Contact.Move = GetLastNormal();
 	Contact.Direction = GetActorForwardVector().X > 0.0 ? 1 : -1;
+	const FFightNormalMove* Move = SharedNormals->FindMove(Contact.Move);
+	Contact.bBlocked = FightGuard::Blocks(Defender.GetGuard(), Move->AttackLevel);
 	Contacts.Record(Contact);
 	return Contact;
 }
@@ -251,16 +258,21 @@ TOptional<FFightImpact> AFighterCharacter::ReceiveContact(const AFighterCharacte
 		return {};
 	}
 
-	const int32 Damage = FMath::Clamp(Move->Damage, 0, Health);
+	const int32 Damage = Contact.bBlocked ? 0 : FMath::Clamp(Move->Damage, 0, Health);
 	Health -= Damage;
-	const int32 Stun = Health > 0 ? FMath::Max(0, Move->HitstunFrames) : 0;
+	const int32 Hitstun = !Contact.bBlocked && Health > 0 ? FMath::Max(0, Move->HitstunFrames) : 0;
+	const int32 Blockstun = Contact.bBlocked ? FMath::Max(0, Move->BlockstunFrames) : 0;
 	if (Health == 0)
 	{
 		CombatState.EnterReaction(EFightCombatState::KO, Contact.Frame, 0);
 	}
-	else if (Stun > 0)
+	else if (Hitstun > 0)
 	{
-		CombatState.EnterReaction(EFightCombatState::Hitstun, Contact.Frame, Stun);
+		CombatState.EnterReaction(EFightCombatState::Hitstun, Contact.Frame, Hitstun);
+	}
+	else if (Blockstun > 0)
+	{
+		CombatState.EnterReaction(EFightCombatState::Blockstun, Contact.Frame, Blockstun);
 	}
 
 	ConsumeMovementInputVector();
@@ -273,7 +285,8 @@ TOptional<FFightImpact> AFighterCharacter::ReceiveContact(const AFighterCharacte
 	LastReceivedImpact.Defender = FighterSlot;
 	LastReceivedImpact.Damage = Damage;
 	LastReceivedImpact.HealthAfter = Health;
-	LastReceivedImpact.HitstunFrames = Stun;
+	LastReceivedImpact.HitstunFrames = Hitstun;
+	LastReceivedImpact.BlockstunFrames = Blockstun;
 	LastReceivedImpact.HitstopFrames = FMath::Max(0, Normals->HitstopFrames);
 	LastReceivedImpact.KnockbackX = KnockbackX;
 	return LastReceivedImpact;

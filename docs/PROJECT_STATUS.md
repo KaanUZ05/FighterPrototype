@@ -1,6 +1,6 @@
 # PROJECT STATUS — handoff log (update after every task)
 
-**Current engineering stage:** PHASE_02 / T021 verified. G2 technical checks passed. Owner sign-off is pending.
+**Current engineering stage:** PHASE_03 / T022 verified.
 
 ## Observed evidence from the user's Codex result (2026-11-25)
 
@@ -65,10 +65,12 @@
 
 `T021` — PASS. [Combat overlay and technical G2 evidence](../reports/TASK_021_RESULT.md).
 
+`T022` — PASS. [Directional guard and block outcomes](../reports/TASK_022_RESULT.md).
+
 ## Blockers
 
-The owner's two-minute G1 and G2 playtests remain unverified. T022 follows G2 owner approval.
+Physical G1 and G2 owner playtests remain unverified. The owner's request for T022–T026 authorized the engineering transition into Phase 03.
 
 ## Next task
 
-`T022` — Directional Standing and Crouching Guard.
+`T023` — Hitstun, Blockstun and Recovery.

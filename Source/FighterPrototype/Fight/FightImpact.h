@@ -27,6 +27,9 @@ struct FFightImpact
 	int32 HitstunFrames = 0;
 
 	UPROPERTY(BlueprintReadOnly, Category = "Combat")
+	int32 BlockstunFrames = 0;
+
+	UPROPERTY(BlueprintReadOnly, Category = "Combat")
 	int32 HitstopFrames = 0;
 
 	UPROPERTY(BlueprintReadOnly, Category = "Combat")

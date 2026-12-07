@@ -274,6 +274,10 @@ void AFightGameMode::ResolveContacts(int64 Frame)
 		if (Impact->IsSet())
 		{
 			OnNormalImpact.Broadcast(Impact->GetValue());
+			if ((*Impact)->Contact.bBlocked)
+			{
+				OnNormalBlocked.Broadcast(Impact->GetValue());
+			}
 		}
 	}
 }
@@ -322,8 +326,9 @@ TArray<FString> AFightGameMode::GetCombatDebugLines() const
 		{
 			for (const AFighterCharacter* Fighter : { FighterA.Get(), FighterB.Get() })
 			{
-				Lines.Add(FString::Printf(TEXT("%s   %s  HP %d"), *Fighter->GetCombatInputDebug(),
-					*Fighter->GetCombatStateDebug(), Fighter->GetHealth()));
+				const FString Guard = StaticEnum<EFightGuard>()->GetNameStringByValue(static_cast<int64>(Fighter->GetGuard()));
+				Lines.Add(FString::Printf(TEXT("%s   %s  HP %d  Guard %s"), *Fighter->GetCombatInputDebug(),
+					*Fighter->GetCombatStateDebug(), Fighter->GetHealth(), *Guard));
 			}
 			for (const AFighterCharacter* Fighter : { FighterA.Get(), FighterB.Get() })
 			{
@@ -331,9 +336,10 @@ TArray<FString> AFightGameMode::GetCombatDebugLines() const
 				if (Impact.Contact.InstanceId > 0)
 				{
 					const FString Move = StaticEnum<EFightNormal>()->GetNameStringByValue(static_cast<int64>(Impact.Contact.Move));
-					Lines.Add(FString::Printf(TEXT("Frame %lld   %s -> %s   %s #%lld   Damage %d   Stun %d"),
+					Lines.Add(FString::Printf(TEXT("Frame %lld   %s -> %s   %s #%lld   %s   Damage %d   Stun %d"),
 						Impact.Contact.Frame, *Impact.Attacker.ToString(), *Impact.Defender.ToString(), *Move,
-						Impact.Contact.InstanceId, Impact.Damage, Impact.HitstunFrames));
+						Impact.Contact.InstanceId, Impact.Contact.bBlocked ? TEXT("Block") : TEXT("Hit"),
+						Impact.Damage, Impact.HitstunFrames + Impact.BlockstunFrames));
 				}
 			}
 		}

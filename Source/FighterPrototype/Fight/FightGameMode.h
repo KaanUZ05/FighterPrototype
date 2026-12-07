@@ -43,6 +43,9 @@ public:
 	UPROPERTY(BlueprintAssignable, Category = "Combat")
 	FFightImpactEvent OnNormalImpact;
 
+	UPROPERTY(BlueprintAssignable, Category = "Combat")
+	FFightImpactEvent OnNormalBlocked;
+
 	UFUNCTION(BlueprintCallable, Category = "Combat")
 	void SetCombatDebugEnabled(bool bEnabled);
 

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "FightCombatState.h"
+#include "FightGuard.h"
 #include "FightImpact.h"
 #include "FightInputBuffer.h"
 #include "GameFramework/Character.h"
@@ -38,6 +39,9 @@ public:
 
 	UFUNCTION(BlueprintPure, Category = "Combat")
 	int32 GetHealth() const { return Health; }
+
+	UFUNCTION(BlueprintPure, Category = "Combat")
+	EFightGuard GetGuard() const;
 
 	UFUNCTION(BlueprintPure, Category = "Combat")
 	FFightContact GetLastContact() const { return Contacts.GetLastContact(); }

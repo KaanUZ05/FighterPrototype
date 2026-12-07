@@ -1,0 +1,102 @@
+{
+  "world": "/Game/Fight/Maps/UEDPIE_0_Lvl_FightGreybox.Lvl_FightGreybox",
+  "results": [
+    {
+      "slot": 0,
+      "side": -1,
+      "crouching": false,
+      "high": true,
+      "contacts": 1,
+      "health": 1000
+    },
+    {
+      "slot": 0,
+      "side": -1,
+      "crouching": true,
+      "high": false,
+      "contacts": 1,
+      "health": 1000
+    },
+    {
+      "slot": 0,
+      "side": -1,
+      "crouching": true,
+      "high": true,
+      "contacts": 0,
+      "health": 1000
+    },
+    {
+      "slot": 0,
+      "side": 1,
+      "crouching": false,
+      "high": true,
+      "contacts": 1,
+      "health": 1000
+    },
+    {
+      "slot": 0,
+      "side": 1,
+      "crouching": true,
+      "high": false,
+      "contacts": 1,
+      "health": 1000
+    },
+    {
+      "slot": 0,
+      "side": 1,
+      "crouching": true,
+      "high": true,
+      "contacts": 0,
+      "health": 1000
+    },
+    {
+      "slot": 1,
+      "side": -1,
+      "crouching": false,
+      "high": true,
+      "contacts": 1,
+      "health": 1000
+    },
+    {
+      "slot": 1,
+      "side": -1,
+      "crouching": true,
+      "high": false,
+      "contacts": 1,
+      "health": 1000
+    },
+    {
+      "slot": 1,
+      "side": -1,
+      "crouching": true,
+      "high": true,
+      "contacts": 0,
+      "health": 1000
+    },
+    {
+      "slot": 1,
+      "side": 1,
+      "crouching": false,
+      "high": true,
+      "contacts": 1,
+      "health": 1000
+    },
+    {
+      "slot": 1,
+      "side": 1,
+      "crouching": true,
+      "high": false,
+      "contacts": 1,
+      "health": 1000
+    },
+    {
+      "slot": 1,
+      "side": 1,
+      "crouching": true,
+      "high": true,
+      "contacts": 0,
+      "health": 1000
+    }
+  ],
+  "pie_stopped": true
+}

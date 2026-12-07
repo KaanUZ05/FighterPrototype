@@ -19,6 +19,9 @@ struct FFightContact
 
 	UPROPERTY(BlueprintReadOnly, Category = "Combat")
 	int32 Direction = 1;
+
+	UPROPERTY(BlueprintReadOnly, Category = "Combat")
+	bool bBlocked = false;
 };
 
 namespace FightBoxes
