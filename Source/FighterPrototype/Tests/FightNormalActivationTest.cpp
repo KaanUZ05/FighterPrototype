@@ -78,6 +78,27 @@ bool FFightNormalActivationTest::RunTest(const FString& Parameters)
 		}
 	}
 	FFightInputBuffer Buffer;
+	TestEqual(TEXT("Shared combo routes"), Normals->CancelRules.Num(), 2);
+	if (Normals->CancelRules.Num() == 2)
+	{
+		const FFightNormalMove* LP = Normals->FindMove(EFightNormal::LightPunch);
+		const FFightNormalMove* LK = Normals->FindMove(EFightNormal::LightKick);
+		const FFightNormalMove* HP = Normals->FindMove(EFightNormal::HeavyPunch);
+		if (LP && LK && HP)
+		{
+			FFightCombatStateMachine Chain;
+			const FFightNormalCancel& First = Normals->CancelRules[0];
+			const FFightNormalCancel& Second = Normals->CancelRules[1];
+			Chain.TryStartNormal(*LP, 100);
+			Chain.Step(105, State::Idle);
+			TestFalse(TEXT("Same-frame cancel is too early"), Chain.TryCancelNormal(*LK, First, 105, 105));
+			TestFalse(TEXT("Only the configured successor can cancel"), Chain.TryCancelNormal(*HP, First, 106, 105));
+			TestTrue(TEXT("LP buffer window includes its final frame"), Chain.TryCancelNormal(*LK, First, 109, 105));
+			Chain.Step(116, State::Idle);
+			TestFalse(TEXT("LK cancel rejects the next frame outside its window"), Chain.TryCancelNormal(*HP, Second, 118, 116));
+			TestTrue(TEXT("LK can cancel one frame after hit"), Chain.TryCancelNormal(*HP, Second, 117, 116));
+		}
+	}
 	constexpr EFightButton Buttons[] = { EFightButton::LightPunch, EFightButton::HeavyPunch };
 	Buffer.RecordButton(EFightButton::HeavyPunch, true);
 	Buffer.RecordButton(EFightButton::LightPunch, true);

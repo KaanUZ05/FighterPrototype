@@ -340,6 +340,10 @@ TArray<FString> AFightGameMode::GetCombatDebugLines() const
 						Impact.Contact.Frame, *Impact.Attacker.ToString(), *Impact.Defender.ToString(), *Move,
 						Impact.Contact.InstanceId, Impact.Contact.bBlocked ? TEXT("Block") : TEXT("Hit"),
 						Impact.Damage, Impact.HitstunFrames + Impact.BlockstunFrames));
+					if (Impact.Contact.ComboHits > 1)
+					{
+						Lines.Last() += FString::Printf(TEXT("   Combo %d"), Impact.Contact.ComboHits);
+					}
 				}
 			}
 		}

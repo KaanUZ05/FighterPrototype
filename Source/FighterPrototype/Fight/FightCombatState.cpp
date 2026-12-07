@@ -19,7 +19,25 @@ bool FFightCombatStateMachine::CanStartNormal(EFightNormalStance Stance) const
 
 bool FFightCombatStateMachine::TryStartNormal(const FFightNormalMove& Move, int64 Frame)
 {
-	if (!CanStartNormal(Move.Stance) || Move.StartupFrames < 0 || Move.ActiveFrames < 1 || Move.RecoveryFrames < 0)
+	return CanStartNormal(Move.Stance) && BeginNormal(Move, Frame);
+}
+
+bool FFightCombatStateMachine::CanCancel(const FFightNormalCancel& Rule, int64 FramesAfterHit) const
+{
+	return NormalStance == EFightNormalStance::Standing && LastNormal == Rule.From && Rule.To != Rule.From
+		&& (State == EFightCombatState::NormalActive || State == EFightCombatState::NormalRecovery)
+		&& FramesAfterHit >= FMath::Max(1, Rule.FirstAfterHit) && FramesAfterHit <= Rule.LastAfterHit;
+}
+
+bool FFightCombatStateMachine::TryCancelNormal(const FFightNormalMove& Move, const FFightNormalCancel& Rule, int64 Frame, int64 HitFrame)
+{
+	return Move.Move == Rule.To && Move.Stance == EFightNormalStance::Standing
+		&& CanCancel(Rule, Frame - HitFrame) && BeginNormal(Move, Frame);
+}
+
+bool FFightCombatStateMachine::BeginNormal(const FFightNormalMove& Move, int64 Frame)
+{
+	if (Move.StartupFrames < 0 || Move.ActiveFrames < 1 || Move.RecoveryFrames < 0)
 	{
 		return false;
 	}

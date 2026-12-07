@@ -80,6 +80,8 @@ protected:
 
 private:
 	void TryActivateBufferedNormal(int64 Frame);
+	void TryCancelBufferedNormal(int64 Frame);
+	void ApplyNormalMovement(const FFightNormalMove& Move);
 
 	FFightInputBuffer CombatInput;
 	FFightCombatStateMachine CombatState;
@@ -87,6 +89,8 @@ private:
 	FFightImpact LastReceivedImpact;
 	bool bRestoreMovementTick = false;
 	bool bDeferredUncrouch = false;
+	int32 ChainCancels = 0;
+	int32 ConfirmedComboHits = 0;
 
 	UPROPERTY(VisibleInstanceOnly, Category = "Fighter")
 	FName FighterSlot;

@@ -1,6 +1,6 @@
 # PROJECT STATUS — handoff log (update after every task)
 
-**Current engineering stage:** PHASE_03 / T024 verified.
+**Current engineering stage:** PHASE_03 / T025 verified.
 
 ## Observed evidence from the user's Codex result (2026-11-25)
 
@@ -71,10 +71,12 @@
 
 `T024` — PASS. [Canonical crouch and jump kicks](../reports/TASK_024_RESULT.md).
 
+`T025` — PASS. [Shared LP–LK–HP cancel windows](../reports/TASK_025_RESULT.md).
+
 ## Blockers
 
 Physical G1 and G2 owner playtests remain unverified. The owner's request for T022–T026 authorized the engineering transition into Phase 03.
 
 ## Next task
 
-`T025` — Universal Combo Chain.
+`T026` — Health, KO and Round Reset.

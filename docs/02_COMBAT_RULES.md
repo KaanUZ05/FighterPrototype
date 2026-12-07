@@ -50,7 +50,7 @@ Single move data asset drives local-space attack boxes, normalized to facing and
 
 ## Combo rules
 
-First universal chain suggestion `LP -> LK -> HP` with cancel windows defined in a later shared combo data table and identical for both. Queue commands in frame order; avoid arbitrary spam/infinite cancels. Extra air/crouch normals are added as shared entries if approved.
+The provisional shared chain is `LP -> LK -> HP`. An unblocked LP hit opens LK on logical frames 1–4 after contact. An unblocked LK hit opens HP on logical frame 1 after contact. Hitstop does not advance these windows. Only the prescribed follow-up press is consumed during the window, and each chain can cancel at most twice. A follow-up adds to the combo counter only if the target is still in hitstun.
 
 ## Specials
 

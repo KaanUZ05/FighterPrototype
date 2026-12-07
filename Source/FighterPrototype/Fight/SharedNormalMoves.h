@@ -74,6 +74,28 @@ struct FFightNormalMove
 	FString Notes;
 };
 
+USTRUCT(BlueprintType)
+struct FFightNormalCancel
+{
+	GENERATED_BODY()
+
+	FFightNormalCancel() = default;
+	FFightNormalCancel(EFightNormal InFrom, EFightNormal InTo, int32 InFirst, int32 InLast)
+		: From(InFrom), To(InTo), FirstAfterHit(InFirst), LastAfterHit(InLast) {}
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Combo")
+	EFightNormal From = EFightNormal::LightPunch;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Combo")
+	EFightNormal To = EFightNormal::LightKick;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Combo", meta = (ClampMin = "1"))
+	int32 FirstAfterHit = 1;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Combo", meta = (ClampMin = "1"))
+	int32 LastAfterHit = 1;
+};
+
 UCLASS()
 class FIGHTERPROTOTYPE_API USharedNormalMoves : public UDataAsset
 {
@@ -93,4 +115,10 @@ public:
 
 	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Impact", meta = (ClampMin = "0"))
 	int32 HitstopFrames = 4;
+
+	UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category = "Combo")
+	TArray<FFightNormalCancel> CancelRules = {
+		{ EFightNormal::LightPunch, EFightNormal::LightKick, 1, 4 },
+		{ EFightNormal::LightKick, EFightNormal::HeavyPunch, 1, 1 }
+	};
 };

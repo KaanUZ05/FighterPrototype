@@ -9,6 +9,10 @@
 
 namespace
 {
+	constexpr EFightButton NormalButtons[] = {
+		EFightButton::LightPunch, EFightButton::HeavyPunch, EFightButton::LightKick, EFightButton::HeavyKick
+	};
+
 	const TCHAR* GetDirectionName(EFightDirection Direction)
 	{
 		switch (Direction)
@@ -196,13 +200,15 @@ void AFighterCharacter::StepCombat(int64 Frame)
 
 void AFighterCharacter::TryActivateBufferedNormal(int64 Frame)
 {
-	if (CombatState.IsLocomotionLocked() || !SharedNormals)
+	if (!SharedNormals)
 	{
 		return;
 	}
-	static constexpr EFightButton NormalButtons[] = {
-		EFightButton::LightPunch, EFightButton::HeavyPunch, EFightButton::LightKick, EFightButton::HeavyKick
-	};
+	if (CombatState.IsLocomotionLocked())
+	{
+		TryCancelBufferedNormal(Frame);
+		return;
+	}
 	const TOptional<EFightButton> Button = CombatInput.ConsumeOldestPress(NormalButtons);
 	if (Button)
 	{
@@ -221,12 +227,48 @@ void AFighterCharacter::TryActivateBufferedNormal(int64 Frame)
 		const FFightNormalMove* Move = SharedNormals->FindMove(Normal);
 		if (Move && CombatState.TryStartNormal(*Move, Frame))
 		{
-			ConsumeMovementInputVector();
-			if (Move->Stance != EFightNormalStance::Airborne)
-			{
-				GetCharacterMovement()->StopMovementImmediately();
-			}
+			ChainCancels = 0;
+			ConfirmedComboHits = 0;
+			ApplyNormalMovement(*Move);
 		}
+	}
+}
+
+void AFighterCharacter::TryCancelBufferedNormal(int64 Frame)
+{
+	const FFightContact& Contact = Contacts.GetLastContact();
+	if (ChainCancels >= 2 || Contact.InstanceId == 0 || Contact.bBlocked ||
+		Contact.InstanceId != GetLastNormalInstanceId() || !GetCharacterMovement()->IsMovingOnGround())
+	{
+		return;
+	}
+	const FFightNormalCancel* Rule = SharedNormals->CancelRules.FindByPredicate([this, Frame, &Contact](const FFightNormalCancel& Candidate)
+	{
+		return CombatState.CanCancel(Candidate, Frame - Contact.Frame);
+	});
+	const FFightNormalMove* Move = Rule ? SharedNormals->FindMove(Rule->To) : nullptr;
+	if (!Move)
+	{
+		return;
+	}
+	for (const EFightButton Button : NormalButtons)
+	{
+		if (ToNormal(Button) == Move->Move && CombatInput.ConsumeOldestPress(MakeArrayView(&Button, 1))
+			&& CombatState.TryCancelNormal(*Move, *Rule, Frame, Contact.Frame))
+		{
+			++ChainCancels;
+			ApplyNormalMovement(*Move);
+			return;
+		}
+	}
+}
+
+void AFighterCharacter::ApplyNormalMovement(const FFightNormalMove& Move)
+{
+	ConsumeMovementInputVector();
+	if (Move.Stance != EFightNormalStance::Airborne)
+	{
+		GetCharacterMovement()->StopMovementImmediately();
 	}
 }
 
@@ -279,6 +321,12 @@ TOptional<FFightContact> AFighterCharacter::TryContact(const AFighterCharacter& 
 	Contact.Direction = GetActorForwardVector().X > 0.0 ? 1 : -1;
 	const FFightNormalMove* Move = SharedNormals->FindMove(Contact.Move);
 	Contact.bBlocked = FightGuard::Blocks(Defender.GetGuard(), Move->AttackLevel);
+	if (!Contact.bBlocked)
+	{
+		ConfirmedComboHits = ChainCancels > 0 && Defender.GetCombatState() == EFightCombatState::Hitstun
+			? ConfirmedComboHits + 1 : 1;
+		Contact.ComboHits = ConfirmedComboHits;
+	}
 	Contacts.Record(Contact);
 	return Contact;
 }

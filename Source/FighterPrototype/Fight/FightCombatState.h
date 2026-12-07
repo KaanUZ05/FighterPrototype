@@ -30,12 +30,16 @@ public:
 	bool IsLocomotionLocked() const;
 	bool CanStartNormal(EFightNormalStance Stance = EFightNormalStance::Standing) const;
 	bool TryStartNormal(const FFightNormalMove& Move, int64 Frame);
+	bool CanCancel(const FFightNormalCancel& Rule, int64 FramesAfterHit) const;
+	bool TryCancelNormal(const FFightNormalMove& Move, const FFightNormalCancel& Rule, int64 Frame, int64 HitFrame);
 	void Land(int64 Frame);
 	bool IsCrouchNormal() const;
 	bool EnterReaction(EFightCombatState Reaction, int64 Frame, int32 Duration);
 	void Step(int64 Frame, EFightCombatState Locomotion);
 
 private:
+	bool BeginNormal(const FFightNormalMove& Move, int64 Frame);
+
 	EFightCombatState State = EFightCombatState::Idle;
 	EFightNormal LastNormal = EFightNormal::LightPunch;
 	EFightNormalStance NormalStance = EFightNormalStance::Standing;

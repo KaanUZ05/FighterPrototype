@@ -1,0 +1,65 @@
+{
+  "world": "/Game/Fight/Maps/UEDPIE_0_Lvl_FightGreybox.Lvl_FightGreybox",
+  "chains": [
+    {
+      "slot": 0,
+      "facing": -1,
+      "counts": [
+        1,
+        2,
+        3
+      ],
+      "cancel_offsets": [
+        1,
+        1
+      ],
+      "damage": 130
+    },
+    {
+      "slot": 0,
+      "facing": 1,
+      "counts": [
+        1,
+        2,
+        3
+      ],
+      "cancel_offsets": [
+        1,
+        1
+      ],
+      "damage": 130
+    },
+    {
+      "slot": 1,
+      "facing": -1,
+      "counts": [
+        1,
+        2,
+        3
+      ],
+      "cancel_offsets": [
+        1,
+        1
+      ],
+      "damage": 130
+    },
+    {
+      "slot": 1,
+      "facing": 1,
+      "counts": [
+        1,
+        2,
+        3
+      ],
+      "cancel_offsets": [
+        1,
+        1
+      ],
+      "damage": 130
+    }
+  ],
+  "late_cancel": false,
+  "blocked_cancel": false,
+  "whiff_cancel": false,
+  "pie_stopped": true
+}

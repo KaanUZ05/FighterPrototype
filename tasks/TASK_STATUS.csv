@@ -23,7 +23,7 @@ T021,02,G2,Combat Gym Debug Display G2,tasks/phase_02/T021_COMBAT_GYM_DEBUG_DISP
 T022,03,G3,Directional Standing Crouch Guard,tasks/phase_03/T022_DIRECTIONAL_STANDING_CROUCH_GUARD.md,T021,PASS,Stand/crouch block on both sides.
 T023,03,G3,Hitstun Blockstun Recovery Rules,tasks/phase_03/T023_HITSTUN_BLOCKSTUN_RECOVERY_RULES.md,T022,PASS,Spam inputs during block to check no exploit.
 T024,03,G3,Shared Crouch And Jump Normals,tasks/phase_03/T024_SHARED_CROUCH_AND_JUMP_NORMALS.md,T023,PASS,Try crouch/jump moves on both fighters.
-T025,03,G3,Simple Universal Combo Chain,tasks/phase_03/T025_SIMPLE_UNIVERSAL_COMBO_CHAIN.md,T024,NOT_STARTED,Perform full chain on each fighter.
+T025,03,G3,Simple Universal Combo Chain,tasks/phase_03/T025_SIMPLE_UNIVERSAL_COMBO_CHAIN.md,T024,PASS,Perform full chain on each fighter.
 T026,03,G3,Health Ko And Round Reset,tasks/phase_03/T026_HEALTH_KO_AND_ROUND_RESET.md,T025,NOT_STARTED,Finish and restart round twice.
 T027,03,G3,Round Timer And Best Of Three,tasks/phase_03/T027_ROUND_TIMER_AND_BEST_OF_THREE.md,T026,NOT_STARTED,Play full match and inspect score.
 T028,03,G3,Authoritative Hud,tasks/phase_03/T028_AUTHORITATIVE_HUD.md,T027,NOT_STARTED,Visually compare HUD with debugger.
