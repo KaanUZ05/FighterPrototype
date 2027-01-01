@@ -1,6 +1,6 @@
 # PROJECT STATUS — handoff log (update after every task)
 
-**Current engineering stage:** PHASE_03 / T028 verified.
+**Current engineering stage:** PHASE_03 / T029 verified.
 
 ## Observed evidence from the user's Codex result (2026-11-25)
 
@@ -79,10 +79,12 @@
 
 `T028` — PASS. [Authoritative UMG view and reset](../reports/TASK_028_RESULT.md).
 
+`T029` — PASS. [Pause, result and clean rematch](../reports/TASK_029_RESULT.md).
+
 ## Blockers
 
 Physical G1 and G2 owner playtests remain unverified. The owner's request for T022–T026 authorized the engineering transition into Phase 03.
 
 ## Next task
 
-`T029` — Pause, Match Result and Rematch.
+`T030` — G3 Full Match Regression.

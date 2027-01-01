@@ -3,6 +3,7 @@
 #include "FightGameMode.h"
 #include "Blueprint/WidgetTree.h"
 #include "Components/Border.h"
+#include "Components/Button.h"
 #include "Components/CanvasPanel.h"
 #include "Components/CanvasPanelSlot.h"
 #include "Components/HorizontalBox.h"
@@ -48,7 +49,9 @@ TSharedRef<SWidget> UFightHUDWidget::RebuildWidget()
 	{
 		UCanvasPanel* Root = WidgetTree->ConstructWidget<UCanvasPanel>(UCanvasPanel::StaticClass(), TEXT("FightCanvas"));
 		WidgetTree->RootWidget = Root;
+		Root->SetVisibility(ESlateVisibility::SelfHitTestInvisible);
 		UBorder* Panel = WidgetTree->ConstructWidget<UBorder>();
+		Panel->SetVisibility(ESlateVisibility::HitTestInvisible);
 		Panel->SetBrushColor(FLinearColor(0.014f, 0.022f, 0.031f, 0.96f));
 		Panel->SetPadding(FMargin(18.0f, 9.0f));
 		UCanvasPanelSlot* PanelSlot = Root->AddChildToCanvas(Panel);
@@ -96,16 +99,40 @@ TSharedRef<SWidget> UFightHUDWidget::RebuildWidget()
 		}
 
 		Cue = MakeText(TEXT("HitCue"), 18, ETextJustify::Center);
+		Cue->SetVisibility(ESlateVisibility::HitTestInvisible);
 		UCanvasPanelSlot* CueSlot = Root->AddChildToCanvas(Cue);
 		CueSlot->SetAnchors(FAnchors(0.5f, 0.0f));
 		CueSlot->SetAlignment(FVector2D(0.5, 0.0));
 		CueSlot->SetPosition(FVector2D(0.0, 135.0));
 		CueSlot->SetAutoSize(true);
 		Message = MakeText(TEXT("RoundMessage"), 42, ETextJustify::Center);
+		Message->SetVisibility(ESlateVisibility::HitTestInvisible);
 		UCanvasPanelSlot* MessageSlot = Root->AddChildToCanvas(Message);
 		MessageSlot->SetAnchors(FAnchors(0.5f, 0.43f));
 		MessageSlot->SetAlignment(FVector2D(0.5, 0.5));
 		MessageSlot->SetAutoSize(true);
+
+		Menu = WidgetTree->ConstructWidget<UBorder>(UBorder::StaticClass(), TEXT("MatchMenu"));
+		Menu->SetVisibility(ESlateVisibility::Collapsed);
+		Menu->SetBrushColor(FLinearColor(0.014f, 0.022f, 0.031f, 0.98f));
+		Menu->SetPadding(FMargin(28.0f, 22.0f));
+		UCanvasPanelSlot* MenuSlot = Root->AddChildToCanvas(Menu);
+		MenuSlot->SetAnchors(FAnchors(0.5f, 0.5f));
+		MenuSlot->SetAlignment(FVector2D(0.5, 0.5));
+		MenuSlot->SetAutoSize(true);
+
+		USizeBox* MenuSize = WidgetTree->ConstructWidget<USizeBox>();
+		MenuSize->SetMinDesiredWidth(340.0f);
+		Menu->SetContent(MenuSize);
+		UVerticalBox* MenuStack = WidgetTree->ConstructWidget<UVerticalBox>();
+		MenuSize->SetContent(MenuStack);
+		MenuTitle = MakeText(TEXT("MenuTitle"), 34, ETextJustify::Center);
+		MenuStack->AddChildToVerticalBox(MenuTitle);
+		MenuAction = WidgetTree->ConstructWidget<UButton>(UButton::StaticClass(), TEXT("MenuAction"));
+		MenuAction->SetBackgroundColor(FLinearColor(0.35f, 0.57f, 0.62f));
+		MenuActionText = MakeText(TEXT("MenuActionLabel"), 22, ETextJustify::Center);
+		MenuAction->SetContent(MenuActionText);
+		MenuStack->AddChildToVerticalBox(MenuAction)->SetPadding(FMargin(0.0f, 18.0f, 0.0f, 0.0f));
 	}
 	return Super::RebuildWidget();
 }
@@ -113,12 +140,13 @@ TSharedRef<SWidget> UFightHUDWidget::RebuildWidget()
 void UFightHUDWidget::NativeConstruct()
 {
 	Super::NativeConstruct();
-	SetVisibility(ESlateVisibility::HitTestInvisible);
+	SetVisibility(ESlateVisibility::SelfHitTestInvisible);
 	Mode = GetWorld()->GetAuthGameMode<AFightGameMode>();
 	if (Mode.IsValid())
 	{
 		Mode->OnMatchStateChanged.AddUniqueDynamic(this, &UFightHUDWidget::RefreshMatch);
 		Mode->OnNormalImpact.AddUniqueDynamic(this, &UFightHUDWidget::ShowImpact);
+		MenuAction->OnClicked.AddUniqueDynamic(this, &UFightHUDWidget::UseMenuButton);
 		RefreshMatch();
 	}
 }
@@ -130,6 +158,7 @@ void UFightHUDWidget::NativeDestruct()
 		Mode->OnMatchStateChanged.RemoveDynamic(this, &UFightHUDWidget::RefreshMatch);
 		Mode->OnNormalImpact.RemoveDynamic(this, &UFightHUDWidget::ShowImpact);
 	}
+	MenuAction->OnClicked.RemoveDynamic(this, &UFightHUDWidget::UseMenuButton);
 	Mode.Reset();
 	Super::NativeDestruct();
 }
@@ -147,6 +176,19 @@ void UFightHUDWidget::NativeTick(const FGeometry& MyGeometry, float InDeltaTime)
 		FightMessageUntil = 0;
 		Message->SetText(FText::GetEmpty());
 	}
+}
+
+FReply UFightHUDWidget::NativeOnPreviewKeyDown(const FGeometry& MyGeometry, const FKeyEvent& InKeyEvent)
+{
+	if (Mode.IsValid() && InKeyEvent.GetKey() == EKeys::Escape)
+	{
+		if (!InKeyEvent.IsRepeat())
+		{
+			Mode->ToggleMatchPause();
+		}
+		return FReply::Handled();
+	}
+	return Super::NativeOnPreviewKeyDown(MyGeometry, InKeyEvent);
 }
 
 void UFightHUDWidget::RefreshHealth()
@@ -200,6 +242,34 @@ void UFightHUDWidget::RefreshMatch()
 		break;
 	}
 	ShownPhase = Current;
+	RefreshMenu();
+}
+
+void UFightHUDWidget::RefreshMenu()
+{
+	const bool bPaused = Mode->IsMatchPaused();
+	const bool bMatchOver = Mode->GetMatchPhase() == EFightMatchPhase::MatchOver;
+	const bool bShowMenu = bPaused || bMatchOver;
+	Menu->SetVisibility(bShowMenu ? ESlateVisibility::Visible : ESlateVisibility::Collapsed);
+	Message->SetVisibility(bShowMenu ? ESlateVisibility::Collapsed : ESlateVisibility::HitTestInvisible);
+	if (bPaused)
+	{
+		MenuTitle->SetText(NSLOCTEXT("FightHUD", "Paused", "Paused"));
+		MenuActionText->SetText(NSLOCTEXT("FightHUD", "Resume", "Resume"));
+	}
+	else if (bMatchOver)
+	{
+		MenuTitle->SetText(FText::Format(NSLOCTEXT("FightHUD", "MatchWinner", "{0} wins the match"), FighterName(Mode->GetRoundWinner())));
+		MenuActionText->SetText(NSLOCTEXT("FightHUD", "Rematch", "Rematch"));
+	}
+}
+
+void UFightHUDWidget::UseMenuButton()
+{
+	if (Mode.IsValid() && Menu->GetVisibility() == ESlateVisibility::Visible)
+	{
+		Mode->ActivateMatchMenu();
+	}
 }
 
 void UFightHUDWidget::ShowImpact(const FFightImpact& Impact)
@@ -247,4 +317,14 @@ FString UFightHUDWidget::GetDisplayedMessage() const
 FString UFightHUDWidget::GetDisplayedCue() const
 {
 	return Cue ? Cue->GetText().ToString() : FString();
+}
+
+FString UFightHUDWidget::GetDisplayedMenuTitle() const
+{
+	return Menu && Menu->GetVisibility() == ESlateVisibility::Visible ? MenuTitle->GetText().ToString() : FString();
+}
+
+UButton* UFightHUDWidget::GetMenuActionButton() const
+{
+	return MenuAction;
 }

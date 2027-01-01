@@ -65,12 +65,22 @@ namespace
 
 bool UFightViewportClient::InputKey(const FInputKeyEventArgs& Event)
 {
-	return RouteFightGamepad(Event) || Super::InputKey(Event);
+	return RouteFightMenu(Event) || RouteFightGamepad(Event) || Super::InputKey(Event);
 }
 
 bool UFightViewportClient::InputAxis(const FInputKeyEventArgs& Event)
 {
-	return RouteFightGamepad(Event) || Super::InputAxis(Event);
+	return RouteFightMenu(Event) || RouteFightGamepad(Event) || Super::InputAxis(Event);
+}
+
+bool UFightViewportClient::RouteFightMenu(const FInputKeyEventArgs& Event)
+{
+	if (IgnoreInput() || (ViewportConsole && ViewportConsole->ConsoleActive()))
+	{
+		return false;
+	}
+	AFightGameMode* Mode = GetWorld() ? GetWorld()->GetAuthGameMode<AFightGameMode>() : nullptr;
+	return Mode && Mode->RouteMatchInput(Event);
 }
 
 void UFightViewportClient::PostRender(UCanvas* Canvas)

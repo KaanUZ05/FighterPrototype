@@ -36,6 +36,7 @@ public:
 	void SetCombatMovementFrozen(bool bFrozen);
 	void FinishRound();
 	void OpenRoundInput();
+	void SuppressBufferedInput();
 	void ResetForRound(const FTransform& Spawn);
 
 	UFUNCTION(BlueprintPure, Category = "Combat")

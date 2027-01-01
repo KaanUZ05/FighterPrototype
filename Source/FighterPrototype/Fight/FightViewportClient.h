@@ -14,5 +14,6 @@ public:
 	void PostRender(UCanvas* Canvas) override;
 
 private:
+	bool RouteFightMenu(const FInputKeyEventArgs& Event);
 	bool RouteFightGamepad(const FInputKeyEventArgs& Event);
 };

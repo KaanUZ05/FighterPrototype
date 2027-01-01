@@ -226,12 +226,8 @@ void AFightGameMode::StartPlay()
 void AFightGameMode::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
-	const bool bPaused = UGameplayStatics::IsGamePaused(this);
-	if (bCombatPaused != bPaused)
-	{
-		bCombatPaused = bPaused;
-		UE_LOG(LogTemp, Display, TEXT("Fight combat clock %s at frame %lld"), bPaused ? TEXT("paused") : TEXT("resumed"), GetCombatFrame());
-	}
+	const bool bPaused = IsMatchPaused();
+	SynchronizePause(bPaused);
 	if (!bPaused)
 	{
 		UpdateFightView();
@@ -357,6 +353,10 @@ void AFightGameMode::FinishRound(EFightRoundEnd Reason, int64 Frame)
 		++RoundKOCount;
 		OnRoundKO.Broadcast(GetRoundWinner(), Frame);
 	}
+	if (Match.GetPhase() == EFightMatchPhase::MatchOver)
+	{
+		UpdateMenuInputMode();
+	}
 	OnMatchStateChanged.Broadcast();
 }
 
@@ -372,13 +372,144 @@ bool AFightGameMode::ResetRound()
 	{
 		return false;
 	}
+	PrepareRound(StartA->GetActorTransform(), StartB->GetActorTransform());
+	return true;
+}
+
+void AFightGameMode::PrepareRound(const FTransform& StartA, const FTransform& StartB)
+{
 	CombatClock.ClearHitstop();
-	FighterA->ResetForRound(StartA->GetActorTransform());
-	FighterB->ResetForRound(StartB->GetActorTransform());
+	FighterA->ResetForRound(StartA);
+	FighterB->ResetForRound(StartB);
 	UpdateMovementFreeze();
 	UpdateFightView();
+	UpdateMenuInputMode();
 	OnMatchStateChanged.Broadcast();
+}
+
+bool AFightGameMode::Rematch()
+{
+	if (Match.GetPhase() != EFightMatchPhase::MatchOver || !IsValid(FighterA) || !IsValid(FighterB))
+	{
+		return false;
+	}
+	const APlayerStart* StartA = FindSlotStart(SlotA);
+	const APlayerStart* StartB = FindSlotStart(SlotB);
+	if (!StartA || !StartB)
+	{
+		return false;
+	}
+	Match = FFightMatch();
+	RoundKOCount = 0;
+	PrepareRound(StartA->GetActorTransform(), StartB->GetActorTransform());
 	return true;
+}
+
+bool AFightGameMode::IsMatchPaused() const
+{
+	return UGameplayStatics::IsGamePaused(this);
+}
+
+bool AFightGameMode::ToggleMatchPause()
+{
+	const bool bPause = !IsMatchPaused();
+	if (!FightHUD || (bPause && Match.GetPhase() == EFightMatchPhase::MatchOver)
+		|| !UGameplayStatics::SetGamePaused(this, bPause))
+	{
+		return false;
+	}
+	SynchronizePause(bPause);
+	return true;
+}
+
+bool AFightGameMode::ActivateMatchMenu()
+{
+	return IsMatchPaused() ? ToggleMatchPause() : Rematch();
+}
+
+void AFightGameMode::SynchronizePause(bool bPaused)
+{
+	if (bCombatPaused == bPaused)
+	{
+		return;
+	}
+	bCombatPaused = bPaused;
+	if (IsValid(FighterA) && IsValid(FighterB))
+	{
+		FighterA->SuppressBufferedInput();
+		FighterB->SuppressBufferedInput();
+	}
+	UE_LOG(LogTemp, Display, TEXT("Fight combat clock %s at frame %lld"), bPaused ? TEXT("paused") : TEXT("resumed"), GetCombatFrame());
+	UpdateMenuInputMode();
+	OnMatchStateChanged.Broadcast();
+}
+
+void AFightGameMode::UpdateMenuInputMode()
+{
+	if (APlayerController* Player = UGameplayStatics::GetPlayerController(this, 0); FightHUD && Player)
+	{
+		const bool bMenu = bCombatPaused || Match.GetPhase() == EFightMatchPhase::MatchOver;
+		Player->SetShowMouseCursor(bMenu);
+		if (bMenu)
+		{
+			FInputModeGameAndUI MenuInput;
+			MenuInput.SetHideCursorDuringCapture(false);
+			MenuInput.SetLockMouseToViewportBehavior(EMouseLockMode::DoNotLock);
+			Player->SetInputMode(MenuInput);
+		}
+		else
+		{
+			Player->SetInputMode(FInputModeGameOnly());
+		}
+	}
+}
+
+bool AFightGameMode::RouteMatchInput(const FInputKeyEventArgs& Event)
+{
+	if (!FightHUD || Event.Key.IsMouseButton())
+	{
+		return false;
+	}
+	const bool bPaused = IsMatchPaused();
+	if (Event.Key == EKeys::Escape)
+	{
+		if (Event.Event == IE_Pressed)
+		{
+			ToggleMatchPause();
+		}
+		return true;
+	}
+	if (Event.Key == EKeys::Enter && (bPaused || Match.GetPhase() == EFightMatchPhase::MatchOver))
+	{
+		if (Event.Event == IE_Pressed)
+		{
+			ActivateMatchMenu();
+		}
+		return true;
+	}
+	if (Event.Event == IE_Axis && Event.Key.IsGamepadKey())
+	{
+		if (FMath::Abs(Event.AmountDepressed) <= 0.15)
+		{
+			PausedAxes.Remove(Event.Key);
+			return false;
+		}
+		if (bPaused)
+		{
+			PausedAxes.Add(Event.Key);
+		}
+		return PausedAxes.Contains(Event.Key);
+	}
+	if (Event.Event == IE_Released)
+	{
+		PausedButtons.Remove(Event.Key);
+		return false;
+	}
+	if (bPaused && (Event.Event == IE_Pressed || Event.Event == IE_Repeat))
+	{
+		PausedButtons.Add(Event.Key);
+	}
+	return PausedButtons.Contains(Event.Key);
 }
 
 void AFightGameMode::ResolveContacts(int64 Frame)

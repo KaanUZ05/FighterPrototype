@@ -1,0 +1,22 @@
+{
+  "world": "/Game/Fight/Maps/UEDPIE_0_Lvl_FightGreybox.Lvl_FightGreybox",
+  "pause_resume_cycles": 2,
+  "winner_scores": [
+    [
+      2,
+      0
+    ],
+    [
+      0,
+      2
+    ]
+  ],
+  "rematches": [
+    "UMG button",
+    "Enter"
+  ],
+  "same_pawns_camera_and_hud": true,
+  "pause_screenshot": "reports/evidence/T029-Pause-PIE.png",
+  "result_screenshot": "reports/evidence/T029-MatchResult-PIE.png",
+  "pie_stopped": true
+}

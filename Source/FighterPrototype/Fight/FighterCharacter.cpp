@@ -437,6 +437,13 @@ void AFighterCharacter::OpenRoundInput()
 	bRoundLocked = false;
 }
 
+void AFighterCharacter::SuppressBufferedInput()
+{
+	CombatInput.ResetForRound();
+	ConsumeMovementInputVector();
+	StopJumping();
+}
+
 FString AFighterCharacter::GetCombatStateDebug() const
 {
 	FString Debug = StaticEnum<EFightCombatState>()->GetNameStringByValue(static_cast<int64>(GetCombatState()));

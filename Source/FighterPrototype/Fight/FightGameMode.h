@@ -4,6 +4,7 @@
 #include "FightImpact.h"
 #include "FightMatch.h"
 #include "GameFramework/GameModeBase.h"
+#include "InputCoreTypes.h"
 #include "FightGameMode.generated.h"
 
 class AFighterCharacter;
@@ -37,6 +38,15 @@ public:
 	void Tick(float DeltaSeconds) override;
 	void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
 	bool RouteGamepadKey(const FInputKeyEventArgs& Event);
+	bool RouteMatchInput(const FInputKeyEventArgs& Event);
+	bool ToggleMatchPause();
+	bool ActivateMatchMenu();
+
+	UFUNCTION(BlueprintPure, Category = "Combat|Round")
+	bool IsMatchPaused() const;
+
+	UFUNCTION(BlueprintCallable, Category = "Combat|Round")
+	bool Rematch();
 
 	UFUNCTION(BlueprintPure, Category = "Combat")
 	int64 GetCombatFrame() const { return CombatClock.GetFrame(); }
@@ -121,6 +131,9 @@ private:
 	void StepMatch(int64 Frame);
 	void FinishRound(EFightRoundEnd Reason, int64 Frame);
 	void UpdateMovementFreeze();
+	void SynchronizePause(bool bPaused);
+	void UpdateMenuInputMode();
+	void PrepareRound(const FTransform& StartA, const FTransform& StartB);
 
 	UPROPERTY(Transient)
 	TObjectPtr<AFighterCharacter> FighterA;
@@ -143,6 +156,8 @@ private:
 	bool bCombatDebug = false;
 	bool bCombatMovementFrozen = false;
 	int32 RoundKOCount = 0;
+	TSet<FKey> PausedButtons;
+	TSet<FKey> PausedAxes;
 
 #if !(UE_BUILD_SHIPPING || UE_BUILD_TEST)
 	void StopDummyCommand();

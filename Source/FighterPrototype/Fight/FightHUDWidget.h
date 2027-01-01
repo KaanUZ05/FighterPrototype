@@ -6,6 +6,8 @@
 #include "FightHUDWidget.generated.h"
 
 class AFightGameMode;
+class UBorder;
+class UButton;
 class UProgressBar;
 class UTextBlock;
 
@@ -30,15 +32,26 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Fight|HUD")
 	FString GetDisplayedCue() const;
 
+	UFUNCTION(BlueprintPure, Category = "Fight|HUD")
+	FString GetDisplayedMenuTitle() const;
+
+	UFUNCTION(BlueprintPure, Category = "Fight|HUD")
+	UButton* GetMenuActionButton() const;
+
 protected:
 	virtual TSharedRef<SWidget> RebuildWidget() override;
 	virtual void NativeConstruct() override;
 	virtual void NativeDestruct() override;
 	virtual void NativeTick(const FGeometry& MyGeometry, float InDeltaTime) override;
+	virtual FReply NativeOnPreviewKeyDown(const FGeometry& MyGeometry, const FKeyEvent& InKeyEvent) override;
 
 private:
 	UTextBlock* MakeText(FName Name, int32 Size, ETextJustify::Type Justification);
 	void RefreshHealth();
+	void RefreshMenu();
+
+	UFUNCTION()
+	void UseMenuButton();
 
 	UFUNCTION()
 	void RefreshMatch();
@@ -68,6 +81,18 @@ private:
 
 	UPROPERTY(Transient)
 	TObjectPtr<UTextBlock> Cue;
+
+	UPROPERTY(Transient)
+	TObjectPtr<UBorder> Menu;
+
+	UPROPERTY(Transient)
+	TObjectPtr<UTextBlock> MenuTitle;
+
+	UPROPERTY(Transient)
+	TObjectPtr<UTextBlock> MenuActionText;
+
+	UPROPERTY(Transient)
+	TObjectPtr<UButton> MenuAction;
 
 	EFightMatchPhase ShownPhase = EFightMatchPhase::Countdown;
 	int64 FightMessageUntil = 0;
