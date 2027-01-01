@@ -1,42 +1,31 @@
 # FighterPrototype sanat rehberi
 
-**Revizyon 01 · Onay bekleyen taslak · T038**
+**Revizyon 02 · Yeni dövüşçü yönü seçim bekliyor · T038 / T039**
 
 ## Görsel yön
 
-**Tuz Hattı** geçici dünya adı. Yeraltındaki sıcak suyu dağıtan eski bir istasyonda, bakım ekibinden iki dövüşçü karşılaşır. Dünyanın karakterini tuz izleri, sökülüp takılabilen seramik yalıtım plakaları, perçinli servis kapakları ve mekanik ölçüm aletleri kurar. Kostümler iş kıyafetinden türeyen stilize gerçekçi giysilerdir. İki dövüşçüde de yüz, el ve ayak hareketleri maç kamerasından okunur.
+İki yetişkin dövüşçü, karanlık ve hafif fantastik bir dünyada çıplak elle savaşır. Kumaş, deri ve az sayıdaki sert parça fiziksel olarak inandırıcı kalır. Fantastik etki, avuç, önkol veya zeminde kısa süre görülen bir kuvvet izi olarak belirir. Açık yüzler, gard duruşları ve farklı giysi kesimleri iki karakteri ayırır. Yüz, el ve ayak hareketleri maç kamerasından okunur.
 
 | Kullanım | Renk | Malzeme ve uygulama |
 |---|---|---|
 | Dövüş alanının orta planı | Koyu arduvaz `#293239`, taş grisi `#5C666B` | Mat bazalt ve boyalı çelik. Figürlerin arkasında geniş, düşük detaylı yüzeyler. |
-| Zemin ve derinlik | Tuz beyazı `#B9B4A5`, kömür `#181D20` | Açık tuz izleri platformun arkasında yoğunlaşır. Ayak temas çizgisi aydınlık tarafta kalır. |
-| Ortak kostüm malzemeleri | Grafit `#24282B`, kireç `#D0C4AA` | Mumlu kumaş, fırçalı koyu metal, mat seramik ve katmanlı deri. Eklem bölgelerinde esnek kumaş. |
-| A kimliği | Oker `#C58B3A`, sıcak dokuma `#463629` | Renk düz bir omuz panelinde ve bilek manşetinde tekrar eder. |
-| B kimliği | Lavanta `#B6A5E3`, mürdüm arduvaz `#343149` | Renk yakadaki iki dikey parçada ve göstergenin çevresinde tekrar eder. |
+| Zemin ve derinlik | Taş `#B9B4A5`, kömür `#181D20` | Ayak teması açık bir zemin çizgisi önünde seçilir. |
+| Ortak kostüm malzemeleri | Grafit `#24282B`, kireç `#D0C4AA` | Dokuma kumaş, esnek sargı, mat seramik ve deri. Eklem bölgelerinde esnek kumaş. |
+| Kırık Eşik | Demir kırmızısı, koyu petrol yeşili, az miktarda kehribar | Kırık seramik parçalar ve gergin sargılar A'yı, dikey katlar ve çentikli parçalar B'yi tanımlar. |
+| Yankı Nöbeti | Mürdüm, duman grisi, taş beji ve çivit | A'da kısa asimetrik omuz katı, B'de diyagonal bağlar ve kısa pirinç bileklikler. |
 
-Nötr bir üst-ön ana ışık yüzleri ve eklemleri açar. Sıcak servis lambaları çevreyi, iki yana eşit dağılan yumuşak kenar ışığı dövüşçüleri ayırır. Efekt ve sis arka planda kalır. Arena için bunlar önizleme ilkeleri. Yerleşim ve sahne dekoru T046 incelemesine girer.
+Nötr bir üst-ön ana ışık yüzleri ve eklemleri açar. İki yana eşit dağılan yumuşak kenar ışığı dövüşçüleri arka plandan ayırır. Sis arka planda kalır. Arena yerleşimi, sahne dekoru ve çevre ışığı T046 incelemesine girer.
 
-## İki dövüşçü
+## Kadro alternatifleri
 
-### Fighter A · Hatçı
+| İkili | Fighter A | Fighter B |
+|---|---|---|
+| **Kırık Eşik** | **Eşik Kıran** · Kırmızı kuşak, tek seramik omuz, geniş gard. Lunge Strike ve Arc Pulse, eklemlerdeki sıkışmış basıncın kısa toz izi halinde açılmasıyla okunur. | **Mühür Bekçisi** · Dik yaka, dar gövde, katlı koyu yeşil ceket. Energy Bolt küçük kehribar bir parça, Delayed Sigil zeminde çentikli bir sınır olarak görünür. |
+| **Yankı Nöbeti** | **Yankı Dövüşçüsü** · Mürdüm kapitone, tek omuz katı, alçak gard. Darbe enerjisi kısa titreşim halkaları şeklinde önkollardan çıkar. | **Serap Muhafızı** · Taş beji tunik, çivit iç kat ve pirinç bilek halkaları. Havayı büken küçük bir prizma ve zemindeki kırılan hat iki özel hareketi ayırır. |
 
-İstasyonun basınç hatlarını onaran bir saha çalışanı. Kısa kıvırcık saç, açık yüz, köşeli ve bele oturan bir iş ceketi. Sol omuzdaki genişçe oker kumaş panel ile sağ önkoldaki kısa seramik manşet, karşı karşıya duran figürlerde iki ayrı odak oluşturur. Manşet bileğin hareketini ve elin dış hattını açık bırakır.
+Kırık Eşik daha keskin iki silüet ve daha görünür güç işaretleri sunar. Yankı Nöbeti gücü daha küçük görsel izlerle taşır. İki ikiliden A ve B ayrı ayrı da seçilebilir. [Kırık Eşik](../art/concepts/Roster/Kirik_Esik_R02.png) · [Yankı Nöbeti](../art/concepts/Roster/Yanki_Nobeti_R02.png)
 
-- **Ön** çapraz kapanan kısa ceket, sol omuz paneli ve açık renk eldiven dikişi. Cepler kalça çizgisinin üzerinde.
-- **Yan** dirseğe doğru incelen manşet, düz tabanlı iş botu ve bel hizasında biten ceket. Silüetin ana ayrımı kısa, köşeli üst gövde.
-- **Arka** üst sırtta yatay dokuma şerit ve sol omuz panelinin devamı. Bel ve kürek kemiği bölgelerinde düz kumaş.
-- **Özel hareket önerisi** Lunge Strike için hareket yönüne bakan kısa basınç izi, Arc Pulse için manşetten açılan kesik yay. Yüz, yumruk ve dirsek görünür kalır.
-
-### Fighter B · Ölçümcü
-
-İstasyondaki akış ve titreşimi izleyen bir kalibrasyon uzmanı. Açık yüz, yanları kısa saç ve alnı açık bırakan geriye taranmış üst bölüm. Kolsuz, iki kısa panele ayrılan bir servis yeleği dikey bir silüet kurar. Paneller uyluğun üst kısmında biter. Kalibre edilen ölçeği andıran küçük, üç çentikli seramik gösterge sol köprücük kemiğinin altında durur.
-
-- **Ön** iki dikey lavanta yaka parçası, dar gösterge ve açıkta kalan önkollar. Omuz yüksekliği ve el ölçeği A ile aynı kılavuzu izler.
-- **Yan** gövdeye yakın gösterge, uylukta biten panel ve çömelme sırasında kalçaya alan bırakan açıklık. Dikey çizgi yelekten gelir.
-- **Arka** iki parçanın arasında açık dikiş ve sırtta tek, dar servis şeridi. Diz, dirsek ve boyun hattı görünür.
-- **Özel hareket önerisi** Energy Bolt için kabuk içinde hareket eden tek geometrik nabız, Delayed Sigil için zeminde çentikli kesik çizgi ve etkinleşince dolan merkez. Uyarı ve etkinleşme şekil ve dolulukla ayrılır.
-
-Hatçı ve Ölçümcü geçici roller. Oyun içi isimler için A ve B kullanılabilir. Dört hareketin mekanik rolleri ve görsel motifleri G4 ve sanat yönü onayına bağlı.
+Dört özel hareketin mekanik rolleri onaylı. Bu paftalar kostüm, duruş ve efekt önerilerini karşılaştırır. Seçilen karakter için T039’da eş ölçekli ön, yan ve arka üretim paftası hazırlanır.
 
 ## Oran ve turnaround standardı
 
@@ -48,13 +37,13 @@ Hatçı ve Ölçümcü geçici roller. Oyun içi isimler için A ve B kullanıla
 
 ## HUD ve maç okunabilirliği
 
-- Üstte iki eş ağırlıklı can alanı, merkezde süre ve hemen altında raund skoru. Oyuncu adı veya P1/P2 etiketi tarafı gösterir. Küçük, mat yüzeyler ve ince ölçek çizgileri istasyon göstergelerinden türetilir.
+- Üstte iki eş ağırlıklı can alanı, merkezde süre ve hemen altında raund skoru. Oyuncu adı veya P1/P2 etiketi tarafı gösterir. Küçük, mat yüzeyler ve ince çizgiler önceliği maç bilgisine verir.
 - Mevcut özel hareket bekleme bilgisi can alanının altında ikincil boyutta kalır. Gard, isabet ve kombo mesajı kısa metinle ayırt edilir. Raund ve maç sonucu, karakterlerin el ve ayak çizgisini kapatmayacak bir alanda belirir.
-- Yazı açık kireç `#EEE9DE`, panel kömür `#1B2125`. Oker ve lavanta oyuncu vurgusu olarak kullanılır. P1/P2 etiketi, sabit konum ve farklı şekiller renk görmeden de ayrımı sağlar. 1280×720 ve 1920×1080 testlerinde okunabilirliği, iki arena ucunu ve alçak saldırıları kontrol et.
+- Yazı açık kireç `#EEE9DE`, panel kömür `#1B2125`. Oyuncu vurgu renkleri seçilen ikiliye uyarlanır. P1/P2 etiketi, sabit konum ve farklı şekiller renk görmeden de ayrımı sağlar. 1280×720 ve 1920×1080 testlerinde okunabilirliği, iki arena ucunu ve alçak saldırıları kontrol et.
 
 ## Referanslar ve kaynak kaydı
 
-- Tek karede iki dövüşçünün pozunu ve temas anını ayırmak için Mortal Kombat 1’in maç sunumunu inceledik. Özgün kıyafetler, istasyon motifleri ve görsel efektler bu proje için tasarlandı. [Warner Bros. Games resmî oynanış fragmanı](https://www.youtube.com/watch?v=lBYvt1_t6Q4)
+- Mortal Kombat 1, dövüşçüye özgü gücün ve duruşun tek karede okunabilmesi için başvuru noktası. Kostümler, yüzler ve güç motifleri bu proje için geliştirildi. [Warner Bros. Games resmî oynanış fragmanı](https://www.youtube.com/watch?v=lBYvt1_t6Q4)
 - Hayati bilgiyi kalıcı, anlık vuruş bilgisini geçici tutma ilkesi için Capcom’un dövüş arayüzü kılavuzu referans alındı. [Street Fighter 6 Fighting Ground HUD](https://game.capcom.com/manual/SF6/en/ps4/page/3/3)
 - Malzeme, saç ve kostüm katmanlarının farklı figürler oluşturması için TEKKEN 8’in karakter sunumuna bakıldı. [Bandai Namco resmî dövüşçü kadrosu](https://tekken.com/fighters)
 
@@ -62,4 +51,4 @@ Bağlantılar inceleme içindir. Yayıncı karakterleri, kostümler, logolar, ek
 
 ## Onay
 
-T038’de Tuz Hattı yönü ile Hatçı ve Ölçümcü taslakları seçilir veya düzeltilir. G4 için Lunge Strike, Arc Pulse, Energy Bolt ve Delayed Sigil rolleri de onaylanır veya değiştirilir. Bu kararlar kaydedildikten sonra T039 Fighter A paftası hazırlanabilir. A pafta onayı T040’ın, B pafta onayı T041’in önkoşuludur. T041, onaylı A paftasını temiz topoloji, UV ve malzemelerle ilk UE mesh’ine taşır.
+Dört mekanik özel hareket rolü onaylı. İlk gerçekçi iş kıyafeti denemesinden sonra kullanıcı dövüşçü kimliği daha güçlü, hafif fantastik alternatifler istedi. Bir R02 yönü seçildiğinde A üretim paftası hazırlanır. A pafta onayı T040’ın, B pafta onayı T041’in önkoşuludur. T041, onaylı A paftasını temiz topoloji, UV ve malzemelerle ilk UE mesh’ine taşır.

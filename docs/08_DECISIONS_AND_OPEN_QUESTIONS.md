@@ -27,6 +27,12 @@
 | Any paid asset/model API and content license | before any payment/upload | use available UE basics only |
 | New platforms, online, story, commercial release | after G7 | no |
 
+## Owner approvals
+
+- The owner initially approved the T038 Tuz Hattı brief, then requested lightly fantastical martial fighters after seeing Hatçı R01. The R02 Kırık Eşik and Yankı Nöbeti alternatives are pending selection. [Art bible](10_ART_BIBLE.md)
+- The owner approved the four G4 mechanical roles for the prototype. Lunge Strike closes distance, Arc Pulse is close-range pressure, Energy Bolt controls horizontal space, and Delayed Sigil is a delayed placed low. [G4 comparison](../reports/TASK_037_RESULT.md)
+- The turnaround images and production meshes have separate asset reviews. All R02 names are working names.
+
 ## How to revise
 
 User approves an explicit edit in writing. Codex records it here, updates GDD + seed data/tests if affected, and states which task checks need rerunning. Do not quietly encode assumptions as irreversible design choices.

@@ -1,6 +1,6 @@
 # PROJECT STATUS — handoff log (update after every task)
 
-**Current engineering stage:** PHASE_05 / T038 written art bible ready. G4 and T038 owner approval are pending.
+**Current engineering stage:** PHASE_05 / Revised T038 direction and T039 concept selection pending.
 
 ## Observed evidence from the user's Codex result (2026-11-25)
 
@@ -95,14 +95,18 @@
 
 `T036` — PASS. [Four configured roles and readable debug effects](../reports/TASK_036_RESULT.md).
 
-`T037` — PARTIAL. [Technical G4 regression passed, owner approval pending](../reports/TASK_037_RESULT.md).
+`T037` — PASS. [Technical G4 regression and owner approval of prototype special roles](../reports/TASK_037_RESULT.md).
 
-`T038` — BLOCKED on owner approval. [Art bible draft](10_ART_BIBLE.md) and [verification report](../reports/TASK_038_RESULT.md).
+`T038` — BLOCKED. [Revised art bible and visual directions](10_ART_BIBLE.md) await owner selection. [Verification report](../reports/TASK_038_RESULT.md).
+
+`T039` — BLOCKED. [R01 turnaround and two R02 concept alternatives](../reports/TASK_039_RESULT.md) are available for review.
+
+Shared jump cadence is faster with the same target apex. [Unreal PIE measurements and regression checks](../reports/JUMP_CADENCE_RESULT.md).
 
 ## Blockers
 
-Physical G1–G3 owner playtests remain unverified. G4 requires approval of the four provisional special roles. T038 requires approval of the written art direction and roster briefs. T039–T041 depend on those approvals and the subsequent turnaround reviews.
+Physical G1–G3 owner playtests remain unverified. The revised art direction awaits the owner's selection. T039 and T040 concept images have separate reviews before their dependent tasks.
 
 ## Next task
 
-`T039` — Fighter A turnaround after G4 and T038 owner approval.
+`T039` — Fighter A turnaround from the selected R02 direction.

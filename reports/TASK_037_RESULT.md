@@ -1,8 +1,8 @@
 # T037 — G4 Specials Fairness Approval
 
-**Outcome** PARTIAL · 2027-01-01 · Unreal Engine 5.9.0 / 60738873 · Windows.
+**Outcome** PASS · Technical run 2027-01-01 · Unreal Engine 5.9.0 / 60738873 · Windows.
 
-**Technical outcome** PASS. **G4 owner approval** Pending. The four roles and their numbers are the provisional configuration for playtesting. Character-specific art depends on the owner’s decision.
+**Technical outcome** PASS. **G4 owner approval** The owner approved the four special roles for the prototype after reviewing the T038 direction and the G4 comparison. The numeric configuration remains provisional.
 
 Checkpoint `14bc2a0`. The Unreal MCP probe used the live local match at `/Game/Fight/Maps/Lvl_FightGreybox`. This task adds the G4 probe, runner support, report and status entries. The runner can save replay screenshots alongside regression results, preserving original evidence. No gameplay code, assets, maps or settings changed. The Win64 Development Editor build and eight native smoke passes from T036 cover the tested binary. See `Saved/Logs/Phase01-T036-UBT.log` and `Saved/Automation/FighterPrototype/20270101-212602-14028fd3/index.json`.
 
@@ -14,7 +14,7 @@ Checkpoint `14bc2a0`. The Unreal MCP probe used the live local match at `/Game/F
 | Round cleanup | PASS | Timeout removed a bolt still in flight. Reset restored both fighters to 1000 HP and cleared special instances, warnings and cooldowns. |
 | Mechanic and baseline regression | PASS | T033–T036 passed again on the final binary. T020 passed all 32 mirrored normal and shared baseline scenarios. Replay evidence is under `Saved/Automation/T037`. |
 | G3 full match regression | PASS | T030 reproduced the 2–1 result with mirrored guards, combo, pause, equal-health timeout replay, KO and clean rematch. `python Scripts/Editor/RunFightProbe.py T030 --output Saved/Automation/T037`. |
-| Physical playtest and owner balance approval | NOT RUN | XInput reported all four slots disconnected (1167). The probes drove the real viewport with scripted keyboard and controller input. G3 and G4 owner reviews are pending. |
+| Physical playtest | NOT RUN | XInput reported all four slots disconnected (1167). The probes drove the real viewport with scripted keyboard and controller input. The G3 physical match remains pending. |
 
 ## Provisional comparison for owner review
 
