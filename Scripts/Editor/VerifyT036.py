@@ -24,12 +24,11 @@ async def until(check, label):
     raise AssertionError((label, mode.get_combat_frame(), [f.get_combat_state() for f in fighters]))
 
 async def shot(name):
-    relative = f'reports/evidence/T036-{name}-PIE.png'
-    path = root / relative
+    path = Path(probe_output_dir) / f'T036-{name}-PIE.png'
     before = path.stat().st_mtime_ns if path.exists() else None
     command(f'shot showui filename="{path.as_posix()}" -nosuffix')
     await until(lambda: path.exists() and path.stat().st_mtime_ns != before, f'{name} capture')
-    return relative
+    return path.relative_to(root).as_posix() if path.is_relative_to(root) else path.as_posix()
 
 async def trial(row, key, xs):
     await until(lambda: all(f.get_combat_state() == state.IDLE for f in fighters), 'neutral')

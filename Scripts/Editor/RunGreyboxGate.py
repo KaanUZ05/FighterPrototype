@@ -60,7 +60,7 @@ class Editor:
     def value(result):
         return (result.get('structuredContent') or json.loads(result['content'][0]['text']))['returnValue']
 
-    def probe(self, task):
+    def probe(self, task, output_dir=None):
         script = Path(__file__).with_name(f'Verify{task}.py').read_text(encoding='utf-8')
         if task not in ('T027', 'T028', 'T029', 'T030'):
             script = """_probe_world = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_game_world()
@@ -72,6 +72,8 @@ if hasattr(_probe_mode, 'get_match_phase'):
         await asyncio.sleep(0)
     assert _probe_mode.get_match_phase() == unreal.FightMatchPhase.FIGHTING
 """ + script
+        if output_dir is not None:
+            script = f'probe_output_dir = {output_dir.as_posix()!r}\n' + script
         return json.loads(self.value(self.tool('editor_toolset.toolsets.python_scripting.PythonScriptingTools',
             'execute_python', {'script': {'language': 'Python', 'content': script}})))
 

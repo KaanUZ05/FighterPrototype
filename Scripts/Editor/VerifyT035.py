@@ -41,8 +41,9 @@ await until(lambda: mode.get_match_phase() == unreal.FightMatchPhase.FIGHTING, '
 await place(49, 225)
 await cast(b, 'Gamepad_RightTrigger')
 assert b.is_special_warning_active() and a.get_health() == 1000
-relative = 'reports/evidence/T035-Sigil-PIE.png'
-path = (Path(unreal.Paths.project_dir()) / relative).resolve()
+project = Path(unreal.Paths.project_dir()).resolve()
+path = Path(probe_output_dir) / 'T035-Sigil-PIE.png'
+relative = path.relative_to(project).as_posix() if path.is_relative_to(project) else path.as_posix()
 previous = path.stat().st_mtime_ns if path.exists() else None
 await frames(10)
 assert b.is_special_warning_active() and a.get_health() == 1000

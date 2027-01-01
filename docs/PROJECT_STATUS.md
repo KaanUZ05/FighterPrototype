@@ -1,6 +1,6 @@
 # PROJECT STATUS — handoff log (update after every task)
 
-**Current engineering stage:** PHASE_04 / T036 verified. G3 owner playtest and approval remain pending.
+**Current engineering stage:** PHASE_04 / T037 technical checks passed. G3 and G4 owner approval remain pending.
 
 ## Observed evidence from the user's Codex result (2026-11-25)
 
@@ -95,10 +95,12 @@
 
 `T036` — PASS. [Four configured roles and readable debug effects](../reports/TASK_036_RESULT.md).
 
+`T037` — PARTIAL. [Technical G4 regression passed, owner approval pending](../reports/TASK_037_RESULT.md).
+
 ## Blockers
 
-Physical G1–G3 owner playtests remain unverified. The owner's request for T031–T037 authorized the engineering transition into Phase 04. G3 still requires the owner to play and approve a local best-of-three match.
+Physical G1–G3 owner playtests remain unverified. The owner's request for T031–T037 authorized the engineering transition into Phase 04. G3 still requires the owner to play and approve a local best-of-three match. G4 requires owner approval of the four provisional special roles before character-specific art.
 
 ## Next task
 
-`T037` — G4 Specials Fairness Approval.
+`T038` — Art Bible and Original Roster Approval, after G4 owner approval and an explicit request.

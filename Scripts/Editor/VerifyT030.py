@@ -102,16 +102,16 @@ async def begin_round():
 
 
 async def capture_result():
-    relative = 'reports/evidence/T030-Result-PIE.png'
-    path = (Path(unreal.Paths.project_dir()) / relative).resolve()
+    project = Path(unreal.Paths.project_dir()).resolve()
+    path = Path(probe_output_dir) / 'T030-Result-PIE.png'
     previous = path.stat().st_mtime_ns if path.exists() else None
     await asyncio.sleep(0.25)
     command(f'shot showui filename="{path.as_posix()}" -nosuffix')
     for _ in range(60):
         if path.exists() and path.stat().st_mtime_ns != previous:
-            return relative
+            return path.relative_to(project).as_posix() if path.is_relative_to(project) else path.as_posix()
         await asyncio.sleep(0.035)
-    raise AssertionError(f'No new screenshot {relative}')
+    raise AssertionError(f'No new screenshot {path}')
 
 
 assert hud.is_in_viewport() and await begin_round()

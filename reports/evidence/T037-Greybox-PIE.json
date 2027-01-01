@@ -1,0 +1,30 @@
+{
+  "world": "/Game/Fight/Maps/UEDPIE_0_Lvl_FightGreybox.Lvl_FightGreybox",
+  "mirrored_trades": [
+    {
+      "direction": 1,
+      "frame": 198,
+      "damage": [
+        70,
+        85
+      ]
+    },
+    {
+      "direction": -1,
+      "frame": 327,
+      "damage": [
+        70,
+        85
+      ]
+    }
+  ],
+  "arc_standing_guard_damage": 0,
+  "sigil_crouching_guard_damage": 0,
+  "sigil_standing_guard_damage": 95,
+  "warning_interrupted": true,
+  "no_normal_to_special_cancel": true,
+  "bolt_and_cooldowns_cleared": true,
+  "full_health_restored": true,
+  "shared_data_identity": true,
+  "pie_stopped": true
+}
