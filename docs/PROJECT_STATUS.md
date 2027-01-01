@@ -1,6 +1,6 @@
 # PROJECT STATUS — handoff log (update after every task)
 
-**Current engineering stage:** PHASE_03 / T029 verified.
+**Current engineering stage:** PHASE_03 / T030 technical checks passed. G3 owner approval is pending.
 
 ## Observed evidence from the user's Codex result (2026-11-25)
 
@@ -81,10 +81,12 @@
 
 `T029` — PASS. [Pause, result and clean rematch](../reports/TASK_029_RESULT.md).
 
+`T030` — PARTIAL. [Technical regression passed](../reports/TASK_030_RESULT.md). The physical best-of-three and owner approval are pending.
+
 ## Blockers
 
-Physical G1 and G2 owner playtests remain unverified. The owner's request for T022–T026 authorized the engineering transition into Phase 03.
+Physical G1 and G2 owner playtests remain unverified. The owner's request for T022–T026 authorized the engineering transition into Phase 03. G3 requires the owner to play and approve a local best-of-three match.
 
 ## Next task
 
-`T030` — G3 Full Match Regression.
+`T031` — Special Data and Behavior Interface, after G3 owner approval and an explicit request.

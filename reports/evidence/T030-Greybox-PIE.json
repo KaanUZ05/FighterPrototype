@@ -1,0 +1,159 @@
+{
+  "world": "/Game/Fight/Maps/UEDPIE_0_Lvl_FightGreybox.Lvl_FightGreybox",
+  "guards": {
+    "left_standing": {
+      "round": 1,
+      "health": [
+        1000,
+        1000
+      ],
+      "seconds": 99,
+      "score": [
+        0,
+        0
+      ],
+      "message": "FIGHT",
+      "cue": "BLOCK",
+      "blockstun_frames": 7
+    },
+    "right_crouching": {
+      "round": 1,
+      "health": [
+        1000,
+        1000
+      ],
+      "seconds": 99,
+      "score": [
+        0,
+        0
+      ],
+      "message": "",
+      "cue": "BLOCK",
+      "blockstun_frames": 11
+    }
+  },
+  "combo_hits": [
+    1,
+    2,
+    3
+  ],
+  "combo": {
+    "round": 1,
+    "health": [
+      1000,
+      870
+    ],
+    "seconds": 98,
+    "score": [
+      0,
+      0
+    ],
+    "message": "",
+    "cue": "3 HIT COMBO"
+  },
+  "first_timeout_win": {
+    "round": 1,
+    "health": [
+      1000,
+      870
+    ],
+    "seconds": 0,
+    "score": [
+      1,
+      0
+    ],
+    "message": "Fighter A wins",
+    "cue": "3 HIT COMBO"
+  },
+  "draw": {
+    "round": 2,
+    "health": [
+      1000,
+      1000
+    ],
+    "seconds": 0,
+    "score": [
+      1,
+      0
+    ],
+    "message": "Draw",
+    "cue": ""
+  },
+  "replay": {
+    "round": 2,
+    "health": [
+      1000,
+      1000
+    ],
+    "seconds": 99,
+    "score": [
+      1,
+      0
+    ],
+    "message": "FIGHT",
+    "cue": ""
+  },
+  "second_timeout_win": {
+    "round": 2,
+    "health": [
+      935,
+      1000
+    ],
+    "seconds": 0,
+    "score": [
+      1,
+      1
+    ],
+    "message": "Fighter B wins",
+    "cue": "HIT  65"
+  },
+  "final_ko": {
+    "round": 3,
+    "health": [
+      1000,
+      0
+    ],
+    "seconds": 90,
+    "score": [
+      2,
+      1
+    ],
+    "message": "Fighter A wins",
+    "cue": "HIT  20"
+  },
+  "ko_damage": [
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    70,
+    20
+  ],
+  "countdown_pause_frozen": true,
+  "rematch": {
+    "round": 1,
+    "health": [
+      1000,
+      1000
+    ],
+    "seconds": 99,
+    "score": [
+      0,
+      0
+    ],
+    "message": "3",
+    "cue": ""
+  },
+  "same_pawns_camera_and_hud": true,
+  "screenshot": "reports/evidence/T030-Result-PIE.png",
+  "pie_stopped": true
+}
