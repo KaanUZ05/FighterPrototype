@@ -1,0 +1,20 @@
+{
+  "world": "/Game/Fight/Maps/UEDPIE_0_Lvl_FightGreybox.Lvl_FightGreybox",
+  "shared_stats": "/Game/Fight/Core/DA_SharedFighterStats.DA_SharedFighterStats",
+  "shared_normals": "/Game/Fight/Core/DA_SharedNormalMoves.DA_SharedNormalMoves",
+  "special_assets": [
+    "/Game/Fight/Characters/A/DA_FighterASpecials.DA_FighterASpecials",
+    "/Game/Fight/Characters/B/DA_FighterBSpecials.DA_FighterBSpecials"
+  ],
+  "slots": [
+    [
+      "LungeStrike",
+      "ArcPulse"
+    ],
+    [
+      "EnergyBolt",
+      "DelayedSigil"
+    ]
+  ],
+  "pie_stopped": true
+}

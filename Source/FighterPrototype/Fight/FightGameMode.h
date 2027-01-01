@@ -10,6 +10,7 @@
 class AFighterCharacter;
 class AFightCameraActor;
 class UFightHUDWidget;
+class UFightSpecialMoves;
 class APlayerStart;
 class ULocalPlayer;
 struct FInputKeyEventArgs;
@@ -124,7 +125,7 @@ public:
 
 private:
 	APlayerStart* FindSlotStart(FName Slot) const;
-	void InitializeFighter(AFighterCharacter& Fighter, FName Slot) const;
+	void InitializeFighter(AFighterCharacter& Fighter, FName Slot);
 	void UpdateFightView();
 	void SetSharedView(APlayerController& Controller) const;
 	void ResolveContacts(int64 Frame);
@@ -146,6 +147,12 @@ private:
 
 	UPROPERTY(Transient)
 	TObjectPtr<UFightHUDWidget> FightHUD;
+
+	UPROPERTY(EditDefaultsOnly, Category = "Fighters")
+	TSoftObjectPtr<UFightSpecialMoves> FighterASpecials;
+
+	UPROPERTY(EditDefaultsOnly, Category = "Fighters")
+	TSoftObjectPtr<UFightSpecialMoves> FighterBSpecials;
 
 	TWeakObjectPtr<ULocalPlayer> CreatedSecondPlayer;
 	bool bChangedSplitScreenOverride = false;

@@ -1,0 +1,5 @@
+fighter,slot,move_id,behavior,startup_frames,active_frames,recovery_frames,cooldown_frames,damage,attack_level,hitstun_frames,blockstun_frames,hitstop_frames,knockback_cm,offset_x_cm,offset_z_cm,width_cm,height_cm,travel_speed,lifetime_frames
+A,1,LungeStrike,LUNGE,14,6,24,125,85,MID,18,12,5,30,64,0,82,64,960,0
+A,2,ArcPulse,BURST,8,3,21,100,65,MID,16,12,4,36,42,0,124,86,0,0
+B,1,EnergyBolt,PROJECTILE,18,1,22,135,75,MID,17,12,4,30,52,0,34,44,430,150
+B,2,DelayedSigil,AREA,36,8,24,165,95,LOW,21,14,5,30,176,-68,118,52,0,0

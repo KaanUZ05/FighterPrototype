@@ -4,6 +4,7 @@
 #include "FightPlayerController.h"
 #include "FighterCharacter.h"
 #include "FighterMovementComponent.h"
+#include "FightSpecialMoves.h"
 #include "Engine/GameInstance.h"
 #include "Engine/GameViewportClient.h"
 #include "Engine/LocalPlayer.h"
@@ -68,9 +69,9 @@ namespace
 #endif
 }
 
-void AFightGameMode::InitializeFighter(AFighterCharacter& Fighter, FName Slot) const
+void AFightGameMode::InitializeFighter(AFighterCharacter& Fighter, FName Slot)
 {
-	Fighter.AssignSlot(Slot);
+	Fighter.AssignSlot(Slot, (Slot == SlotA ? FighterASpecials : FighterBSpecials).LoadSynchronous());
 	TOptional<double> LeftFace;
 	TOptional<double> RightFace;
 	for (TActorIterator<AActor> Actor(GetWorld()); Actor; ++Actor)
@@ -101,6 +102,8 @@ AFightGameMode::AFightGameMode()
 {
 	DefaultPawnClass = AFighterCharacter::StaticClass();
 	PlayerControllerClass = AFightPlayerController::StaticClass();
+	FighterASpecials = TSoftObjectPtr<UFightSpecialMoves>(FSoftObjectPath(TEXT("/Game/Fight/Characters/A/DA_FighterASpecials.DA_FighterASpecials")));
+	FighterBSpecials = TSoftObjectPtr<UFightSpecialMoves>(FSoftObjectPath(TEXT("/Game/Fight/Characters/B/DA_FighterBSpecials.DA_FighterBSpecials")));
 	PrimaryActorTick.bCanEverTick = true;
 	PrimaryActorTick.bStartWithTickEnabled = false;
 	PrimaryActorTick.bTickEvenWhenPaused = true;

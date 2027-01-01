@@ -1,5 +1,6 @@
 #include "FighterCharacter.h"
 #include "FighterMovementComponent.h"
+#include "FightSpecialMoves.h"
 #include "SharedFighterStats.h"
 #include "SharedNormalMoves.h"
 #include "Components/CapsuleComponent.h"
@@ -88,9 +89,10 @@ AFighterCharacter::AFighterCharacter(const FObjectInitializer& ObjectInitializer
 	CapsuleBottom = AddVisualPart(TEXT("CapsuleBottom"), Sphere.Object);
 }
 
-void AFighterCharacter::AssignSlot(FName Slot)
+void AFighterCharacter::AssignSlot(FName Slot, UFightSpecialMoves* InSpecialMoves)
 {
 	FighterSlot = Slot;
+	SpecialMoves = InSpecialMoves;
 }
 
 int32 AFighterCharacter::GetMaxHealth() const

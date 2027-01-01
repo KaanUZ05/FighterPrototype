@@ -9,6 +9,7 @@
 
 class USharedFighterStats;
 class USharedNormalMoves;
+class UFightSpecialMoves;
 class UStaticMeshComponent;
 
 UCLASS()
@@ -18,7 +19,7 @@ class FIGHTERPROTOTYPE_API AFighterCharacter : public ACharacter
 
 public:
 	AFighterCharacter(const FObjectInitializer& ObjectInitializer);
-	void AssignSlot(FName Slot);
+	void AssignSlot(FName Slot, UFightSpecialMoves* InSpecialMoves);
 	void FaceOpponent(const AFighterCharacter& Opponent);
 	void MoveHorizontal(float WorldX);
 	void Jump() override;
@@ -110,6 +111,9 @@ private:
 
 	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Transient, Category = "Combat", meta = (AllowPrivateAccess = "true"))
 	TObjectPtr<USharedNormalMoves> SharedNormals;
+
+	UPROPERTY(VisibleInstanceOnly, BlueprintReadOnly, Transient, Category = "Combat", meta = (AllowPrivateAccess = "true"))
+	TObjectPtr<UFightSpecialMoves> SpecialMoves;
 
 	UPROPERTY(VisibleInstanceOnly, Transient, Category = "Fighter")
 	int32 Health = 0;

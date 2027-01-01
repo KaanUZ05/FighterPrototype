@@ -29,7 +29,7 @@ T027,03,G3,Round Timer And Best Of Three,tasks/phase_03/T027_ROUND_TIMER_AND_BES
 T028,03,G3,Authoritative Hud,tasks/phase_03/T028_AUTHORITATIVE_HUD.md,T027,PASS,Visually compare HUD with debugger.
 T029,03,G3,Pause Match Result Rematch,tasks/phase_03/T029_PAUSE_MATCH_RESULT_REMATCH.md,T028,PASS,Pause/restart twice; ensure no accidental inputs.
 T030,03,G3,G3 Full Match Regression,tasks/phase_03/T030_G3_FULL_MATCH_REGRESSION.md,T029,PARTIAL,Play and approve complete best-of-three match.
-T031,04,G4,Special Data And Behavior Interface,tasks/phase_04/T031_SPECIAL_DATA_AND_BEHAVIOR_INTERFACE.md,T030,NOT_STARTED,Inspect data asset values and unique slot references.
+T031,04,G4,Special Data And Behavior Interface,tasks/phase_04/T031_SPECIAL_DATA_AND_BEHAVIOR_INTERFACE.md,T030,PASS,Inspect data asset values and unique slot references.
 T032,04,G4,Special Input And Execution State,tasks/phase_04/T032_SPECIAL_INPUT_AND_EXECUTION_STATE.md,T031,NOT_STARTED,Trigger two specials on both slots.
 T033,04,G4,Projectile System,tasks/phase_04/T033_PROJECTILE_SYSTEM.md,T032,NOT_STARTED,Try firing from both sides; watch expiry.
 T034,04,G4,Lunge Skill,tasks/phase_04/T034_LUNGE_SKILL.md,T033,NOT_STARTED,Perform lunge near both arena edges.
