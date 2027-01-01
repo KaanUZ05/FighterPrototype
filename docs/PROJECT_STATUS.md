@@ -1,6 +1,6 @@
 # PROJECT STATUS — handoff log (update after every task)
 
-**Current engineering stage:** PHASE_04 / T037 technical checks passed. G3 and G4 owner approval remain pending.
+**Current engineering stage:** PHASE_05 / T038 written art bible ready. G4 and T038 owner approval are pending.
 
 ## Observed evidence from the user's Codex result (2026-11-25)
 
@@ -97,10 +97,12 @@
 
 `T037` — PARTIAL. [Technical G4 regression passed, owner approval pending](../reports/TASK_037_RESULT.md).
 
+`T038` — BLOCKED on owner approval. [Art bible draft](10_ART_BIBLE.md) and [verification report](../reports/TASK_038_RESULT.md).
+
 ## Blockers
 
-Physical G1–G3 owner playtests remain unverified. The owner's request for T031–T037 authorized the engineering transition into Phase 04. G3 still requires the owner to play and approve a local best-of-three match. G4 requires owner approval of the four provisional special roles before character-specific art.
+Physical G1–G3 owner playtests remain unverified. G4 requires approval of the four provisional special roles. T038 requires approval of the written art direction and roster briefs. T039–T041 depend on those approvals and the subsequent turnaround reviews.
 
 ## Next task
 
-`T038` — Art Bible and Original Roster Approval, after G4 owner approval and an explicit request.
+`T039` — Fighter A turnaround after G4 and T038 owner approval.

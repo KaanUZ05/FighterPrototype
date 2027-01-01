@@ -36,7 +36,7 @@ T034,04,G4,Lunge Skill,tasks/phase_04/T034_LUNGE_SKILL.md,T033,PASS,Perform lung
 T035,04,G4,Area Attack And Close Burst,tasks/phase_04/T035_AREA_ATTACK_AND_CLOSE_BURST.md,T034,PASS,Verify warning and timing are readable.
 T036,04,G4,Four Specials Config And Balance Seed,tasks/phase_04/T036_FOUR_SPECIALS_CONFIG_AND_BALANCE_SEED.md,T035,PASS,Suggest adjustments to skill roles for human choice.
 T037,04,G4,G4 Specials Fairness Approval,tasks/phase_04/T037_G4_SPECIALS_FAIRNESS_APPROVAL.md,T036,PARTIAL,Approve four mechanical special concepts before character-specific art.
-T038,05,G5,Art Bible And Original Roster Approval,tasks/phase_05/T038_ART_BIBLE_AND_ORIGINAL_ROSTER_APPROVAL.md,T037,NOT_STARTED,"User picks art direction, two distinct looks, names optional."
+T038,05,G5,Art Bible And Original Roster Approval,tasks/phase_05/T038_ART_BIBLE_AND_ORIGINAL_ROSTER_APPROVAL.md,T037,BLOCKED,"User picks art direction, two distinct looks, names optional."
 T039,05,G5,Fighter A Turnaround,tasks/phase_05/T039_FIGHTER_A_TURNAROUND.md,T038,NOT_STARTED,Approve or request revisions to FighterA images.
 T040,05,G5,Fighter B Turnaround,tasks/phase_05/T040_FIGHTER_B_TURNAROUND.md,T039,NOT_STARTED,Approve or revise FighterB concept.
 T041,05,G5,First Production 3D Mesh,tasks/phase_05/T041_FIRST_PRODUCTION_3D_MESH.md,T040,NOT_STARTED,Inspect full-body mesh in Unreal from three views.
