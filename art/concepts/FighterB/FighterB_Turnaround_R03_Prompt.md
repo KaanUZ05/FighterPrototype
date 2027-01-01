@@ -1,0 +1,16 @@
+# Fighter B Mühür Bekçisi · R03
+
+Use case: stylized-concept
+Asset: finished original game character production reference for 3D modelers.
+Input image 1: the RIGHT woman in Kirik_Esik_R02.png is the sole identity and costume reference. Preserve her face, physique, hairstyle, palette and design. The male fighter on that sheet does not appear.
+Input image 2: the approved Eşik Kıran R03 sheet is a framing, scale, panel layout, texture detail and lighting reference only. Do not use his face, clothes or physique.
+
+Make a wide production turnaround on flat warm-gray paper with soft neutral lighting and restrained stylized realism. Put three equally large full-body orthographic views on a shared head and floor guide. From left to right show exact front, exact anatomical left profile with nose pointing left, and exact rear. All three show the same adult woman in a neutral A-pose with matching limb proportions, body scale, garments, trim, accessories, soles and head. Stand upright with feet hip-width apart and relaxed fingers visible. No forced perspective or cropping.
+
+Match the selected female character: focused oval face with dark eyes and strong straight brows, tightly swept dark hair gathered into a single plain center-back braid descending to the waist, ears and face exposed. Tall open collar, fitted charcoal and deep petrol-green wrap coat with a split lower half, dark trousers and flat dark wrapped ankle boots. The coat has a narrow faded olive edge, offset overlapping panels and narrow cords. Preserve the R02's patinated green-bronze three-notch rectangular closures and muted hemp ties on the same front overlap, with a plain central rear seam and split skirt. The coat panels stop near the knees, flex over the hips and leave hands and boots clearly readable. Slim forearm bracers on both arms with the same muted stitch and bronze tabs. The rear view clearly shows her tightly secured center braid and coat construction. Keep the number, scale and side of trims consistent across views.
+
+The far-right narrow area follows the approved A layout: a smaller full-body three-quarter guarding view, a face detail, samples of dark petrol textile, charcoal weave and oxidized green bronze with three notches, plus small hand and flat boot-sole details. In the smaller guard pose only, allow two tiny dull amber crystalline fragments at the open lead hand, as in R02. Keep the three main views free of VFX and preserve the understated clothing texture and silhouette. No text, logos, ornate makeup, weapons, cloaks, masks, armor redesign or scenery.
+
+## Hand inset correction
+
+Make a very localized edit to this exact approved-layout female fighter production reference sheet. Change ONLY the tiny palm close-up inset near the bottom right, immediately left of the small boot sole. In this one palm inset remove the light beige wraps from the palm and wrist. Show a bare, clearly articulated palm and fingers with the same dark brown, bronze-edged slim stitched bracer ending just below the wrist as seen on her forearms in the large figures. Keep all four large figures, face close-up, color and texture swatches, boot sole, grid, layout, pixel framing, background and lighting visually identical. Do not add any text. Preserve the entire canvas.

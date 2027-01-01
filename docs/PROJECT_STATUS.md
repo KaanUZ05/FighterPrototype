@@ -1,6 +1,6 @@
 # PROJECT STATUS — handoff log (update after every task)
 
-**Current engineering stage:** PHASE_05 / Kırık Eşik selected. Fighter A production reference R03 is ready for owner review.
+**Current engineering stage:** PHASE_05 / Fighter A R03 approved. Fighter B R03 is ready for owner review.
 
 ## Observed evidence from the user's Codex result (2026-11-25)
 
@@ -99,14 +99,16 @@
 
 `T038` — PASS. [Kırık Eşik visual direction and roster approved](10_ART_BIBLE.md). [Verification report](../reports/TASK_038_RESULT.md).
 
-`T039` — PARTIAL. [Eşik Kıran turnaround R03 and verification](../reports/TASK_039_RESULT.md) are available for owner review.
+`T039` — PASS. [Eşik Kıran turnaround R03 approved by the owner](../reports/TASK_039_RESULT.md).
+
+`T040` — PARTIAL. [Mühür Bekçisi turnaround R03 is ready for owner review](../reports/TASK_040_RESULT.md).
 
 Shared jump cadence is faster with the same target apex. [Unreal PIE measurements and regression checks](../reports/JUMP_CADENCE_RESULT.md).
 
 ## Blockers
 
-Physical G1–G3 owner playtests remain unverified. T039 and T040 production references have separate owner reviews before their dependent tasks.
+Physical G1–G3 owner playtests remain unverified. Mühür Bekçisi R03 awaits owner approval before T041.
 
 ## Next task
 
-`T040` — Mühür Bekçisi turnaround after owner approval of Eşik Kıran R03.
+`T041` — First Fighter A production mesh after owner approval of Mühür Bekçisi R03.

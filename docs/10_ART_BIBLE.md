@@ -25,7 +25,7 @@ Nötr bir üst-ön ana ışık yüzleri ve eklemleri açar. İki yana eşit dağ
 
 Kullanıcı ilk oynanabilir kadro için Kırık Eşik ikilisini, Eşik Kıran ve Mühür Bekçisi’ni seçti. Yankı Dövüşçüsü ile Serap Muhafızı, ileride eklenmek üzere konsept arşivinde duruyor. [Seçilen Kırık Eşik kadrosu](../art/concepts/Roster/Kirik_Esik_R02.png) · [Arşivlenen Yankı Nöbeti kadrosu](../art/concepts/Roster/Yanki_Nobeti_R02.png)
 
-Dört özel hareketin mekanik rolleri onaylı. Eşik Kıran’ın ön, sol yan ve arka üretim referansı, Kırık Eşik’te seçilen kostümü ve sol omuzdaki seramik katmanları korur. [Eşik Kıran üretim paftası R03](../art/concepts/FighterA/FighterA_EsikKiran_Turnaround_R03.png)
+Dört özel hareketin mekanik rolleri onaylı. Eşik Kıran’ın ön, sol yan ve arka üretim referansı, Kırık Eşik’te seçilen kostümü ve sol omuzdaki seramik katmanları korur. Mühür Bekçisi’nin paftası dik yakayı, örgüyü ve zeytin patinalı tokaları aynı poz ve ölçek kılavuzuyla gösterir. [Eşik Kıran R03](../art/concepts/FighterA/FighterA_EsikKiran_Turnaround_R03.png) · [Mühür Bekçisi R03](../art/concepts/FighterB/FighterB_MuhurBekcisi_Turnaround_R03.png)
 
 ## Oran ve turnaround standardı
 
@@ -51,4 +51,4 @@ Bağlantılar inceleme içindir. Yayıncı karakterleri, kostümler, logolar, ek
 
 ## Onay
 
-Dört mekanik özel hareket rolü ile Kırık Eşik görsel yönü onaylı. Eşik Kıran üretim paftası R03, T039 incelemesinde. A pafta onayı T040’ın, B pafta onayı T041’in önkoşuludur. T041, onaylı A paftasını temiz topoloji, UV ve malzemelerle ilk UE mesh’ine taşır.
+Dört mekanik özel hareket rolü, Kırık Eşik görsel yönü ve Eşik Kıran R03 paftası onaylı. Mühür Bekçisi R03 paftası T040 incelemesinde. T041, B paftası onaylandıktan sonra onaylı A paftasını temiz topoloji, UV ve malzemelerle ilk UE mesh’ine taşır.
