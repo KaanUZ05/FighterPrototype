@@ -7,7 +7,6 @@
 #include "GameFramework/PlayerController.h"
 #include "InputKeyEventArgs.h"
 
-#if !(UE_BUILD_SHIPPING || UE_BUILD_TEST)
 namespace
 {
 	void DrawCombatOutline(UCanvas& Canvas, const APlayerController& Player, const FFightDebugBox& Box)
@@ -36,7 +35,13 @@ namespace
 		}
 		else
 		{
-			Color = Box.Type == EFightDebugBoxType::Attack ? FLinearColor(1.0f, 0.08f, 0.08f) : FLinearColor(0.0f, 1.0f, 1.0f);
+			switch (Box.Type)
+			{
+			case EFightDebugBoxType::Attack: Color = FLinearColor(1.0f, 0.08f, 0.08f); break;
+			case EFightDebugBoxType::AreaWarning: Color = FLinearColor(1.0f, 0.82f, 0.15f); break;
+			case EFightDebugBoxType::AreaActive: Color = FLinearColor(1.0f, 0.35f, 0.1f); break;
+			default: Color = FLinearColor(0.0f, 1.0f, 1.0f); break;
+			}
 			const FVector2D Min = Box.Bounds.Min;
 			const FVector2D Max = Box.Bounds.Max;
 			Points = { Min, FVector2D(Max.X, Min.Y), Max, FVector2D(Min.X, Max.Y) };
@@ -54,14 +59,21 @@ namespace
 		}
 		for (int32 Index = 0; Index < ScreenPoints.Num(); ++Index)
 		{
-			FCanvasLineItem Line(ScreenPoints[Index], ScreenPoints[(Index + 1) % ScreenPoints.Num()]);
-			Line.SetColor(Color);
-			Line.LineThickness = 2.0f;
-			Canvas.DrawItem(Line);
+			const FVector2D Start = ScreenPoints[Index];
+			const FVector2D End = ScreenPoints[(Index + 1) % ScreenPoints.Num()];
+			const int32 Sections = Box.Type == EFightDebugBoxType::AreaWarning ? 3 : 1;
+			for (int32 Section = 0; Section < Sections; ++Section)
+			{
+				const float Stroke = Sections == 1 ? 1.0f : 0.65f;
+				FCanvasLineItem Line(FMath::Lerp(Start, End, static_cast<float>(Section) / Sections),
+					FMath::Lerp(Start, End, (Section + Stroke) / Sections));
+				Line.SetColor(Color);
+				Line.LineThickness = 2.0f;
+				Canvas.DrawItem(Line);
+			}
 		}
 	}
 }
-#endif
 
 bool UFightViewportClient::InputKey(const FInputKeyEventArgs& Event)
 {
@@ -86,8 +98,18 @@ bool UFightViewportClient::RouteFightMenu(const FInputKeyEventArgs& Event)
 void UFightViewportClient::PostRender(UCanvas* Canvas)
 {
 	Super::PostRender(Canvas);
-#if !(UE_BUILD_SHIPPING || UE_BUILD_TEST)
 	const AFightGameMode* Mode = GetWorld() ? GetWorld()->GetAuthGameMode<AFightGameMode>() : nullptr;
+	if (Mode)
+	{
+		if (const APlayerController* Player = GetWorld()->GetFirstPlayerController())
+		{
+			for (const FFightDebugBox& Box : Mode->GetSpecialVisualBoxes())
+			{
+				DrawCombatOutline(*Canvas, *Player, Box);
+			}
+		}
+	}
+#if !(UE_BUILD_SHIPPING || UE_BUILD_TEST)
 	if (Mode && Mode->IsCombatDebugEnabled() && GEngine)
 	{
 		if (const APlayerController* Player = GetWorld()->GetFirstPlayerController())

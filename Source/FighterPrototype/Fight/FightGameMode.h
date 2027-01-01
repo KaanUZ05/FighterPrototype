@@ -20,7 +20,7 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FFightImpactEvent, const FFightImpac
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FFightRoundKOEvent, FName, WinnerSlot, int64, Frame);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FFightMatchStateEvent);
 
-enum class EFightDebugBoxType : uint8 { Push, Hurt, Attack };
+enum class EFightDebugBoxType : uint8 { Push, Hurt, Attack, AreaWarning, AreaActive };
 
 struct FFightDebugBox
 {
@@ -126,6 +126,7 @@ public:
 
 	TArray<FString> GetCombatDebugLines() const;
 	TArray<FFightDebugBox> GetCombatDebugBoxes() const;
+	TArray<FFightDebugBox> GetSpecialVisualBoxes() const;
 
 #if !(UE_BUILD_SHIPPING || UE_BUILD_TEST)
 	bool RunDummyCommand(float Direction, float Duration, bool bJump, bool bCrouch);

@@ -239,6 +239,16 @@ bool AFighterCharacter::TryActivateBufferedSpecial(int64 Frame)
 	LastSpecialSlot = Slot;
 	LastSpecialStartFrame = Frame;
 	SpecialDirection = GetActorForwardVector().X > 0.0 ? 1 : -1;
+	if (Move->Behavior == EFightSpecialBehavior::Area)
+	{
+		SpecialAnchor = GetSpecialCenter(*Move);
+		const auto& Faces = CastChecked<UFighterMovementComponent>(GetCharacterMovement())->GetStageFaces();
+		if (Faces)
+		{
+			const double Inset = FMath::Min(Move->WidthCm * 0.5, (Faces->Y - Faces->X) * 0.5);
+			SpecialAnchor.X = FMath::Clamp(SpecialAnchor.X, Faces->X + Inset, Faces->Y - Inset);
+		}
+	}
 	++LastSpecialInstanceId;
 	SpecialReadyFrames[Slot] = Frame + FMath::Max(0, Move->CooldownFrames);
 	CombatInput.ClearCommands();
@@ -390,8 +400,34 @@ TOptional<FFightImpact> AFighterCharacter::ReceiveContact(const AFighterCharacte
 
 const FFightSpecialMove* AFighterCharacter::GetActiveSpecial() const
 {
-	return GetCombatState() == EFightCombatState::SpecialActive && SpecialMoves
-		? SpecialMoves->FindSlot(LastSpecialSlot) : nullptr;
+	return GetCombatState() == EFightCombatState::SpecialActive ? GetSelectedSpecial() : nullptr;
+}
+
+const FFightSpecialMove* AFighterCharacter::GetSelectedSpecial() const
+{
+	return SpecialMoves ? SpecialMoves->FindSlot(LastSpecialSlot) : nullptr;
+}
+
+bool AFighterCharacter::IsSpecialWarningActive() const
+{
+	const FFightSpecialMove* Move = GetSelectedSpecial();
+	return GetCombatState() == EFightCombatState::SpecialStartup && Move && Move->Behavior == EFightSpecialBehavior::Area;
+}
+
+FVector AFighterCharacter::GetSpecialCenter(const FFightSpecialMove& Move) const
+{
+	const FVector Position = GetActorLocation();
+	return FVector(Position.X + SpecialDirection * Move.OffsetXCm, 0.0, Position.Z + Move.OffsetZCm);
+}
+
+FBox2D AFighterCharacter::GetLocalSpecialBox() const
+{
+	const FFightSpecialMove* Move = IsSpecialWarningActive() ? GetSelectedSpecial() : GetActiveSpecial();
+	if (!Move || Move->Behavior == EFightSpecialBehavior::Projectile)
+	{
+		return FBox2D(ForceInit);
+	}
+	return Move->MakeHitbox(Move->Behavior == EFightSpecialBehavior::Area ? SpecialAnchor : GetSpecialCenter(*Move));
 }
 
 void AFighterCharacter::StepSpecialMotion()
@@ -407,14 +443,11 @@ void AFighterCharacter::StepSpecialMotion()
 TOptional<FFightContact> AFighterCharacter::TryLocalSpecialContact(const AFighterCharacter& Defender, int64 Frame)
 {
 	const FFightSpecialMove* Move = GetActiveSpecial();
-	if (!Move || Move->Behavior != EFightSpecialBehavior::Lunge || LastLocalSpecialContact == LastSpecialInstanceId)
+	if (!Move || Move->Behavior == EFightSpecialBehavior::Projectile || LastLocalSpecialContact == LastSpecialInstanceId)
 	{
 		return {};
 	}
-	FVector Center = GetActorLocation();
-	Center.X += SpecialDirection * Move->OffsetXCm;
-	Center.Z += Move->OffsetZCm;
-	const auto Contact = TrySpecialContact(Defender, *Move, Move->MakeHitbox(Center),
+	const auto Contact = TrySpecialContact(Defender, *Move, GetLocalSpecialBox(),
 		SpecialDirection, LastSpecialInstanceId, Frame);
 	if (Contact)
 	{
@@ -524,6 +557,7 @@ void AFighterCharacter::ResetForRound(const FTransform& Spawn)
 	LastSpecialInstanceId = 0;
 	SpecialDirection = 1;
 	LastLocalSpecialContact = 0;
+	SpecialAnchor = FVector::ZeroVector;
 	for (int64& ReadyFrame : SpecialReadyFrames)
 	{
 		ReadyFrame = 0;

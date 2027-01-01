@@ -37,6 +37,7 @@ public:
 	TOptional<FFightImpact> ReceiveContact(const AFighterCharacter& Attacker, const FFightContact& Contact);
 	const FFightSpecialMove* GetActiveSpecial() const;
 	int32 GetSpecialDirection() const { return SpecialDirection; }
+	FBox2D GetLocalSpecialBox() const;
 	void StepSpecialMotion();
 	TOptional<FFightContact> TryLocalSpecialContact(const AFighterCharacter& Defender, int64 Frame);
 	TOptional<FFightContact> TrySpecialContact(const AFighterCharacter& Defender, const FFightSpecialMove& Move,
@@ -96,6 +97,9 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Combat|Special")
 	int32 GetSpecialCooldownFrames(int32 Slot, int64 Frame) const;
 
+	UFUNCTION(BlueprintPure, Category = "Combat|Special")
+	bool IsSpecialWarningActive() const;
+
 	FString GetCombatStateDebug() const;
 
 	UFUNCTION(BlueprintPure, Category = "Combat")
@@ -113,6 +117,8 @@ private:
 	void ApplyNormalMovement(const FFightNormalMove& Move);
 	TOptional<FFightImpact> ApplyContact(const AFighterCharacter& Attacker, const FFightContact& Contact,
 		int32 BaseDamage, int32 BaseHitstun, int32 BaseBlockstun, int32 Hitstop, float Knockback);
+	const FFightSpecialMove* GetSelectedSpecial() const;
+	FVector GetSpecialCenter(const FFightSpecialMove& Move) const;
 
 	FFightInputBuffer CombatInput;
 	FFightCombatStateMachine CombatState;
@@ -128,6 +134,7 @@ private:
 	int64 LastSpecialInstanceId = 0;
 	int32 SpecialDirection = 1;
 	int64 LastLocalSpecialContact = 0;
+	FVector SpecialAnchor = FVector::ZeroVector;
 	int64 SpecialReadyFrames[2] = {};
 
 	UPROPERTY(VisibleInstanceOnly, Category = "Fighter")

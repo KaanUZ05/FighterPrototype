@@ -1,6 +1,6 @@
 # PROJECT STATUS — handoff log (update after every task)
 
-**Current engineering stage:** PHASE_04 / T034 verified. G3 owner playtest and approval remain pending.
+**Current engineering stage:** PHASE_04 / T035 verified. G3 owner playtest and approval remain pending.
 
 ## Observed evidence from the user's Codex result (2026-11-25)
 
@@ -91,10 +91,12 @@
 
 `T034` — PASS. [Swept lunge, hit interruption and restored shared movement](../reports/TASK_034_RESULT.md).
 
+`T035` — PASS. [Fixed Sigil warning and active-only Arc Pulse](../reports/TASK_035_RESULT.md).
+
 ## Blockers
 
 Physical G1–G3 owner playtests remain unverified. The owner's request for T031–T037 authorized the engineering transition into Phase 04. G3 still requires the owner to play and approve a local best-of-three match.
 
 ## Next task
 
-`T035` — Area Attack and Close Burst.
+`T036` — Four Specials Config and Balance Seed.

@@ -1,0 +1,14 @@
+{
+  "world": "/Game/Fight/Maps/UEDPIE_0_Lvl_FightGreybox.Lvl_FightGreybox",
+  "sigil_frame": 36,
+  "sigil_damage": 95,
+  "warning_visible": true,
+  "anchor_stays_fixed": true,
+  "arc_frame": 8,
+  "arc_damage": 65,
+  "far_arc_whiff": true,
+  "one_hit_per_skill": true,
+  "warning_cleared_on_round_end": true,
+  "screenshot": "reports/evidence/T035-Sigil-PIE.png",
+  "pie_stopped": true
+}

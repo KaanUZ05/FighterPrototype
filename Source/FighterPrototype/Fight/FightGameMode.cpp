@@ -655,6 +655,31 @@ void AFightGameMode::SetCombatDebugEnabled(bool bEnabled)
 #endif
 }
 
+TArray<FFightDebugBox> AFightGameMode::GetSpecialVisualBoxes() const
+{
+	TArray<FFightDebugBox> Boxes;
+	if (Match.GetPhase() == EFightMatchPhase::Fighting)
+	{
+		for (const AFighterCharacter* Fighter : { FighterA.Get(), FighterB.Get() })
+		{
+			if (!IsValid(Fighter))
+			{
+				continue;
+			}
+			const FFightSpecialMove* Move = Fighter->GetActiveSpecial();
+			if (Fighter->IsSpecialWarningActive())
+			{
+				Boxes.Add({ Fighter->GetLocalSpecialBox(), EFightDebugBoxType::AreaWarning });
+			}
+			else if (Move && Move->Behavior == EFightSpecialBehavior::Area)
+			{
+				Boxes.Add({ Fighter->GetLocalSpecialBox(), EFightDebugBoxType::AreaActive });
+			}
+		}
+	}
+	return Boxes;
+}
+
 TArray<FFightDebugBox> AFightGameMode::GetCombatDebugBoxes() const
 {
 	TArray<FFightDebugBox> Boxes;
