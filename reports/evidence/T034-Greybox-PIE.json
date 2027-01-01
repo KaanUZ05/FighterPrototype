@@ -1,0 +1,20 @@
+{
+  "world": "/Game/Fight/Maps/UEDPIE_0_Lvl_FightGreybox.Lvl_FightGreybox",
+  "free_lunge_dx_cm": [
+    96.0,
+    -96.0
+  ],
+  "body_lunge_dx_cm": 72.98400020599365,
+  "wall_centers_cm": [
+    721.8995952776124,
+    -721.8995952776124
+  ],
+  "damage": 85,
+  "startup_interrupt": true,
+  "post_skill_walk_dx_cm": [
+    122.6674305477786,
+    122.6674305477786
+  ],
+  "one_contact": true,
+  "pie_stopped": true
+}

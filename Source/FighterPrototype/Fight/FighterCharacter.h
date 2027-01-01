@@ -36,6 +36,9 @@ public:
 	TOptional<FFightContact> TryContact(const AFighterCharacter& Defender, int64 Frame);
 	TOptional<FFightImpact> ReceiveContact(const AFighterCharacter& Attacker, const FFightContact& Contact);
 	const FFightSpecialMove* GetActiveSpecial() const;
+	int32 GetSpecialDirection() const { return SpecialDirection; }
+	void StepSpecialMotion();
+	TOptional<FFightContact> TryLocalSpecialContact(const AFighterCharacter& Defender, int64 Frame);
 	TOptional<FFightContact> TrySpecialContact(const AFighterCharacter& Defender, const FFightSpecialMove& Move,
 		const FBox2D& Box, int32 Direction, int64 Instance, int64 Frame) const;
 	TOptional<FFightImpact> ReceiveSpecialContact(const AFighterCharacter& Attacker, const FFightContact& Contact,
@@ -123,6 +126,8 @@ private:
 	int32 LastSpecialSlot = INDEX_NONE;
 	int64 LastSpecialStartFrame = 0;
 	int64 LastSpecialInstanceId = 0;
+	int32 SpecialDirection = 1;
+	int64 LastLocalSpecialContact = 0;
 	int64 SpecialReadyFrames[2] = {};
 
 	UPROPERTY(VisibleInstanceOnly, Category = "Fighter")

@@ -1,6 +1,6 @@
 # PROJECT STATUS — handoff log (update after every task)
 
-**Current engineering stage:** PHASE_04 / T033 verified. G3 owner playtest and approval remain pending.
+**Current engineering stage:** PHASE_04 / T034 verified. G3 owner playtest and approval remain pending.
 
 ## Observed evidence from the user's Codex result (2026-11-25)
 
@@ -89,10 +89,12 @@
 
 `T033` — PASS. [Projectile travel, guard, expiry and reset](../reports/TASK_033_RESULT.md).
 
+`T034` — PASS. [Swept lunge, hit interruption and restored shared movement](../reports/TASK_034_RESULT.md).
+
 ## Blockers
 
 Physical G1–G3 owner playtests remain unverified. The owner's request for T031–T037 authorized the engineering transition into Phase 04. G3 still requires the owner to play and approve a local best-of-three match.
 
 ## Next task
 
-`T034` — Lunge Skill.
+`T035` — Area Attack and Close Burst.

@@ -308,6 +308,8 @@ void AFightGameMode::StepMatch(int64 Frame)
 	FighterB->SampleCombatInput(Frame);
 	FighterA->StepCombat(Frame);
 	FighterB->StepCombat(Frame);
+	FighterA->StepSpecialMotion();
+	FighterB->StepSpecialMotion();
 	LaunchProjectile(*FighterA, Frame);
 	LaunchProjectile(*FighterB, Frame);
 	ResolveContacts(Frame);
@@ -534,7 +536,7 @@ void AFightGameMode::LaunchProjectile(AFighterCharacter& Fighter, int64 Frame)
 	{
 		return;
 	}
-	const int32 Direction = Fighter.GetActorForwardVector().X > 0.0 ? 1 : -1;
+	const int32 Direction = Fighter.GetSpecialDirection();
 	FVector Center = Fighter.GetActorLocation();
 	Center.X += Direction * Move->OffsetXCm;
 	Center.Y = 0.0;
@@ -563,16 +565,24 @@ void AFightGameMode::ClearProjectiles()
 
 void AFightGameMode::ResolveContacts(int64 Frame)
 {
-	struct FProjectileContact
+	struct FSpecialContact
 	{
 		AFighterCharacter* Attacker;
 		AFighterCharacter* Defender;
 		FFightContact Contact;
 		FFightSpecialMove Move;
 	};
-	TArray<FProjectileContact, TInlineAllocator<4>> ProjectileContacts;
+	TArray<FSpecialContact, TInlineAllocator<4>> SpecialContacts;
 	const TOptional<FFightContact> FromA = FighterA->TryContact(*FighterB, Frame);
 	const TOptional<FFightContact> FromB = FighterB->TryContact(*FighterA, Frame);
+	if (const auto Contact = FighterA->TryLocalSpecialContact(*FighterB, Frame))
+	{
+		SpecialContacts.Add({ FighterA.Get(), FighterB.Get(), *Contact, *FighterA->GetActiveSpecial() });
+	}
+	if (const auto Contact = FighterB->TryLocalSpecialContact(*FighterA, Frame))
+	{
+		SpecialContacts.Add({ FighterB.Get(), FighterA.Get(), *Contact, *FighterB->GetActiveSpecial() });
+	}
 	Projectiles.RemoveAll([&](AFightProjectile* Projectile)
 	{
 		if (!IsValid(Projectile))
@@ -592,7 +602,7 @@ void AFightGameMode::ResolveContacts(int64 Frame)
 			Box, Projectile->GetDirection(), Projectile->GetInstanceId(), Frame);
 		if (Contact)
 		{
-			ProjectileContacts.Add({ Attacker, Defender, *Contact, Projectile->GetMove() });
+			SpecialContacts.Add({ Attacker, Defender, *Contact, Projectile->GetMove() });
 		}
 		if (Contact || Projectile->IsExpired())
 		{
@@ -606,7 +616,7 @@ void AFightGameMode::ResolveContacts(int64 Frame)
 	const TOptional<FFightImpact> ToB = FromA ? FighterB->ReceiveContact(*FighterA, *FromA) : TOptional<FFightImpact>();
 	const TOptional<FFightImpact> ToA = FromB ? FighterA->ReceiveContact(*FighterB, *FromB) : TOptional<FFightImpact>();
 	TArray<FFightImpact, TInlineAllocator<4>> SpecialImpacts;
-	for (const FProjectileContact& Hit : ProjectileContacts)
+	for (const FSpecialContact& Hit : SpecialContacts)
 	{
 		if (const auto Impact = Hit.Defender->ReceiveSpecialContact(*Hit.Attacker, Hit.Contact, Hit.Move))
 		{

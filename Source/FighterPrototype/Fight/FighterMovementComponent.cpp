@@ -33,6 +33,15 @@ float UFighterMovementComponent::ResolveKnockback(float DistanceX)
 	return static_cast<float>(UpdatedComponent->GetComponentLocation().X - BeforeX);
 }
 
+void UFighterMovementComponent::SweepSkillTravel(float DistanceX)
+{
+	if (UpdatedComponent)
+	{
+		FHitResult Hit;
+		MoveUpdatedComponent(FVector(DistanceX, 0.0, 0.0), UpdatedComponent->GetComponentQuat(), true, &Hit);
+	}
+}
+
 bool UFighterMovementComponent::MoveUpdatedComponentImpl(const FVector& Delta, const FQuat& NewRotation,
 	bool bSweep, FHitResult* OutHit, ETeleportType Teleport)
 {

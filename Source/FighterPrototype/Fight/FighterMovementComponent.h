@@ -13,6 +13,7 @@ public:
 	void SetStageFaces(double LeftX, double RightX);
 	const TOptional<FVector2D>& GetStageFaces() const { return StageFaces; }
 	float ResolveKnockback(float DistanceX);
+	void SweepSkillTravel(float DistanceX);
 
 protected:
 	bool MoveUpdatedComponentImpl(const FVector& Delta, const FQuat& NewRotation, bool bSweep,

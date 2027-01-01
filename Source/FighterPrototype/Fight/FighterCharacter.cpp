@@ -1,4 +1,5 @@
 #include "FighterCharacter.h"
+#include "FightCombatClock.h"
 #include "FighterMovementComponent.h"
 #include "FightSpecialMoves.h"
 #include "SharedFighterStats.h"
@@ -237,6 +238,7 @@ bool AFighterCharacter::TryActivateBufferedSpecial(int64 Frame)
 	}
 	LastSpecialSlot = Slot;
 	LastSpecialStartFrame = Frame;
+	SpecialDirection = GetActorForwardVector().X > 0.0 ? 1 : -1;
 	++LastSpecialInstanceId;
 	SpecialReadyFrames[Slot] = Frame + FMath::Max(0, Move->CooldownFrames);
 	CombatInput.ClearCommands();
@@ -392,6 +394,35 @@ const FFightSpecialMove* AFighterCharacter::GetActiveSpecial() const
 		? SpecialMoves->FindSlot(LastSpecialSlot) : nullptr;
 }
 
+void AFighterCharacter::StepSpecialMotion()
+{
+	const FFightSpecialMove* Move = GetActiveSpecial();
+	if (Move && Move->Behavior == EFightSpecialBehavior::Lunge)
+	{
+		auto* Movement = CastChecked<UFighterMovementComponent>(GetCharacterMovement());
+		Movement->SweepSkillTravel(SpecialDirection * Move->TravelSpeed / FFightCombatClock::FramesPerSecond);
+	}
+}
+
+TOptional<FFightContact> AFighterCharacter::TryLocalSpecialContact(const AFighterCharacter& Defender, int64 Frame)
+{
+	const FFightSpecialMove* Move = GetActiveSpecial();
+	if (!Move || Move->Behavior != EFightSpecialBehavior::Lunge || LastLocalSpecialContact == LastSpecialInstanceId)
+	{
+		return {};
+	}
+	FVector Center = GetActorLocation();
+	Center.X += SpecialDirection * Move->OffsetXCm;
+	Center.Z += Move->OffsetZCm;
+	const auto Contact = TrySpecialContact(Defender, *Move, Move->MakeHitbox(Center),
+		SpecialDirection, LastSpecialInstanceId, Frame);
+	if (Contact)
+	{
+		LastLocalSpecialContact = LastSpecialInstanceId;
+	}
+	return Contact;
+}
+
 TOptional<FFightContact> AFighterCharacter::TrySpecialContact(const AFighterCharacter& Defender, const FFightSpecialMove& Move,
 	const FBox2D& Box, int32 Direction, int64 Instance, int64 Frame) const
 {
@@ -491,6 +522,8 @@ void AFighterCharacter::ResetForRound(const FTransform& Spawn)
 	LastSpecialSlot = INDEX_NONE;
 	LastSpecialStartFrame = 0;
 	LastSpecialInstanceId = 0;
+	SpecialDirection = 1;
+	LastLocalSpecialContact = 0;
 	for (int64& ReadyFrame : SpecialReadyFrames)
 	{
 		ReadyFrame = 0;
