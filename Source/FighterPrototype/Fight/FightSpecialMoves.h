@@ -70,6 +70,13 @@ struct FFightSpecialMove
 
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Behavior", meta = (ClampMin = "0"))
 	int32 LifetimeFrames = 0;
+
+	FBox2D MakeHitbox(const FVector& Center) const
+	{
+		const FVector2D Position(Center.X, Center.Z);
+		const FVector2D Extent(WidthCm * 0.5, HeightCm * 0.5);
+		return FBox2D(Position - Extent, Position + Extent);
+	}
 };
 
 UCLASS()

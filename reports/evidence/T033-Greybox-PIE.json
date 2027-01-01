@@ -1,0 +1,13 @@
+{
+  "world": "/Game/Fight/Maps/UEDPIE_0_Lvl_FightGreybox.Lvl_FightGreybox",
+  "left_dx_cm": -28.66666603088379,
+  "right_dx_cm": 28.66666603088379,
+  "collision_damage": 75,
+  "blocked_damage": 0,
+  "owner_untouched": true,
+  "one_hit_per_bolt": true,
+  "boundary_frames": 98,
+  "lifespan_frames": 150,
+  "round_cleanup": true,
+  "pie_stopped": true
+}

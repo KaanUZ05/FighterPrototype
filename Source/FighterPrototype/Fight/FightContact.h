@@ -18,6 +18,9 @@ struct FFightContact
 	EFightNormal Move = EFightNormal::LightPunch;
 
 	UPROPERTY(BlueprintReadOnly, Category = "Combat")
+	FName SpecialMove;
+
+	UPROPERTY(BlueprintReadOnly, Category = "Combat")
 	int32 Direction = 1;
 
 	UPROPERTY(BlueprintReadOnly, Category = "Combat")

@@ -2,6 +2,7 @@
 #include "FightCameraActor.h"
 #include "FightHUDWidget.h"
 #include "FightPlayerController.h"
+#include "FightProjectile.h"
 #include "FighterCharacter.h"
 #include "FighterMovementComponent.h"
 #include "FightSpecialMoves.h"
@@ -307,6 +308,8 @@ void AFightGameMode::StepMatch(int64 Frame)
 	FighterB->SampleCombatInput(Frame);
 	FighterA->StepCombat(Frame);
 	FighterB->StepCombat(Frame);
+	LaunchProjectile(*FighterA, Frame);
+	LaunchProjectile(*FighterB, Frame);
 	ResolveContacts(Frame);
 	const bool bTimedOut = Match.StepRoundClock();
 	if (FighterA->GetHealth() == 0 || FighterB->GetHealth() == 0)
@@ -348,6 +351,7 @@ int32 AFightGameMode::GetFighterMaxHealth(int32 Slot) const
 
 void AFightGameMode::FinishRound(EFightRoundEnd Reason, int64 Frame)
 {
+	ClearProjectiles();
 	if (!Match.FinishRound(Reason, FighterA->GetHealth(), FighterB->GetHealth()))
 	{
 		return;
@@ -387,6 +391,7 @@ bool AFightGameMode::ResetRound()
 
 void AFightGameMode::PrepareRound(const FTransform& StartA, const FTransform& StartB)
 {
+	ClearProjectiles();
 	CombatClock.ClearHitstop();
 	FighterA->ResetForRound(StartA);
 	FighterB->ResetForRound(StartB);
@@ -521,20 +526,104 @@ bool AFightGameMode::RouteMatchInput(const FInputKeyEventArgs& Event)
 	return PausedButtons.Contains(Event.Key);
 }
 
+void AFightGameMode::LaunchProjectile(AFighterCharacter& Fighter, int64 Frame)
+{
+	const FFightSpecialMove* Move = Fighter.GetActiveSpecial();
+	if (!Move || Move->Behavior != EFightSpecialBehavior::Projectile ||
+		Frame != Fighter.GetLastSpecialStartFrame() + Move->StartupFrames)
+	{
+		return;
+	}
+	const int32 Direction = Fighter.GetActorForwardVector().X > 0.0 ? 1 : -1;
+	FVector Center = Fighter.GetActorLocation();
+	Center.X += Direction * Move->OffsetXCm;
+	Center.Y = 0.0;
+	Center.Z += Move->OffsetZCm;
+	FActorSpawnParameters Spawn;
+	Spawn.Owner = &Fighter;
+	Spawn.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+	if (AFightProjectile* Projectile = GetWorld()->SpawnActor<AFightProjectile>(Center, FRotator::ZeroRotator, Spawn))
+	{
+		Projectile->Launch(*Move, Direction, Fighter.GetLastSpecialInstanceId(), Frame);
+		Projectiles.Add(Projectile);
+	}
+}
+
+void AFightGameMode::ClearProjectiles()
+{
+	for (AFightProjectile* Projectile : Projectiles)
+	{
+		if (IsValid(Projectile))
+		{
+			Projectile->Destroy();
+		}
+	}
+	Projectiles.Reset();
+}
+
 void AFightGameMode::ResolveContacts(int64 Frame)
 {
+	struct FProjectileContact
+	{
+		AFighterCharacter* Attacker;
+		AFighterCharacter* Defender;
+		FFightContact Contact;
+		FFightSpecialMove Move;
+	};
+	TArray<FProjectileContact, TInlineAllocator<4>> ProjectileContacts;
 	const TOptional<FFightContact> FromA = FighterA->TryContact(*FighterB, Frame);
 	const TOptional<FFightContact> FromB = FighterB->TryContact(*FighterA, Frame);
+	Projectiles.RemoveAll([&](AFightProjectile* Projectile)
+	{
+		if (!IsValid(Projectile))
+		{
+			return true;
+		}
+		auto* Attacker = Cast<AFighterCharacter>(Projectile->GetOwner());
+		if (!IsValid(Attacker))
+		{
+			Projectile->Destroy();
+			return true;
+		}
+		AFighterCharacter* Defender = Attacker == FighterA ? FighterB.Get() : FighterA.Get();
+		const auto& Faces = CastChecked<UFighterMovementComponent>(Attacker->GetCharacterMovement())->GetStageFaces();
+		const FBox2D Box = Projectile->Advance(Frame, Faces);
+		const auto Contact = Attacker->TrySpecialContact(*Defender, Projectile->GetMove(),
+			Box, Projectile->GetDirection(), Projectile->GetInstanceId(), Frame);
+		if (Contact)
+		{
+			ProjectileContacts.Add({ Attacker, Defender, *Contact, Projectile->GetMove() });
+		}
+		if (Contact || Projectile->IsExpired())
+		{
+			Projectile->Destroy();
+			return true;
+		}
+		return false;
+	});
 
 	// Resolve both contacts from the same state and geometry before publishing either result.
 	const TOptional<FFightImpact> ToB = FromA ? FighterB->ReceiveContact(*FighterA, *FromA) : TOptional<FFightImpact>();
 	const TOptional<FFightImpact> ToA = FromB ? FighterA->ReceiveContact(*FighterB, *FromB) : TOptional<FFightImpact>();
+	TArray<FFightImpact, TInlineAllocator<4>> SpecialImpacts;
+	for (const FProjectileContact& Hit : ProjectileContacts)
+	{
+		if (const auto Impact = Hit.Defender->ReceiveSpecialContact(*Hit.Attacker, Hit.Contact, Hit.Move))
+		{
+			CombatClock.RequestHitstop(Impact->HitstopFrames);
+			SpecialImpacts.Add(*Impact);
+		}
+	}
 	for (const TOptional<FFightImpact>* Impact : { &ToA, &ToB })
 	{
 		if (Impact->IsSet())
 		{
 			CombatClock.RequestHitstop((*Impact)->HitstopFrames);
 		}
+	}
+	for (const FFightImpact& Impact : SpecialImpacts)
+	{
+		OnSpecialImpact.Broadcast(Impact);
 	}
 	for (const TOptional<FFightImpact>* Impact : { &ToA, &ToB })
 	{
@@ -710,6 +799,7 @@ void AFightGameMode::SetSharedView(APlayerController& Controller) const
 
 void AFightGameMode::EndPlay(const EEndPlayReason::Type EndPlayReason)
 {
+	ClearProjectiles();
 	if (IsValid(FightHUD))
 	{
 		FightHUD->RemoveFromParent();

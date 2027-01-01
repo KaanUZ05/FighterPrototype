@@ -31,7 +31,7 @@ T029,03,G3,Pause Match Result Rematch,tasks/phase_03/T029_PAUSE_MATCH_RESULT_REM
 T030,03,G3,G3 Full Match Regression,tasks/phase_03/T030_G3_FULL_MATCH_REGRESSION.md,T029,PARTIAL,Play and approve complete best-of-three match.
 T031,04,G4,Special Data And Behavior Interface,tasks/phase_04/T031_SPECIAL_DATA_AND_BEHAVIOR_INTERFACE.md,T030,PASS,Inspect data asset values and unique slot references.
 T032,04,G4,Special Input And Execution State,tasks/phase_04/T032_SPECIAL_INPUT_AND_EXECUTION_STATE.md,T031,PASS,Trigger two specials on both slots.
-T033,04,G4,Projectile System,tasks/phase_04/T033_PROJECTILE_SYSTEM.md,T032,NOT_STARTED,Try firing from both sides; watch expiry.
+T033,04,G4,Projectile System,tasks/phase_04/T033_PROJECTILE_SYSTEM.md,T032,PASS,Try firing from both sides; watch expiry.
 T034,04,G4,Lunge Skill,tasks/phase_04/T034_LUNGE_SKILL.md,T033,NOT_STARTED,Perform lunge near both arena edges.
 T035,04,G4,Area Attack And Close Burst,tasks/phase_04/T035_AREA_ATTACK_AND_CLOSE_BURST.md,T034,NOT_STARTED,Verify warning and timing are readable.
 T036,04,G4,Four Specials Config And Balance Seed,tasks/phase_04/T036_FOUR_SPECIALS_CONFIG_AND_BALANCE_SEED.md,T035,NOT_STARTED,Suggest adjustments to skill roles for human choice.

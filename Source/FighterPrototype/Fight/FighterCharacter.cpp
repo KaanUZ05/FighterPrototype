@@ -382,15 +382,51 @@ TOptional<FFightImpact> AFighterCharacter::ReceiveContact(const AFighterCharacte
 {
 	const USharedNormalMoves* Normals = Attacker.SharedNormals;
 	const FFightNormalMove* Move = Normals ? Normals->FindMove(Contact.Move) : nullptr;
-	if (!Move || Health <= 0)
+	return Move ? ApplyContact(Attacker, Contact, Move->Damage, Move->HitstunFrames, Move->BlockstunFrames,
+		Normals->HitstopFrames, Normals->KnockbackCm) : TOptional<FFightImpact>();
+}
+
+const FFightSpecialMove* AFighterCharacter::GetActiveSpecial() const
+{
+	return GetCombatState() == EFightCombatState::SpecialActive && SpecialMoves
+		? SpecialMoves->FindSlot(LastSpecialSlot) : nullptr;
+}
+
+TOptional<FFightContact> AFighterCharacter::TrySpecialContact(const AFighterCharacter& Defender, const FFightSpecialMove& Move,
+	const FBox2D& Box, int32 Direction, int64 Instance, int64 Frame) const
+{
+	if (this == &Defender || Defender.GetHealth() <= 0 || !FightBoxes::Overlaps(Box, Defender.GetHurtBox()))
+	{
+		return {};
+	}
+	FFightContact Contact;
+	Contact.Frame = Frame;
+	Contact.InstanceId = Instance;
+	Contact.SpecialMove = Move.MoveId;
+	Contact.Direction = Direction;
+	Contact.bBlocked = FightGuard::Blocks(Defender.GetGuard(), Move.AttackLevel);
+	return Contact;
+}
+
+TOptional<FFightImpact> AFighterCharacter::ReceiveSpecialContact(const AFighterCharacter& Attacker, const FFightContact& Contact,
+	const FFightSpecialMove& Move)
+{
+	return ApplyContact(Attacker, Contact, Move.Damage, Move.HitstunFrames, Move.BlockstunFrames,
+		Move.HitstopFrames, Move.KnockbackCm);
+}
+
+TOptional<FFightImpact> AFighterCharacter::ApplyContact(const AFighterCharacter& Attacker, const FFightContact& Contact,
+	int32 BaseDamage, int32 BaseHitstun, int32 BaseBlockstun, int32 Hitstop, float Knockback)
+{
+	if (Health <= 0)
 	{
 		return {};
 	}
 
-	const int32 Damage = Contact.bBlocked ? 0 : FMath::Clamp(Move->Damage, 0, Health);
+	const int32 Damage = Contact.bBlocked ? 0 : FMath::Clamp(BaseDamage, 0, Health);
 	Health -= Damage;
-	const int32 Hitstun = !Contact.bBlocked && Health > 0 ? FMath::Max(0, Move->HitstunFrames) : 0;
-	const int32 Blockstun = Contact.bBlocked ? FMath::Max(0, Move->BlockstunFrames) : 0;
+	const int32 Hitstun = !Contact.bBlocked && Health > 0 ? FMath::Max(0, BaseHitstun) : 0;
+	const int32 Blockstun = Contact.bBlocked ? FMath::Max(0, BaseBlockstun) : 0;
 	if (Health == 0)
 	{
 		CombatState.EnterReaction(EFightCombatState::KO, Contact.Frame, 0);
@@ -409,7 +445,7 @@ TOptional<FFightImpact> AFighterCharacter::ReceiveContact(const AFighterCharacte
 	StopJumping();
 	auto* Movement = CastChecked<UFighterMovementComponent>(GetCharacterMovement());
 	Movement->Velocity.X = 0.0;
-	const float KnockbackX = Movement->ResolveKnockback(Contact.Direction * FMath::Max(0.0f, Normals->KnockbackCm));
+	const float KnockbackX = Movement->ResolveKnockback(Contact.Direction * FMath::Max(0.0f, Knockback));
 	LastReceivedImpact.Contact = Contact;
 	LastReceivedImpact.Attacker = Attacker.FighterSlot;
 	LastReceivedImpact.Defender = FighterSlot;
@@ -417,7 +453,7 @@ TOptional<FFightImpact> AFighterCharacter::ReceiveContact(const AFighterCharacte
 	LastReceivedImpact.HealthAfter = Health;
 	LastReceivedImpact.HitstunFrames = Hitstun;
 	LastReceivedImpact.BlockstunFrames = Blockstun;
-	LastReceivedImpact.HitstopFrames = FMath::Max(0, Normals->HitstopFrames);
+	LastReceivedImpact.HitstopFrames = FMath::Max(0, Hitstop);
 	LastReceivedImpact.KnockbackX = KnockbackX;
 	return LastReceivedImpact;
 }

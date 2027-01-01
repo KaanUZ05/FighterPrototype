@@ -148,6 +148,7 @@ void UFightHUDWidget::NativeConstruct()
 	{
 		Mode->OnMatchStateChanged.AddUniqueDynamic(this, &UFightHUDWidget::RefreshMatch);
 		Mode->OnNormalImpact.AddUniqueDynamic(this, &UFightHUDWidget::ShowImpact);
+		Mode->OnSpecialImpact.AddUniqueDynamic(this, &UFightHUDWidget::ShowImpact);
 		MenuAction->OnClicked.AddUniqueDynamic(this, &UFightHUDWidget::UseMenuButton);
 		RefreshMatch();
 	}
@@ -159,6 +160,7 @@ void UFightHUDWidget::NativeDestruct()
 	{
 		Mode->OnMatchStateChanged.RemoveDynamic(this, &UFightHUDWidget::RefreshMatch);
 		Mode->OnNormalImpact.RemoveDynamic(this, &UFightHUDWidget::ShowImpact);
+		Mode->OnSpecialImpact.RemoveDynamic(this, &UFightHUDWidget::ShowImpact);
 	}
 	MenuAction->OnClicked.RemoveDynamic(this, &UFightHUDWidget::UseMenuButton);
 	Mode.Reset();

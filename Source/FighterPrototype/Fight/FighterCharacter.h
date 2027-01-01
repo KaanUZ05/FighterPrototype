@@ -11,6 +11,7 @@ class USharedFighterStats;
 class USharedNormalMoves;
 class UFightSpecialMoves;
 class UStaticMeshComponent;
+struct FFightSpecialMove;
 
 UCLASS()
 class FIGHTERPROTOTYPE_API AFighterCharacter : public ACharacter
@@ -34,6 +35,11 @@ public:
 	FBox2D GetAttackBox() const;
 	TOptional<FFightContact> TryContact(const AFighterCharacter& Defender, int64 Frame);
 	TOptional<FFightImpact> ReceiveContact(const AFighterCharacter& Attacker, const FFightContact& Contact);
+	const FFightSpecialMove* GetActiveSpecial() const;
+	TOptional<FFightContact> TrySpecialContact(const AFighterCharacter& Defender, const FFightSpecialMove& Move,
+		const FBox2D& Box, int32 Direction, int64 Instance, int64 Frame) const;
+	TOptional<FFightImpact> ReceiveSpecialContact(const AFighterCharacter& Attacker, const FFightContact& Contact,
+		const FFightSpecialMove& Move);
 	void SetCombatMovementFrozen(bool bFrozen);
 	void FinishRound();
 	void OpenRoundInput();
@@ -102,6 +108,8 @@ private:
 	bool TryActivateBufferedSpecial(int64 Frame);
 	void TryCancelBufferedNormal(int64 Frame);
 	void ApplyNormalMovement(const FFightNormalMove& Move);
+	TOptional<FFightImpact> ApplyContact(const AFighterCharacter& Attacker, const FFightContact& Contact,
+		int32 BaseDamage, int32 BaseHitstun, int32 BaseBlockstun, int32 Hitstop, float Knockback);
 
 	FFightInputBuffer CombatInput;
 	FFightCombatStateMachine CombatState;

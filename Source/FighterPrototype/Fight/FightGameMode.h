@@ -9,6 +9,7 @@
 
 class AFighterCharacter;
 class AFightCameraActor;
+class AFightProjectile;
 class UFightHUDWidget;
 class UFightSpecialMoves;
 class APlayerStart;
@@ -61,6 +62,9 @@ public:
 	UPROPERTY(BlueprintAssignable, Category = "Combat")
 	FFightImpactEvent OnNormalBlocked;
 
+	UPROPERTY(BlueprintAssignable, Category = "Combat|Special")
+	FFightImpactEvent OnSpecialImpact;
+
 	UPROPERTY(BlueprintAssignable, Category = "Combat|Round")
 	FFightRoundKOEvent OnRoundKO;
 
@@ -105,6 +109,9 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Combat|Round")
 	int32 GetRoundKOCount() const { return RoundKOCount; }
 
+	UFUNCTION(BlueprintPure, Category = "Combat|Special")
+	int32 GetActiveProjectileCount() const { return Projectiles.Num(); }
+
 	UFUNCTION(BlueprintCallable, Category = "Combat|Round")
 	bool ResetRound();
 
@@ -130,6 +137,8 @@ private:
 	void UpdateFightView();
 	void SetSharedView(APlayerController& Controller) const;
 	void ResolveContacts(int64 Frame);
+	void LaunchProjectile(AFighterCharacter& Fighter, int64 Frame);
+	void ClearProjectiles();
 	void StepMatch(int64 Frame);
 	void FinishRound(EFightRoundEnd Reason, int64 Frame);
 	void UpdateMovementFreeze();
@@ -148,6 +157,9 @@ private:
 
 	UPROPERTY(Transient)
 	TObjectPtr<UFightHUDWidget> FightHUD;
+
+	UPROPERTY(Transient)
+	TArray<TObjectPtr<AFightProjectile>> Projectiles;
 
 	UPROPERTY(EditDefaultsOnly, Category = "Fighters")
 	TSoftObjectPtr<UFightSpecialMoves> FighterASpecials;

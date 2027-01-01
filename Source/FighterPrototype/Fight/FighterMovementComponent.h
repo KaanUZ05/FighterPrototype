@@ -11,6 +11,7 @@ class FIGHTERPROTOTYPE_API UFighterMovementComponent : public UCharacterMovement
 public:
 	UFighterMovementComponent();
 	void SetStageFaces(double LeftX, double RightX);
+	const TOptional<FVector2D>& GetStageFaces() const { return StageFaces; }
 	float ResolveKnockback(float DistanceX);
 
 protected:
