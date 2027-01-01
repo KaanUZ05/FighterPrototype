@@ -3,7 +3,7 @@
 #include "CoreMinimal.h"
 
 enum class EFightDirection : uint8 { Neutral, Forward, Back };
-enum class EFightButton : uint8 { Jump, Crouch, LightPunch, HeavyPunch, LightKick, HeavyKick };
+enum class EFightButton : uint8 { Jump, Crouch, LightPunch, HeavyPunch, LightKick, HeavyKick, SpecialOne, SpecialTwo };
 
 struct FFightButtonEdge
 {

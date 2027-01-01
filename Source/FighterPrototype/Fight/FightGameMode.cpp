@@ -334,6 +334,12 @@ int32 AFightGameMode::GetFighterHealth(int32 Slot) const
 	return IsValid(Fighter) ? Fighter->GetHealth() : 0;
 }
 
+int32 AFightGameMode::GetFighterSpecialCooldown(int32 FighterIndex, int32 SpecialIndex) const
+{
+	const AFighterCharacter* Fighter = FighterIndex == 0 ? FighterA.Get() : FighterB.Get();
+	return IsValid(Fighter) ? Fighter->GetSpecialCooldownFrames(SpecialIndex, GetCombatFrame()) : 0;
+}
+
 int32 AFightGameMode::GetFighterMaxHealth(int32 Slot) const
 {
 	const AFighterCharacter* Fighter = Slot == 0 ? FighterA.Get() : (Slot == 1 ? FighterB.Get() : nullptr);

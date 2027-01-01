@@ -96,6 +96,8 @@ TSharedRef<SWidget> UFightHUDWidget::RebuildWidget()
 			BarHeight->SetContent(Bar);
 			HealthBars.Add(Bar);
 			Side->AddChildToVerticalBox(BarHeight)->SetPadding(FMargin(0.0f, 5.0f, 0.0f, 0.0f));
+			SpecialCooldowns.Add(MakeText(FighterIndex == 0 ? TEXT("SpecialsA") : TEXT("SpecialsB"), 14, Justify));
+			Side->AddChildToVerticalBox(SpecialCooldowns.Last());
 		}
 
 		Cue = MakeText(TEXT("HitCue"), 18, ETextJustify::Center);
@@ -166,6 +168,10 @@ void UFightHUDWidget::NativeDestruct()
 void UFightHUDWidget::NativeTick(const FGeometry& MyGeometry, float InDeltaTime)
 {
 	Super::NativeTick(MyGeometry, InDeltaTime);
+	if (Mode.IsValid())
+	{
+		RefreshSpecialCooldowns();
+	}
 	if (Mode.IsValid() && CueUntil > 0 && Mode->GetCombatFrame() >= CueUntil)
 	{
 		CueUntil = 0;
@@ -175,6 +181,37 @@ void UFightHUDWidget::NativeTick(const FGeometry& MyGeometry, float InDeltaTime)
 	{
 		FightMessageUntil = 0;
 		Message->SetText(FText::GetEmpty());
+	}
+}
+
+FString UFightHUDWidget::GetDisplayedSpecialCooldown(int32 FighterIndex) const
+{
+	return SpecialCooldowns.IsValidIndex(FighterIndex) ? SpecialCooldowns[FighterIndex]->GetText().ToString() : FString();
+}
+
+void UFightHUDWidget::RefreshSpecialCooldowns()
+{
+	for (int32 FighterIndex = 0; FighterIndex < SpecialCooldowns.Num(); ++FighterIndex)
+	{
+		const bool bFighting = Mode->GetMatchPhase() == EFightMatchPhase::Fighting;
+		const FIntPoint Seconds = bFighting
+			? FIntPoint(FramesToSeconds(Mode->GetFighterSpecialCooldown(FighterIndex, 0)),
+				FramesToSeconds(Mode->GetFighterSpecialCooldown(FighterIndex, 1)))
+			: FIntPoint::ZeroValue;
+		if (Seconds != ShownCooldowns[FighterIndex])
+		{
+			ShownCooldowns[FighterIndex] = Seconds;
+			FString Status;
+			if (Seconds.X > 0)
+			{
+				Status = FString::Printf(TEXT("S1 %ds"), Seconds.X);
+			}
+			if (Seconds.Y > 0)
+			{
+				Status += FString::Printf(TEXT("%sS2 %ds"), Status.IsEmpty() ? TEXT("") : TEXT("    "), Seconds.Y);
+			}
+			SpecialCooldowns[FighterIndex]->SetText(FText::FromString(Status));
+		}
 	}
 }
 
@@ -208,6 +245,7 @@ void UFightHUDWidget::RefreshMatch()
 		return;
 	}
 	RefreshHealth();
+	RefreshSpecialCooldowns();
 	Timer->SetText(FText::AsNumber(FramesToSeconds(Mode->GetRoundFramesRemaining())));
 	Score->SetText(FText::Format(NSLOCTEXT("FightHUD", "Score", "{0}  –  {1}"), Mode->GetRoundWins(0), Mode->GetRoundWins(1)));
 	RoundLabel->SetText(FText::Format(NSLOCTEXT("FightHUD", "RoundNumber", "ROUND {0}"), Mode->GetRoundNumber()));

@@ -1,0 +1,23 @@
+{
+  "world": "/Game/Fight/Maps/UEDPIE_0_Lvl_FightGreybox.Lvl_FightGreybox",
+  "slot_instances": [
+    3,
+    2
+  ],
+  "selected_slots": [
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      1
+    ]
+  ],
+  "priority_over_same_frame_normal": true,
+  "held_press_did_not_repeat": true,
+  "independent_cooldowns": true,
+  "cooldown_visible": true,
+  "startup_active_recovery_verified": true,
+  "pie_stopped": true
+}

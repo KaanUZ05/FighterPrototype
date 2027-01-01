@@ -26,7 +26,7 @@ private:
 	void HandleMove(const FInputActionValue& Value);
 	void HandleJump(const FInputActionValue& Value);
 	void HandleCrouch(const FInputActionValue& Value);
-	void HandleNormal(const FInputActionValue& Value, EFightButton Button);
+	void HandleAttack(const FInputActionValue& Value, EFightButton Button);
 	UInputMappingContext* GetLocalMappingContext() const;
 
 	UPROPERTY()
@@ -42,6 +42,12 @@ private:
 	TObjectPtr<UInputMappingContext> GamepadNormalsContext;
 
 	UPROPERTY()
+	TSoftObjectPtr<UInputMappingContext> KeyboardSpecialsContext;
+
+	UPROPERTY()
+	TSoftObjectPtr<UInputMappingContext> GamepadSpecialsContext;
+
+	UPROPERTY()
 	TObjectPtr<UInputAction> MoveAction;
 
 	UPROPERTY()
@@ -51,7 +57,7 @@ private:
 	TObjectPtr<UInputAction> CrouchAction;
 
 	UPROPERTY()
-	TArray<TObjectPtr<UInputAction>> NormalActions;
+	TArray<TObjectPtr<UInputAction>> AttackActions;
 
 	TWeakObjectPtr<UEnhancedInputLocalPlayerSubsystem> InputSubsystem;
 
@@ -60,4 +66,7 @@ private:
 
 	UPROPERTY(Transient)
 	TObjectPtr<UInputMappingContext> AppliedNormalsContext;
+
+	UPROPERTY(Transient)
+	TObjectPtr<UInputMappingContext> AppliedSpecialsContext;
 };

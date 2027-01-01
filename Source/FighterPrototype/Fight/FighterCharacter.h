@@ -75,6 +75,18 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Combat")
 	int64 GetNormalPhaseFrame() const { return CombatState.GetNormalPhaseFrame(CombatInput.GetSnapshot().Frame); }
 
+	UFUNCTION(BlueprintPure, Category = "Combat|Special")
+	int32 GetLastSpecialSlot() const { return LastSpecialSlot; }
+
+	UFUNCTION(BlueprintPure, Category = "Combat|Special")
+	int64 GetLastSpecialStartFrame() const { return LastSpecialStartFrame; }
+
+	UFUNCTION(BlueprintPure, Category = "Combat|Special")
+	int64 GetLastSpecialInstanceId() const { return LastSpecialInstanceId; }
+
+	UFUNCTION(BlueprintPure, Category = "Combat|Special")
+	int32 GetSpecialCooldownFrames(int32 Slot, int64 Frame) const;
+
 	FString GetCombatStateDebug() const;
 
 	UFUNCTION(BlueprintPure, Category = "Combat")
@@ -87,6 +99,7 @@ protected:
 
 private:
 	void TryActivateBufferedNormal(int64 Frame);
+	bool TryActivateBufferedSpecial(int64 Frame);
 	void TryCancelBufferedNormal(int64 Frame);
 	void ApplyNormalMovement(const FFightNormalMove& Move);
 
@@ -99,6 +112,10 @@ private:
 	bool bRoundLocked = false;
 	int32 ChainCancels = 0;
 	int32 ConfirmedComboHits = 0;
+	int32 LastSpecialSlot = INDEX_NONE;
+	int64 LastSpecialStartFrame = 0;
+	int64 LastSpecialInstanceId = 0;
+	int64 SpecialReadyFrames[2] = {};
 
 	UPROPERTY(VisibleInstanceOnly, Category = "Fighter")
 	FName FighterSlot;

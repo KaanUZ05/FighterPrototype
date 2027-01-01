@@ -15,7 +15,10 @@ enum class EFightCombatState : uint8
 	NormalRecovery,
 	Hitstun,
 	Blockstun,
-	KO
+	KO,
+	SpecialStartup,
+	SpecialActive,
+	SpecialRecovery
 };
 
 class FFightCombatStateMachine
@@ -30,6 +33,7 @@ public:
 	bool IsLocomotionLocked() const;
 	bool CanStartNormal(EFightNormalStance Stance = EFightNormalStance::Standing) const;
 	bool TryStartNormal(const FFightNormalMove& Move, int64 Frame);
+	bool TryStartSpecial(int32 Startup, int32 Active, int32 Recovery, int64 Frame);
 	bool CanCancel(const FFightNormalCancel& Rule, int64 FramesAfterHit) const;
 	bool TryCancelNormal(const FFightNormalMove& Move, const FFightNormalCancel& Rule, int64 Frame, int64 HitFrame);
 	void Land(int64 Frame);
@@ -40,6 +44,7 @@ public:
 
 private:
 	bool BeginNormal(const FFightNormalMove& Move, int64 Frame);
+	void BeginAttack(int32 Startup, int32 Active, int32 Recovery, int64 Frame, bool bSpecial);
 
 	EFightCombatState State = EFightCombatState::Idle;
 	EFightNormal LastNormal = EFightNormal::LightPunch;
@@ -49,4 +54,5 @@ private:
 	int64 ActiveStartsAt = 0;
 	int64 RecoveryStartsAt = 0;
 	int64 EndsAt = 0;
+	bool bSpecialAttack = false;
 };

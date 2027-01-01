@@ -34,6 +34,8 @@ namespace
 		case EFightButton::HeavyPunch: return TEXT("HP");
 		case EFightButton::LightKick: return TEXT("LK");
 		case EFightButton::HeavyKick: return TEXT("HK");
+		case EFightButton::SpecialOne: return TEXT("S1");
+		case EFightButton::SpecialTwo: return TEXT("S2");
 		}
 		return TEXT("?");
 	}
@@ -202,7 +204,45 @@ void AFighterCharacter::StepCombat(int64 Frame)
 	{
 		UnCrouch();
 	}
-	TryActivateBufferedNormal(Frame);
+	if (!TryActivateBufferedSpecial(Frame))
+	{
+		TryActivateBufferedNormal(Frame);
+	}
+}
+
+int32 AFighterCharacter::GetSpecialCooldownFrames(int32 Slot, int64 Frame) const
+{
+	return Slot >= 0 && Slot < UE_ARRAY_COUNT(SpecialReadyFrames)
+		? static_cast<int32>(FMath::Max<int64>(0, SpecialReadyFrames[Slot] - Frame)) : 0;
+}
+
+bool AFighterCharacter::TryActivateBufferedSpecial(int64 Frame)
+{
+	if (!SpecialMoves || !CombatState.CanStartNormal())
+	{
+		return false;
+	}
+	static constexpr EFightButton Buttons[] = { EFightButton::SpecialOne, EFightButton::SpecialTwo };
+	const TOptional<EFightButton> Button = CombatInput.ConsumeOldestPress(Buttons);
+	if (!Button)
+	{
+		return false;
+	}
+	const int32 Slot = *Button == EFightButton::SpecialOne ? 0 : 1;
+	const FFightSpecialMove* Move = SpecialMoves->FindSlot(Slot);
+	if (!Move || GetSpecialCooldownFrames(Slot, Frame) > 0 ||
+		!CombatState.TryStartSpecial(Move->StartupFrames, Move->ActiveFrames, Move->RecoveryFrames, Frame))
+	{
+		return false;
+	}
+	LastSpecialSlot = Slot;
+	LastSpecialStartFrame = Frame;
+	++LastSpecialInstanceId;
+	SpecialReadyFrames[Slot] = Frame + FMath::Max(0, Move->CooldownFrames);
+	CombatInput.ClearCommands();
+	ConsumeMovementInputVector();
+	GetCharacterMovement()->StopMovementImmediately();
+	return true;
 }
 
 void AFighterCharacter::TryActivateBufferedNormal(int64 Frame)
@@ -412,6 +452,13 @@ void AFighterCharacter::FinishRound()
 void AFighterCharacter::ResetForRound(const FTransform& Spawn)
 {
 	CombatInput.ResetForRound();
+	LastSpecialSlot = INDEX_NONE;
+	LastSpecialStartFrame = 0;
+	LastSpecialInstanceId = 0;
+	for (int64& ReadyFrame : SpecialReadyFrames)
+	{
+		ReadyFrame = 0;
+	}
 	CombatState = FFightCombatStateMachine();
 	Contacts = FFightContactTracker();
 	LastReceivedImpact = FFightImpact();

@@ -21,6 +21,8 @@ AFightPlayerController::AFightPlayerController()
 	static ConstructorHelpers::FObjectFinder<UInputAction> HeavyPunch(TEXT("/Game/Fight/Input/IA_FightHeavyPunch.IA_FightHeavyPunch"));
 	static ConstructorHelpers::FObjectFinder<UInputAction> LightKick(TEXT("/Game/Fight/Input/IA_FightLightKick.IA_FightLightKick"));
 	static ConstructorHelpers::FObjectFinder<UInputAction> HeavyKick(TEXT("/Game/Fight/Input/IA_FightHeavyKick.IA_FightHeavyKick"));
+	static ConstructorHelpers::FObjectFinder<UInputAction> SpecialOne(TEXT("/Game/Fight/Input/IA_FightSpecialOne.IA_FightSpecialOne"));
+	static ConstructorHelpers::FObjectFinder<UInputAction> SpecialTwo(TEXT("/Game/Fight/Input/IA_FightSpecialTwo.IA_FightSpecialTwo"));
 	KeyboardContext = Context.Object;
 	GamepadContext = Pad.Object;
 	KeyboardNormalsContext = KeyboardNormals.Object;
@@ -28,7 +30,9 @@ AFightPlayerController::AFightPlayerController()
 	MoveAction = Move.Object;
 	JumpAction = Jump.Object;
 	CrouchAction = Crouch.Object;
-	NormalActions = { LightPunch.Object, HeavyPunch.Object, LightKick.Object, HeavyKick.Object };
+	AttackActions = { LightPunch.Object, HeavyPunch.Object, LightKick.Object, HeavyKick.Object, SpecialOne.Object, SpecialTwo.Object };
+	KeyboardSpecialsContext = TSoftObjectPtr<UInputMappingContext>(FSoftObjectPath(TEXT("/Game/Fight/Input/IMC_FightSpecialsKeyboard.IMC_FightSpecialsKeyboard")));
+	GamepadSpecialsContext = TSoftObjectPtr<UInputMappingContext>(FSoftObjectPath(TEXT("/Game/Fight/Input/IMC_FightSpecialsGamepad.IMC_FightSpecialsGamepad")));
 }
 
 UInputMappingContext* AFightPlayerController::GetLocalMappingContext() const
@@ -57,6 +61,11 @@ void AFightPlayerController::ReceivedPlayer()
 			{
 				Subsystem->AddMappingContext(AppliedNormalsContext, 0);
 			}
+			AppliedSpecialsContext = (AppliedContext == KeyboardContext ? KeyboardSpecialsContext : GamepadSpecialsContext).LoadSynchronous();
+			if (AppliedSpecialsContext)
+			{
+				Subsystem->AddMappingContext(AppliedSpecialsContext, 0);
+			}
 			InputSubsystem = Subsystem;
 		}
 	}
@@ -78,16 +87,17 @@ void AFightPlayerController::SetupInputComponent()
 		Input->BindAction(CrouchAction, ETriggerEvent::Completed, this, &AFightPlayerController::HandleCrouch);
 		Input->BindAction(CrouchAction, ETriggerEvent::Canceled, this, &AFightPlayerController::HandleCrouch);
 		static constexpr EFightButton Buttons[] = {
-			EFightButton::LightPunch, EFightButton::HeavyPunch, EFightButton::LightKick, EFightButton::HeavyKick
+			EFightButton::LightPunch, EFightButton::HeavyPunch, EFightButton::LightKick, EFightButton::HeavyKick,
+			EFightButton::SpecialOne, EFightButton::SpecialTwo
 		};
-		check(NormalActions.Num() == UE_ARRAY_COUNT(Buttons));
-		for (int32 Index = 0; Index < NormalActions.Num(); ++Index)
+		check(AttackActions.Num() == UE_ARRAY_COUNT(Buttons));
+		for (int32 Index = 0; Index < AttackActions.Num(); ++Index)
 		{
-			if (UInputAction* Action = NormalActions[Index])
+			if (UInputAction* Action = AttackActions[Index])
 			{
-				Input->BindAction(Action, ETriggerEvent::Started, this, &AFightPlayerController::HandleNormal, Buttons[Index]);
-				Input->BindAction(Action, ETriggerEvent::Completed, this, &AFightPlayerController::HandleNormal, Buttons[Index]);
-				Input->BindAction(Action, ETriggerEvent::Canceled, this, &AFightPlayerController::HandleNormal, Buttons[Index]);
+				Input->BindAction(Action, ETriggerEvent::Started, this, &AFightPlayerController::HandleAttack, Buttons[Index]);
+				Input->BindAction(Action, ETriggerEvent::Completed, this, &AFightPlayerController::HandleAttack, Buttons[Index]);
+				Input->BindAction(Action, ETriggerEvent::Canceled, this, &AFightPlayerController::HandleAttack, Buttons[Index]);
 			}
 		}
 	}
@@ -102,11 +112,15 @@ void AFightPlayerController::EndPlay(const EEndPlayReason::Type EndPlayReason)
 		{
 			Subsystem->RemoveMappingContext(AppliedNormalsContext);
 		}
+		if (AppliedSpecialsContext)
+		{
+			Subsystem->RemoveMappingContext(AppliedSpecialsContext);
+		}
 	}
 	Super::EndPlay(EndPlayReason);
 }
 
-void AFightPlayerController::HandleNormal(const FInputActionValue& Value, EFightButton Button)
+void AFightPlayerController::HandleAttack(const FInputActionValue& Value, EFightButton Button)
 {
 	if (AFighterCharacter* Fighter = GetPawn<AFighterCharacter>())
 	{

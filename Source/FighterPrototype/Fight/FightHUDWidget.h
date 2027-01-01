@@ -33,6 +33,9 @@ public:
 	FString GetDisplayedCue() const;
 
 	UFUNCTION(BlueprintPure, Category = "Fight|HUD")
+	FString GetDisplayedSpecialCooldown(int32 FighterIndex) const;
+
+	UFUNCTION(BlueprintPure, Category = "Fight|HUD")
 	FString GetDisplayedMenuTitle() const;
 
 	UFUNCTION(BlueprintPure, Category = "Fight|HUD")
@@ -48,6 +51,7 @@ protected:
 private:
 	UTextBlock* MakeText(FName Name, int32 Size, ETextJustify::Type Justification);
 	void RefreshHealth();
+	void RefreshSpecialCooldowns();
 	void RefreshMenu();
 
 	UFUNCTION()
@@ -66,6 +70,11 @@ private:
 
 	UPROPERTY(Transient)
 	TArray<TObjectPtr<UProgressBar>> HealthBars;
+
+	UPROPERTY(Transient)
+	TArray<TObjectPtr<UTextBlock>> SpecialCooldowns;
+
+	FIntPoint ShownCooldowns[2] = { FIntPoint(-1, -1), FIntPoint(-1, -1) };
 
 	UPROPERTY(Transient)
 	TObjectPtr<UTextBlock> Timer;

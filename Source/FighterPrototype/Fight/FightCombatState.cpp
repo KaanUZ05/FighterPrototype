@@ -22,6 +22,16 @@ bool FFightCombatStateMachine::TryStartNormal(const FFightNormalMove& Move, int6
 	return CanStartNormal(Move.Stance) && BeginNormal(Move, Frame);
 }
 
+bool FFightCombatStateMachine::TryStartSpecial(int32 Startup, int32 Active, int32 Recovery, int64 Frame)
+{
+	if (!CanStartNormal() || Startup < 0 || Active < 1 || Recovery < 0)
+	{
+		return false;
+	}
+	BeginAttack(Startup, Active, Recovery, Frame, true);
+	return true;
+}
+
 bool FFightCombatStateMachine::CanCancel(const FFightNormalCancel& Rule, int64 FramesAfterHit) const
 {
 	return NormalStance == EFightNormalStance::Standing && LastNormal == Rule.From && Rule.To != Rule.From
@@ -45,11 +55,24 @@ bool FFightCombatStateMachine::BeginNormal(const FFightNormalMove& Move, int64 F
 	NormalStance = Move.Stance;
 	++LastNormalInstanceId;
 	LastNormalStartFrame = Frame;
-	ActiveStartsAt = Frame + Move.StartupFrames;
-	RecoveryStartsAt = ActiveStartsAt + Move.ActiveFrames;
-	EndsAt = RecoveryStartsAt + Move.RecoveryFrames;
-	State = Move.StartupFrames > 0 ? EFightCombatState::NormalStartup : EFightCombatState::NormalActive;
+	BeginAttack(Move.StartupFrames, Move.ActiveFrames, Move.RecoveryFrames, Frame, false);
 	return true;
+}
+
+void FFightCombatStateMachine::BeginAttack(int32 Startup, int32 Active, int32 Recovery, int64 Frame, bool bSpecial)
+{
+	bSpecialAttack = bSpecial;
+	ActiveStartsAt = Frame + Startup;
+	RecoveryStartsAt = ActiveStartsAt + Active;
+	EndsAt = RecoveryStartsAt + Recovery;
+	if (bSpecialAttack)
+	{
+		State = Startup > 0 ? EFightCombatState::SpecialStartup : EFightCombatState::SpecialActive;
+	}
+	else
+	{
+		State = Startup > 0 ? EFightCombatState::NormalStartup : EFightCombatState::NormalActive;
+	}
 }
 
 void FFightCombatStateMachine::Land(int64 Frame)
@@ -131,10 +154,10 @@ void FFightCombatStateMachine::Step(int64 Frame, EFightCombatState Locomotion)
 	}
 	if (Frame >= RecoveryStartsAt)
 	{
-		State = EFightCombatState::NormalRecovery;
+		State = bSpecialAttack ? EFightCombatState::SpecialRecovery : EFightCombatState::NormalRecovery;
 	}
 	else if (Frame >= ActiveStartsAt)
 	{
-		State = EFightCombatState::NormalActive;
+		State = bSpecialAttack ? EFightCombatState::SpecialActive : EFightCombatState::NormalActive;
 	}
 }

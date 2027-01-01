@@ -96,6 +96,7 @@ public:
 
 	int32 GetFighterHealth(int32 Slot) const;
 	int32 GetFighterMaxHealth(int32 Slot) const;
+	int32 GetFighterSpecialCooldown(int32 FighterIndex, int32 SpecialIndex) const;
 
 #if WITH_EDITOR && WITH_DEV_AUTOMATION_TESTS
 	void LimitRoundFramesForPIE(int32 Frames) { Match.LimitRoundFramesForPIE(Frames); }

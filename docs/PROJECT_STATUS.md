@@ -1,6 +1,6 @@
 # PROJECT STATUS — handoff log (update after every task)
 
-**Current engineering stage:** PHASE_04 / T031 verified. G3 owner playtest and approval remain pending.
+**Current engineering stage:** PHASE_04 / T032 verified. G3 owner playtest and approval remain pending.
 
 ## Observed evidence from the user's Codex result (2026-11-25)
 
@@ -85,10 +85,12 @@
 
 `T031` — PASS. [Two special slots per fighter and shared baseline](../reports/TASK_031_RESULT.md).
 
+`T032` — PASS. [Special inputs, lock and cooldown](../reports/TASK_032_RESULT.md).
+
 ## Blockers
 
 Physical G1–G3 owner playtests remain unverified. The owner's request for T031–T037 authorized the engineering transition into Phase 04. G3 still requires the owner to play and approve a local best-of-three match.
 
 ## Next task
 
-`T032` — Special Input and Execution State.
+`T033` — Projectile System.
