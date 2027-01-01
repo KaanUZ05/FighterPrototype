@@ -29,7 +29,8 @@
 
 ## Owner approvals
 
-- The owner initially approved the T038 Tuz Hattı brief, then requested lightly fantastical martial fighters after seeing Hatçı R01. The R02 Kırık Eşik and Yankı Nöbeti alternatives are pending selection. [Art bible](10_ART_BIBLE.md)
+- The owner chose both Kırık Eşik fighters after reviewing the R02 alternatives. Eşik Kıran is Fighter A and Mühür Bekçisi is Fighter B for the current two-fighter prototype. [Art bible](10_ART_BIBLE.md)
+- At the owner's request, the Yankı Nöbeti pair is archived as a future roster expansion candidate. It is outside the current two-fighter production scope. [Archived pair](../art/concepts/Roster/Yanki_Nobeti_R02.png)
 - The owner approved the four G4 mechanical roles for the prototype. Lunge Strike closes distance, Arc Pulse is close-range pressure, Energy Bolt controls horizontal space, and Delayed Sigil is a delayed placed low. [G4 comparison](../reports/TASK_037_RESULT.md)
 - The turnaround images and production meshes have separate asset reviews. All R02 names are working names.
 

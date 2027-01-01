@@ -1,6 +1,6 @@
 # PROJECT STATUS — handoff log (update after every task)
 
-**Current engineering stage:** PHASE_05 / Revised T038 direction and T039 concept selection pending.
+**Current engineering stage:** PHASE_05 / Kırık Eşik selected. Fighter A production reference R03 is ready for owner review.
 
 ## Observed evidence from the user's Codex result (2026-11-25)
 
@@ -97,16 +97,16 @@
 
 `T037` — PASS. [Technical G4 regression and owner approval of prototype special roles](../reports/TASK_037_RESULT.md).
 
-`T038` — BLOCKED. [Revised art bible and visual directions](10_ART_BIBLE.md) await owner selection. [Verification report](../reports/TASK_038_RESULT.md).
+`T038` — PASS. [Kırık Eşik visual direction and roster approved](10_ART_BIBLE.md). [Verification report](../reports/TASK_038_RESULT.md).
 
-`T039` — BLOCKED. [R01 turnaround and two R02 concept alternatives](../reports/TASK_039_RESULT.md) are available for review.
+`T039` — PARTIAL. [Eşik Kıran turnaround R03 and verification](../reports/TASK_039_RESULT.md) are available for owner review.
 
 Shared jump cadence is faster with the same target apex. [Unreal PIE measurements and regression checks](../reports/JUMP_CADENCE_RESULT.md).
 
 ## Blockers
 
-Physical G1–G3 owner playtests remain unverified. The revised art direction awaits the owner's selection. T039 and T040 concept images have separate reviews before their dependent tasks.
+Physical G1–G3 owner playtests remain unverified. T039 and T040 production references have separate owner reviews before their dependent tasks.
 
 ## Next task
 
-`T039` — Fighter A turnaround from the selected R02 direction.
+`T040` — Mühür Bekçisi turnaround after owner approval of Eşik Kıran R03.

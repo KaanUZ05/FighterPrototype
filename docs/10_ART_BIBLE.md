@@ -1,6 +1,6 @@
 # FighterPrototype sanat rehberi
 
-**Revizyon 02 · Yeni dövüşçü yönü seçim bekliyor · T038 / T039**
+**Revizyon 02 · Kırık Eşik ana kadro olarak onaylandı · T038 / T039**
 
 ## Görsel yön
 
@@ -23,9 +23,9 @@ Nötr bir üst-ön ana ışık yüzleri ve eklemleri açar. İki yana eşit dağ
 | **Kırık Eşik** | **Eşik Kıran** · Kırmızı kuşak, tek seramik omuz, geniş gard. Lunge Strike ve Arc Pulse, eklemlerdeki sıkışmış basıncın kısa toz izi halinde açılmasıyla okunur. | **Mühür Bekçisi** · Dik yaka, dar gövde, katlı koyu yeşil ceket. Energy Bolt küçük kehribar bir parça, Delayed Sigil zeminde çentikli bir sınır olarak görünür. |
 | **Yankı Nöbeti** | **Yankı Dövüşçüsü** · Mürdüm kapitone, tek omuz katı, alçak gard. Darbe enerjisi kısa titreşim halkaları şeklinde önkollardan çıkar. | **Serap Muhafızı** · Taş beji tunik, çivit iç kat ve pirinç bilek halkaları. Havayı büken küçük bir prizma ve zemindeki kırılan hat iki özel hareketi ayırır. |
 
-Kırık Eşik daha keskin iki silüet ve daha görünür güç işaretleri sunar. Yankı Nöbeti gücü daha küçük görsel izlerle taşır. İki ikiliden A ve B ayrı ayrı da seçilebilir. [Kırık Eşik](../art/concepts/Roster/Kirik_Esik_R02.png) · [Yankı Nöbeti](../art/concepts/Roster/Yanki_Nobeti_R02.png)
+Kullanıcı ilk oynanabilir kadro için Kırık Eşik ikilisini, Eşik Kıran ve Mühür Bekçisi’ni seçti. Yankı Dövüşçüsü ile Serap Muhafızı, ileride eklenmek üzere konsept arşivinde duruyor. [Seçilen Kırık Eşik kadrosu](../art/concepts/Roster/Kirik_Esik_R02.png) · [Arşivlenen Yankı Nöbeti kadrosu](../art/concepts/Roster/Yanki_Nobeti_R02.png)
 
-Dört özel hareketin mekanik rolleri onaylı. Bu paftalar kostüm, duruş ve efekt önerilerini karşılaştırır. Seçilen karakter için T039’da eş ölçekli ön, yan ve arka üretim paftası hazırlanır.
+Dört özel hareketin mekanik rolleri onaylı. Eşik Kıran’ın ön, sol yan ve arka üretim referansı, Kırık Eşik’te seçilen kostümü ve sol omuzdaki seramik katmanları korur. [Eşik Kıran üretim paftası R03](../art/concepts/FighterA/FighterA_EsikKiran_Turnaround_R03.png)
 
 ## Oran ve turnaround standardı
 
@@ -51,4 +51,4 @@ Bağlantılar inceleme içindir. Yayıncı karakterleri, kostümler, logolar, ek
 
 ## Onay
 
-Dört mekanik özel hareket rolü onaylı. İlk gerçekçi iş kıyafeti denemesinden sonra kullanıcı dövüşçü kimliği daha güçlü, hafif fantastik alternatifler istedi. Bir R02 yönü seçildiğinde A üretim paftası hazırlanır. A pafta onayı T040’ın, B pafta onayı T041’in önkoşuludur. T041, onaylı A paftasını temiz topoloji, UV ve malzemelerle ilk UE mesh’ine taşır.
+Dört mekanik özel hareket rolü ile Kırık Eşik görsel yönü onaylı. Eşik Kıran üretim paftası R03, T039 incelemesinde. A pafta onayı T040’ın, B pafta onayı T041’in önkoşuludur. T041, onaylı A paftasını temiz topoloji, UV ve malzemelerle ilk UE mesh’ine taşır.
