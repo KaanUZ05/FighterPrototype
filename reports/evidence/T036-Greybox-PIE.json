@@ -1,0 +1,56 @@
+{
+  "world": "/Game/Fight/Maps/UEDPIE_0_Lvl_FightGreybox.Lvl_FightGreybox",
+  "moves": [
+    {
+      "fighter": "A",
+      "slot": 1,
+      "move": "LungeStrike",
+      "damage": 85,
+      "startup": 14,
+      "active": 6,
+      "recovery": 24,
+      "cooldown": 125,
+      "screenshot": "reports/evidence/T036-LungeStrike-PIE.png"
+    },
+    {
+      "fighter": "A",
+      "slot": 2,
+      "move": "ArcPulse",
+      "damage": 65,
+      "startup": 8,
+      "active": 3,
+      "recovery": 21,
+      "cooldown": 100,
+      "screenshot": "reports/evidence/T036-ArcPulse-PIE.png"
+    },
+    {
+      "fighter": "B",
+      "slot": 1,
+      "move": "EnergyBolt",
+      "damage": 75,
+      "startup": 18,
+      "active": 1,
+      "recovery": 22,
+      "cooldown": 135,
+      "screenshot": "reports/evidence/T036-EnergyBolt-PIE.png"
+    },
+    {
+      "fighter": "B",
+      "slot": 2,
+      "move": "DelayedSigil",
+      "damage": 95,
+      "startup": 36,
+      "active": 8,
+      "recovery": 24,
+      "cooldown": 165,
+      "screenshot": "reports/evidence/T036-DelayedSigil-PIE.png"
+    }
+  ],
+  "shared_asset_identity": true,
+  "loaded_values_match_csv": true,
+  "health_after": [
+    830,
+    850
+  ],
+  "pie_stopped": true
+}

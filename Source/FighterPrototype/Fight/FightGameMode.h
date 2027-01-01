@@ -20,12 +20,13 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FFightImpactEvent, const FFightImpac
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FFightRoundKOEvent, FName, WinnerSlot, int64, Frame);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FFightMatchStateEvent);
 
-enum class EFightDebugBoxType : uint8 { Push, Hurt, Attack, AreaWarning, AreaActive };
+enum class EFightDebugBoxType : uint8 { Push, Hurt, Attack, AreaWarning, AreaActive, Lunge, Burst, Projectile };
 
 struct FFightDebugBox
 {
 	FBox2D Bounds;
 	EFightDebugBoxType Type;
+	int32 Direction = 1;
 };
 
 UCLASS()

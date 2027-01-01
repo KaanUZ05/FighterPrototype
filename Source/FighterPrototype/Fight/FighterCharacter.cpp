@@ -231,7 +231,7 @@ bool AFighterCharacter::TryActivateBufferedSpecial(int64 Frame)
 	}
 	const int32 Slot = *Button == EFightButton::SpecialOne ? 0 : 1;
 	const FFightSpecialMove* Move = SpecialMoves->FindSlot(Slot);
-	if (!Move || GetSpecialCooldownFrames(Slot, Frame) > 0 ||
+	if (!Move || !Move->IsPlayable() || GetSpecialCooldownFrames(Slot, Frame) > 0 ||
 		!CombatState.TryStartSpecial(Move->StartupFrames, Move->ActiveFrames, Move->RecoveryFrames, Frame))
 	{
 		return false;

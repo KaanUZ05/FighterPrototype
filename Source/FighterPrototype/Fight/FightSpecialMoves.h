@@ -71,6 +71,26 @@ struct FFightSpecialMove
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Behavior", meta = (ClampMin = "0"))
 	int32 LifetimeFrames = 0;
 
+	bool IsPlayable() const
+	{
+		if (MoveId.IsNone() || StartupFrames < 0 || ActiveFrames < 1 || RecoveryFrames < 0 ||
+			CooldownFrames < 0 || Damage < 0 || HitstunFrames < 1 || BlockstunFrames < 1 || HitstopFrames < 0 ||
+			!FMath::IsFinite(KnockbackCm) || KnockbackCm < 0.0f ||
+			!FMath::IsFinite(OffsetXCm) || !FMath::IsFinite(OffsetZCm) ||
+			!FMath::IsFinite(WidthCm) || WidthCm <= 0.0f || !FMath::IsFinite(HeightCm) || HeightCm <= 0.0f)
+		{
+			return false;
+		}
+		switch (Behavior)
+		{
+		case EFightSpecialBehavior::Lunge: return FMath::IsFinite(TravelSpeed) && TravelSpeed > 0.0f;
+		case EFightSpecialBehavior::Projectile: return FMath::IsFinite(TravelSpeed) && TravelSpeed > 0.0f && LifetimeFrames > 0;
+		case EFightSpecialBehavior::Area:
+		case EFightSpecialBehavior::Burst: return true;
+		}
+		return false;
+	}
+
 	FBox2D MakeHitbox(const FVector& Center) const
 	{
 		const FVector2D Position(Center.X, Center.Z);

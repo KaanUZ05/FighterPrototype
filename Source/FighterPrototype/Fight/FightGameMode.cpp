@@ -671,9 +671,28 @@ TArray<FFightDebugBox> AFightGameMode::GetSpecialVisualBoxes() const
 			{
 				Boxes.Add({ Fighter->GetLocalSpecialBox(), EFightDebugBoxType::AreaWarning });
 			}
-			else if (Move && Move->Behavior == EFightSpecialBehavior::Area)
+			else if (Move)
 			{
-				Boxes.Add({ Fighter->GetLocalSpecialBox(), EFightDebugBoxType::AreaActive });
+				switch (Move->Behavior)
+				{
+				case EFightSpecialBehavior::Area:
+					Boxes.Add({ Fighter->GetLocalSpecialBox(), EFightDebugBoxType::AreaActive });
+					break;
+				case EFightSpecialBehavior::Lunge:
+					Boxes.Add({ Fighter->GetLocalSpecialBox(), EFightDebugBoxType::Lunge, Fighter->GetSpecialDirection() });
+					break;
+				case EFightSpecialBehavior::Burst:
+					Boxes.Add({ Fighter->GetLocalSpecialBox(), EFightDebugBoxType::Burst });
+					break;
+				case EFightSpecialBehavior::Projectile: break;
+				}
+			}
+		}
+		for (const AFightProjectile* Projectile : Projectiles)
+		{
+			if (IsValid(Projectile))
+			{
+				Boxes.Add({ Projectile->GetMove().MakeHitbox(Projectile->GetActorLocation()), EFightDebugBoxType::Projectile });
 			}
 		}
 	}
@@ -734,7 +753,9 @@ TArray<FString> AFightGameMode::GetCombatDebugLines() const
 				const FFightImpact Impact = Fighter->GetLastReceivedImpact();
 				if (Impact.Contact.InstanceId > 0)
 				{
-					const FString Move = StaticEnum<EFightNormal>()->GetNameStringByValue(static_cast<int64>(Impact.Contact.Move));
+				const FString Move = Impact.Contact.SpecialMove.IsNone()
+					? StaticEnum<EFightNormal>()->GetNameStringByValue(static_cast<int64>(Impact.Contact.Move))
+					: Impact.Contact.SpecialMove.ToString();
 					Lines.Add(FString::Printf(TEXT("Frame %lld   %s -> %s   %s #%lld   %s   Damage %d   Stun %d"),
 						Impact.Contact.Frame, *Impact.Attacker.ToString(), *Impact.Defender.ToString(), *Move,
 						Impact.Contact.InstanceId, Impact.Contact.bBlocked ? TEXT("Block") : TEXT("Hit"),

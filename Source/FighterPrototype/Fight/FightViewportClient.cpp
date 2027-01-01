@@ -40,11 +40,39 @@ namespace
 			case EFightDebugBoxType::Attack: Color = FLinearColor(1.0f, 0.08f, 0.08f); break;
 			case EFightDebugBoxType::AreaWarning: Color = FLinearColor(1.0f, 0.82f, 0.15f); break;
 			case EFightDebugBoxType::AreaActive: Color = FLinearColor(1.0f, 0.35f, 0.1f); break;
+			case EFightDebugBoxType::Lunge: Color = FLinearColor(0.14f, 0.86f, 1.0f); break;
+			case EFightDebugBoxType::Burst: Color = FLinearColor(0.36f, 1.0f, 0.42f); break;
+			case EFightDebugBoxType::Projectile: Color = FLinearColor(0.70f, 0.37f, 1.0f); break;
 			default: Color = FLinearColor(0.0f, 1.0f, 1.0f); break;
 			}
 			const FVector2D Min = Box.Bounds.Min;
 			const FVector2D Max = Box.Bounds.Max;
 			Points = { Min, FVector2D(Max.X, Min.Y), Max, FVector2D(Min.X, Max.Y) };
+			const FVector2D Center = Box.Bounds.GetCenter();
+			const FVector2D Extent = Box.Bounds.GetExtent();
+			switch (Box.Type)
+			{
+			case EFightDebugBoxType::Lunge:
+			{
+				const double Nose = Center.X + Box.Direction * Extent.X;
+				const double Tail = Center.X - Box.Direction * Extent.X;
+				Points = { FVector2D(Tail, Min.Y), FVector2D(Nose, Center.Y), FVector2D(Tail, Max.Y), Center };
+				break;
+			}
+			case EFightDebugBoxType::Burst:
+				Points.Reset();
+				for (int32 Side = 0; Side < 8; ++Side)
+				{
+					const double Angle = Side * UE_DOUBLE_PI / 4.0;
+					Points.Add(Center + FVector2D(Extent.X * FMath::Cos(Angle), Extent.Y * FMath::Sin(Angle)));
+				}
+				break;
+			case EFightDebugBoxType::Projectile:
+				Points = { FVector2D(Min.X, Center.Y), FVector2D(Center.X, Max.Y),
+					FVector2D(Max.X, Center.Y), FVector2D(Center.X, Min.Y) };
+				break;
+			default: break;
+			}
 		}
 		TArray<FVector2D, TInlineAllocator<26>> ScreenPoints;
 		const float DPIScale = Canvas.GetDPIScale();
@@ -68,7 +96,8 @@ namespace
 				FCanvasLineItem Line(FMath::Lerp(Start, End, static_cast<float>(Section) / Sections),
 					FMath::Lerp(Start, End, (Section + Stroke) / Sections));
 				Line.SetColor(Color);
-				Line.LineThickness = 2.0f;
+				Line.LineThickness = Box.Type == EFightDebugBoxType::Push || Box.Type == EFightDebugBoxType::Hurt ||
+					Box.Type == EFightDebugBoxType::Attack ? 2.0f : 3.0f;
 				Canvas.DrawItem(Line);
 			}
 		}
