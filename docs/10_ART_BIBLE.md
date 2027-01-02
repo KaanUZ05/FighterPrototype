@@ -51,4 +51,4 @@ Bağlantılar inceleme içindir. Yayıncı karakterleri, kostümler, logolar, ek
 
 ## Onay
 
-Dört mekanik özel hareket rolü, Kırık Eşik görsel yönü ve Eşik Kıran R03 paftası onaylı. Mühür Bekçisi R03 paftası T040 incelemesinde. T041, B paftası onaylandıktan sonra onaylı A paftasını temiz topoloji, UV ve malzemelerle ilk UE mesh’ine taşır.
+Dört mekanik özel hareket rolü, Kırık Eşik görsel yönü ve iki dövüşçünün R03 paftaları onaylı. T041’de Eşik Kıran’ın ilk UE modeli içe aktarıldı. R01 üç açıdan kullanıcı incelemesini bekliyor. [T041 mesh incelemesi](../reports/TASK_041_RESULT.md)

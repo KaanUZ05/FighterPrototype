@@ -31,6 +31,7 @@
 
 - The owner chose both Kırık Eşik fighters after reviewing the R02 alternatives. Eşik Kıran is Fighter A and Mühür Bekçisi is Fighter B for the current two-fighter prototype. [Art bible](10_ART_BIBLE.md)
 - The owner approved Eşik Kıran's R03 production reference. [T039 approval record](../reports/TASK_039_RESULT.md)
+- The owner approved Mühür Bekçisi's R03 production reference and authorized T041. [T040 approval record](../reports/TASK_040_RESULT.md)
 - At the owner's request, the Yankı Nöbeti pair is archived as a future roster expansion candidate. It is outside the current two-fighter production scope. [Archived pair](../art/concepts/Roster/Yanki_Nobeti_R02.png)
 - The owner approved the four G4 mechanical roles for the prototype. Lunge Strike closes distance, Arc Pulse is close-range pressure, Energy Bolt controls horizontal space, and Delayed Sigil is a delayed placed low. [G4 comparison](../reports/TASK_037_RESULT.md)
 - The turnaround images and production meshes have separate asset reviews. All R02 names are working names.

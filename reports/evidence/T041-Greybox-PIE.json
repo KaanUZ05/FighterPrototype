@@ -1,0 +1,12 @@
+{
+  "world": "/Game/Fight/Maps/UEDPIE_0_Lvl_FightGreybox.Lvl_FightGreybox",
+  "mesh": "/Game/Fight/Characters/A/Meshes/EsikKiran_Mesh_R01/StaticMeshes/SM_EsikKiran_R01.SM_EsikKiran_R01",
+  "three_views": [
+    "reports/evidence/T041-Unreal-Front.png",
+    "reports/evidence/T041-Unreal-Side.png",
+    "reports/evidence/T041-Unreal-Rear.png"
+  ],
+  "stage_changes_transient": true,
+  "canonical_fighters_are_hidden_for_preview": true,
+  "pie_stopped": true
+}
