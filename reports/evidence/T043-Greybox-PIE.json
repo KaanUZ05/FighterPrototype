@@ -1,0 +1,85 @@
+{
+  "world": "/Game/Fight/Maps/UEDPIE_0_Lvl_FightGreybox.Lvl_FightGreybox",
+  "shared_skeleton": "/Game/Fight/Characters/Shared/Rig/SKEL_SharedFighter.SKEL_SharedFighter",
+  "bones_per_fighter": [
+    22,
+    22
+  ],
+  "samples_per_clip_per_mode": 13,
+  "animation_playback": {
+    "Idle": {
+      "shared_clip": {
+        "maximum_root_drift_cm": 0.0,
+        "maximum_depth_drift_cm": 0.0,
+        "lowest_toe_joint_cm": 4.494486231624283,
+        "highest_toe_joint_cm": 4.504500899937666,
+        "maximum_segment_length_error_cm": 3.526619607896464e-06,
+        "maximum_position_difference_a_b_cm": 7.105427357601002e-15,
+        "hand_motion_cm": 0.8275956158833387,
+        "left_ankle_travel_cm": 0.00872637595369774
+      },
+      "retargeted_b": {
+        "maximum_root_drift_cm": 0.0,
+        "maximum_depth_drift_cm": 0.0,
+        "lowest_toe_joint_cm": 4.494486231624283,
+        "highest_toe_joint_cm": 4.504508843690399,
+        "maximum_segment_length_error_cm": 3.526619607896464e-06,
+        "maximum_position_difference_a_b_cm": 0.010239596155717167,
+        "hand_motion_cm": 0.8275956158833387,
+        "left_ankle_travel_cm": 0.00872637595369774
+      }
+    },
+    "Walk": {
+      "shared_clip": {
+        "maximum_root_drift_cm": 0.0,
+        "maximum_depth_drift_cm": 0.0,
+        "lowest_toe_joint_cm": 4.4965268571108865,
+        "highest_toe_joint_cm": 9.752107571785867,
+        "maximum_segment_length_error_cm": 3.5266196150018914e-06,
+        "maximum_position_difference_a_b_cm": 7.105427357601002e-15,
+        "hand_motion_cm": 13.428806013617727,
+        "left_ankle_travel_cm": 21.00443498411288
+      },
+      "retargeted_b": {
+        "maximum_root_drift_cm": 0.0,
+        "maximum_depth_drift_cm": 0.0,
+        "lowest_toe_joint_cm": 4.4965169668131555,
+        "highest_toe_joint_cm": 9.752107571785867,
+        "maximum_segment_length_error_cm": 3.5266196150018914e-06,
+        "maximum_position_difference_a_b_cm": 0.0076283810097567024,
+        "hand_motion_cm": 13.428806013617727,
+        "left_ankle_travel_cm": 21.00443498411288
+      }
+    },
+    "Jump": {
+      "shared_clip": {
+        "maximum_root_drift_cm": 0.0,
+        "maximum_depth_drift_cm": 0.0,
+        "lowest_toe_joint_cm": 4.500041026472312,
+        "highest_toe_joint_cm": 11.000394528449355,
+        "maximum_segment_length_error_cm": 3.526619607896464e-06,
+        "maximum_position_difference_a_b_cm": 7.105427357601002e-15,
+        "hand_motion_cm": 21.753973210438566,
+        "left_ankle_travel_cm": 2.8000320682813538
+      },
+      "retargeted_b": {
+        "maximum_root_drift_cm": 0.0,
+        "maximum_depth_drift_cm": 0.0,
+        "lowest_toe_joint_cm": 4.500033144109798,
+        "highest_toe_joint_cm": 11.000394528449355,
+        "maximum_segment_length_error_cm": 3.526619607896464e-06,
+        "maximum_position_difference_a_b_cm": 0.008075217463275181,
+        "hand_motion_cm": 21.753973210438566,
+        "left_ankle_travel_cm": 2.8000320682813538
+      }
+    }
+  },
+  "evidence": {
+    "Idle": "reports/evidence/T043-Unreal-Idle.png",
+    "Walk": "reports/evidence/T043-Unreal-Walk.png",
+    "Jump": "reports/evidence/T043-Unreal-Jump.png",
+    "JumpFront": "reports/evidence/T043-Unreal-JumpFront.png"
+  },
+  "collision_free_preview_meshes": true,
+  "pie_stopped": true
+}

@@ -1,0 +1,478 @@
+{
+  "world": "/Game/Fight/Maps/UEDPIE_0_Lvl_FightGreybox.Lvl_FightGreybox",
+  "scenario_count": 32,
+  "shared_stats_verified": [
+    "forward_walk_speed",
+    "backward_walk_speed",
+    "ground_acceleration",
+    "jump_apex",
+    "gravity_scale",
+    "capsule_radius",
+    "standing_half_height",
+    "crouching_half_height",
+    "input_buffer_frames"
+  ],
+  "matrix": {
+    "LP": [
+      {
+        "slot": 1,
+        "facing": 1,
+        "hit": {
+          "range_edge_cm": 113.0,
+          "tested_gap_cm": 112.0,
+          "frames": [
+            5,
+            2,
+            10
+          ],
+          "damage": 30,
+          "contact_frame_offset": 5,
+          "stun": 12,
+          "hitstop": 4,
+          "knockback_cm": 24.0
+        },
+        "whiff": {
+          "range_edge_cm": 113.0,
+          "tested_gap_cm": 114.0,
+          "frames": [
+            5,
+            2,
+            10
+          ],
+          "damage": 0
+        }
+      },
+      {
+        "slot": 2,
+        "facing": -1,
+        "hit": {
+          "range_edge_cm": 113.0,
+          "tested_gap_cm": 112.0,
+          "frames": [
+            5,
+            2,
+            10
+          ],
+          "damage": 30,
+          "contact_frame_offset": 5,
+          "stun": 12,
+          "hitstop": 4,
+          "knockback_cm": 24.0
+        },
+        "whiff": {
+          "range_edge_cm": 113.0,
+          "tested_gap_cm": 114.0,
+          "frames": [
+            5,
+            2,
+            10
+          ],
+          "damage": 0
+        }
+      },
+      {
+        "slot": 1,
+        "facing": -1,
+        "hit": {
+          "range_edge_cm": 113.0,
+          "tested_gap_cm": 112.0,
+          "frames": [
+            5,
+            2,
+            10
+          ],
+          "damage": 30,
+          "contact_frame_offset": 5,
+          "stun": 12,
+          "hitstop": 4,
+          "knockback_cm": 24.0
+        },
+        "whiff": {
+          "range_edge_cm": 113.0,
+          "tested_gap_cm": 114.0,
+          "frames": [
+            5,
+            2,
+            10
+          ],
+          "damage": 0
+        }
+      },
+      {
+        "slot": 2,
+        "facing": 1,
+        "hit": {
+          "range_edge_cm": 113.0,
+          "tested_gap_cm": 112.0,
+          "frames": [
+            5,
+            2,
+            10
+          ],
+          "damage": 30,
+          "contact_frame_offset": 5,
+          "stun": 12,
+          "hitstop": 4,
+          "knockback_cm": 24.0
+        },
+        "whiff": {
+          "range_edge_cm": 113.0,
+          "tested_gap_cm": 114.0,
+          "frames": [
+            5,
+            2,
+            10
+          ],
+          "damage": 0
+        }
+      }
+    ],
+    "HP": [
+      {
+        "slot": 1,
+        "facing": 1,
+        "hit": {
+          "range_edge_cm": 128.0,
+          "tested_gap_cm": 127.0,
+          "frames": [
+            11,
+            3,
+            17
+          ],
+          "damage": 65,
+          "contact_frame_offset": 11,
+          "stun": 17,
+          "hitstop": 4,
+          "knockback_cm": 24.0
+        },
+        "whiff": {
+          "range_edge_cm": 128.0,
+          "tested_gap_cm": 129.0,
+          "frames": [
+            11,
+            3,
+            17
+          ],
+          "damage": 0
+        }
+      },
+      {
+        "slot": 2,
+        "facing": -1,
+        "hit": {
+          "range_edge_cm": 128.0,
+          "tested_gap_cm": 127.0,
+          "frames": [
+            11,
+            3,
+            17
+          ],
+          "damage": 65,
+          "contact_frame_offset": 11,
+          "stun": 17,
+          "hitstop": 4,
+          "knockback_cm": 24.0
+        },
+        "whiff": {
+          "range_edge_cm": 128.0,
+          "tested_gap_cm": 129.0,
+          "frames": [
+            11,
+            3,
+            17
+          ],
+          "damage": 0
+        }
+      },
+      {
+        "slot": 1,
+        "facing": -1,
+        "hit": {
+          "range_edge_cm": 128.0,
+          "tested_gap_cm": 127.0,
+          "frames": [
+            11,
+            3,
+            17
+          ],
+          "damage": 65,
+          "contact_frame_offset": 11,
+          "stun": 17,
+          "hitstop": 4,
+          "knockback_cm": 24.0
+        },
+        "whiff": {
+          "range_edge_cm": 128.0,
+          "tested_gap_cm": 129.0,
+          "frames": [
+            11,
+            3,
+            17
+          ],
+          "damage": 0
+        }
+      },
+      {
+        "slot": 2,
+        "facing": 1,
+        "hit": {
+          "range_edge_cm": 128.0,
+          "tested_gap_cm": 127.0,
+          "frames": [
+            11,
+            3,
+            17
+          ],
+          "damage": 65,
+          "contact_frame_offset": 11,
+          "stun": 17,
+          "hitstop": 4,
+          "knockback_cm": 24.0
+        },
+        "whiff": {
+          "range_edge_cm": 128.0,
+          "tested_gap_cm": 129.0,
+          "frames": [
+            11,
+            3,
+            17
+          ],
+          "damage": 0
+        }
+      }
+    ],
+    "LK": [
+      {
+        "slot": 1,
+        "facing": 1,
+        "hit": {
+          "range_edge_cm": 130.0,
+          "tested_gap_cm": 129.0,
+          "frames": [
+            7,
+            3,
+            12
+          ],
+          "damage": 35,
+          "contact_frame_offset": 7,
+          "stun": 13,
+          "hitstop": 4,
+          "knockback_cm": 24.0
+        },
+        "whiff": {
+          "range_edge_cm": 130.0,
+          "tested_gap_cm": 131.0,
+          "frames": [
+            7,
+            3,
+            12
+          ],
+          "damage": 0
+        }
+      },
+      {
+        "slot": 2,
+        "facing": -1,
+        "hit": {
+          "range_edge_cm": 130.0,
+          "tested_gap_cm": 129.0,
+          "frames": [
+            7,
+            3,
+            12
+          ],
+          "damage": 35,
+          "contact_frame_offset": 7,
+          "stun": 13,
+          "hitstop": 4,
+          "knockback_cm": 24.0
+        },
+        "whiff": {
+          "range_edge_cm": 130.0,
+          "tested_gap_cm": 131.0,
+          "frames": [
+            7,
+            3,
+            12
+          ],
+          "damage": 0
+        }
+      },
+      {
+        "slot": 1,
+        "facing": -1,
+        "hit": {
+          "range_edge_cm": 130.0,
+          "tested_gap_cm": 129.0,
+          "frames": [
+            7,
+            3,
+            12
+          ],
+          "damage": 35,
+          "contact_frame_offset": 7,
+          "stun": 13,
+          "hitstop": 4,
+          "knockback_cm": 24.0
+        },
+        "whiff": {
+          "range_edge_cm": 130.0,
+          "tested_gap_cm": 131.0,
+          "frames": [
+            7,
+            3,
+            12
+          ],
+          "damage": 0
+        }
+      },
+      {
+        "slot": 2,
+        "facing": 1,
+        "hit": {
+          "range_edge_cm": 130.0,
+          "tested_gap_cm": 129.0,
+          "frames": [
+            7,
+            3,
+            12
+          ],
+          "damage": 35,
+          "contact_frame_offset": 7,
+          "stun": 13,
+          "hitstop": 4,
+          "knockback_cm": 24.0
+        },
+        "whiff": {
+          "range_edge_cm": 130.0,
+          "tested_gap_cm": 131.0,
+          "frames": [
+            7,
+            3,
+            12
+          ],
+          "damage": 0
+        }
+      }
+    ],
+    "HK": [
+      {
+        "slot": 1,
+        "facing": 1,
+        "hit": {
+          "range_edge_cm": 153.0,
+          "tested_gap_cm": 152.0,
+          "frames": [
+            13,
+            3,
+            19
+          ],
+          "damage": 70,
+          "contact_frame_offset": 13,
+          "stun": 18,
+          "hitstop": 4,
+          "knockback_cm": 24.0
+        },
+        "whiff": {
+          "range_edge_cm": 153.0,
+          "tested_gap_cm": 154.0,
+          "frames": [
+            13,
+            3,
+            19
+          ],
+          "damage": 0
+        }
+      },
+      {
+        "slot": 2,
+        "facing": -1,
+        "hit": {
+          "range_edge_cm": 153.0,
+          "tested_gap_cm": 152.0,
+          "frames": [
+            13,
+            3,
+            19
+          ],
+          "damage": 70,
+          "contact_frame_offset": 13,
+          "stun": 18,
+          "hitstop": 4,
+          "knockback_cm": 24.0
+        },
+        "whiff": {
+          "range_edge_cm": 153.0,
+          "tested_gap_cm": 154.0,
+          "frames": [
+            13,
+            3,
+            19
+          ],
+          "damage": 0
+        }
+      },
+      {
+        "slot": 1,
+        "facing": -1,
+        "hit": {
+          "range_edge_cm": 153.0,
+          "tested_gap_cm": 152.0,
+          "frames": [
+            13,
+            3,
+            19
+          ],
+          "damage": 70,
+          "contact_frame_offset": 13,
+          "stun": 18,
+          "hitstop": 4,
+          "knockback_cm": 24.0
+        },
+        "whiff": {
+          "range_edge_cm": 153.0,
+          "tested_gap_cm": 154.0,
+          "frames": [
+            13,
+            3,
+            19
+          ],
+          "damage": 0
+        }
+      },
+      {
+        "slot": 2,
+        "facing": 1,
+        "hit": {
+          "range_edge_cm": 153.0,
+          "tested_gap_cm": 152.0,
+          "frames": [
+            13,
+            3,
+            19
+          ],
+          "damage": 70,
+          "contact_frame_offset": 13,
+          "stun": 18,
+          "hitstop": 4,
+          "knockback_cm": 24.0
+        },
+        "whiff": {
+          "range_edge_cm": 153.0,
+          "tested_gap_cm": 154.0,
+          "frames": [
+            13,
+            3,
+            19
+          ],
+          "damage": 0
+        }
+      }
+    ]
+  },
+  "health_after": [
+    600,
+    600
+  ],
+  "pie_stopped": true
+}

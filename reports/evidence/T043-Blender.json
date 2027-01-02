@@ -1,0 +1,75 @@
+{
+  "blender": "4.5.9 LTS",
+  "fps": 60,
+  "fighters": {
+    "A": {
+      "source": "art/meshes/FighterA/EsikKiran_Mesh_R02.blend",
+      "mesh_file": "SK_EsikKiran_R01.fbx",
+      "parts": 140,
+      "vertices": 89660,
+      "normalized_weighted_vertices": 89660,
+      "weights_per_vertex_max": 5,
+      "bones": {
+        "root": null,
+        "pelvis": "root",
+        "spine": "pelvis",
+        "chest": "spine",
+        "neck": "chest",
+        "head": "neck",
+        "clavicle_l": "chest",
+        "upperarm_l": "clavicle_l",
+        "forearm_l": "upperarm_l",
+        "hand_l": "forearm_l",
+        "clavicle_r": "chest",
+        "upperarm_r": "clavicle_r",
+        "forearm_r": "upperarm_r",
+        "hand_r": "forearm_r",
+        "thigh_l": "pelvis",
+        "shin_l": "thigh_l",
+        "foot_l": "shin_l",
+        "toe_l": "foot_l",
+        "thigh_r": "pelvis",
+        "shin_r": "thigh_r",
+        "foot_r": "shin_r",
+        "toe_r": "foot_r"
+      }
+    },
+    "B": {
+      "source": "art/meshes/FighterB/MuhurBekcisi_Mesh_R01.blend",
+      "mesh_file": "SK_MuhurBekcisi_R01.fbx",
+      "parts": 152,
+      "vertices": 101422,
+      "normalized_weighted_vertices": 101422,
+      "weights_per_vertex_max": 5,
+      "bones": {
+        "root": null,
+        "pelvis": "root",
+        "spine": "pelvis",
+        "chest": "spine",
+        "neck": "chest",
+        "head": "neck",
+        "clavicle_l": "chest",
+        "upperarm_l": "clavicle_l",
+        "forearm_l": "upperarm_l",
+        "hand_l": "forearm_l",
+        "clavicle_r": "chest",
+        "upperarm_r": "clavicle_r",
+        "forearm_r": "upperarm_r",
+        "hand_r": "forearm_r",
+        "thigh_l": "pelvis",
+        "shin_l": "thigh_l",
+        "foot_l": "shin_l",
+        "toe_l": "foot_l",
+        "thigh_r": "pelvis",
+        "shin_r": "thigh_r",
+        "foot_r": "shin_r",
+        "toe_r": "foot_r"
+      }
+    }
+  },
+  "clips": {
+    "Idle": 60,
+    "Walk": 48,
+    "Jump": 36
+  }
+}

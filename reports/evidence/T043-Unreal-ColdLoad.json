@@ -1,0 +1,21 @@
+{
+  "engine": "5.9.0-60738873+++UE5+Release-5.9",
+  "packages_loaded": 12,
+  "assets": {
+    "SK_EsikKiran_R01": "/Game/Fight/Characters/Shared/Rig/SK_EsikKiran_R01.SK_EsikKiran_R01",
+    "SK_MuhurBekcisi_R01": "/Game/Fight/Characters/Shared/Rig/SK_MuhurBekcisi_R01.SK_MuhurBekcisi_R01",
+    "SKEL_SharedFighter": "/Game/Fight/Characters/Shared/Rig/SKEL_SharedFighter.SKEL_SharedFighter",
+    "QA_Idle": "/Game/Fight/Characters/Shared/Rig/QA/QA_Idle.QA_Idle",
+    "QA_Walk": "/Game/Fight/Characters/Shared/Rig/QA/QA_Walk.QA_Walk",
+    "QA_Jump": "/Game/Fight/Characters/Shared/Rig/QA/QA_Jump.QA_Jump",
+    "IK_EsikKiran": "/Game/Fight/Characters/Shared/Rig/IK_EsikKiran.IK_EsikKiran",
+    "IK_MuhurBekcisi": "/Game/Fight/Characters/Shared/Rig/IK_MuhurBekcisi.IK_MuhurBekcisi",
+    "RTG_SharedFighter_AtoB": "/Game/Fight/Characters/Shared/Rig/RTG_SharedFighter_AtoB.RTG_SharedFighter_AtoB",
+    "QA_Idle_B": "/Game/Fight/Characters/Shared/Rig/QA/Retargeted/QA_Idle_B.QA_Idle_B",
+    "QA_Walk_B": "/Game/Fight/Characters/Shared/Rig/QA/Retargeted/QA_Walk_B.QA_Walk_B",
+    "QA_Jump_B": "/Game/Fight/Characters/Shared/Rig/QA/Retargeted/QA_Jump_B.QA_Jump_B"
+  },
+  "same_skeleton_for_all_meshes_and_clips": true,
+  "materials_loaded_per_mesh": 14,
+  "retargeter_valid": true
+}

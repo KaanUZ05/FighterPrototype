@@ -1,6 +1,6 @@
 # PROJECT STATUS — handoff log (update after every task)
 
-**Current engineering stage:** PHASE_05 / Both production meshes imported. T042 comparison is ready for owner review.
+**Current engineering stage:** PHASE_05 / Both production meshes rigged. Shared idle, walk and jump probes passed in Unreal.
 
 ## Observed evidence from the user's Codex result (2026-11-25)
 
@@ -103,16 +103,18 @@
 
 `T040` — PASS. [Mühür Bekçisi turnaround R03 approved](../reports/TASK_040_RESULT.md).
 
-`T041` — PASS. [Eşik Kıran R02 imported and technically verified](../reports/TASK_041_RESULT.md). R02 corrects the side-profile leg and boot transition and awaits visual approval.
+`T041` — PASS. [Eşik Kıran R02 side-profile leg and boot correction](../reports/TASK_041_RESULT.md). The owner authorized progression after reviewing the correction.
 
-`T042` — PARTIAL. [Mühür Bekçisi R01 and same-scale Unreal comparison](../reports/TASK_042_RESULT.md) are ready for owner review.
+`T042` — PASS. [Mühür Bekçisi R01 and same-scale Unreal comparison](../reports/TASK_042_RESULT.md). The owner authorized rigging both meshes.
+
+`T043` — PASS. [Shared skeleton, A-to-B retarget and animated Unreal review](../reports/TASK_043_RESULT.md). Owner review of the animated preview is pending before G5 sign-off.
 
 Shared jump cadence is faster with the same target apex. [Unreal PIE measurements and regression checks](../reports/JUMP_CADENCE_RESULT.md).
 
 ## Blockers
 
-Physical G1–G3 owner playtests remain unverified. The T042 production-mesh comparison awaits owner approval before rigging.
+Physical G1–G3 owner playtests remain unverified. The G5 visual sign-off belongs to T045.
 
 ## Next task
 
-`T043` — Skeleton rig and retarget after T042 model review.
+`T044` — Shared normal animation set.
