@@ -1,0 +1,40 @@
+{
+  "blender": "4.5.9 LTS",
+  "source": "human_base_meshes_bundle.blend",
+  "base_sha256": "d1049baddcb24d01d6ba60a21f0ee7bffc39a982b6fcf3241c7f21e83598489f",
+  "reference": "art/concepts/FighterA/FighterA_EsikKiran_Turnaround_R03.png",
+  "editable_parts": 140,
+  "body_quad_faces": 10570,
+  "body_total_faces": 10590,
+  "zero_area_triangles": 0,
+  "vertices": 89660,
+  "triangles": 178208,
+  "size_m": [
+    0.41879,
+    0.9353,
+    1.81821
+  ],
+  "floor_m": 0.0,
+  "materials": [
+    "M_EK_Skin",
+    "M_EK_Portrait",
+    "M_EK_CharcoalWeave",
+    "M_EK_OxideCloth",
+    "M_EK_Edge",
+    "M_EK_UmberSash",
+    "M_EK_Thread",
+    "M_EK_IvoryLinen",
+    "M_EK_WornLeather",
+    "M_EK_IvoryClay",
+    "M_EK_Orb",
+    "M_EK_Iris",
+    "M_EK_Eyebrow",
+    "M_EK_DarkHair"
+  ],
+  "uv_layers": [
+    "UVMap"
+  ],
+  "uv_faces_repaired": 4737,
+  "degenerate_uv_faces": 0,
+  "armatures": 0
+}

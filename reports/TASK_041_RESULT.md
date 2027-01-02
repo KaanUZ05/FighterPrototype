@@ -1,4 +1,26 @@
-# T041 — Eşik Kıran production mesh R01
+# T041 — Eşik Kıran production mesh
+
+## R02 side-profile correction
+
+**Outcome** Technical checks passed on Unreal Engine 5.9.0 build 60738873 on 2027-01-02. Owner visual review is pending.
+
+The owner reported that the leg bent backward above the foot and then abruptly projected forward. R02 reduces the backward sweep of both calves, aligns the underbody, trouser seam and boot shaft, and straightens the heel below the ankle. The toe keeps its forward shape. R02 was saved in a new folder so R01 remains available for comparison and rollback.
+
+- [R02 Unreal side view](evidence/T041-R02-Unreal-Side.png) · [R01 from the same camera](evidence/T041-Unreal-Side.png) · [R02 front](evidence/T041-R02-Unreal-Front.png) · [R02 rear](evidence/T041-R02-Unreal-Rear.png)
+- [R02 Blender source](../art/meshes/FighterA/EsikKiran_Mesh_R02.blend) · [GLB](../art/meshes/FighterA/EsikKiran_Mesh_R02.glb) · [Blender audit](evidence/T041-R02-Blender.json)
+- R02 is open in the Unreal Static Mesh Editor at `/Game/Fight/Characters/A/Meshes/EsikKiran_Mesh_R02/StaticMeshes/SM_EsikKiran_R02`. [Import manifest and package paths](evidence/T041-R02-Unreal-Import.json)
+
+| Check | Result | Observed evidence |
+|---|---|---|
+| Neutral pose | PASS | The fixed side camera shows a continuous calf-to-heel transition. Both front and rear captures show the trousers seated in the boot shafts. |
+| Geometry and scale | PASS | 178,208 triangles with zero audited zero-area triangles or degenerate UV faces in Blender. Unreal measured the same 181.82 cm height and sole at Z=0 cm, with zero simple collision shapes. |
+| Saved packages | PASS | A fresh Unreal process loaded all 23 R02 packages with 14 material slots and eight textures. [Cold-load record](evidence/T041-R02-Unreal-ColdLoad.json) |
+| Combat regression | PASS | T020 passed 32 mirrored cases. The T042 preview probe also loaded R02 beside Mühür Bekçisi R01 and verified the same 38 cm radius and 90 cm half-height push capsules and shared data. [Updated pair preview](evidence/T041-R02-Unreal-FrontPair.png) |
+| C++ build and animated knee deformation | NOT RUN | This revision is a static-mesh correction. |
+
+Built with Blender 4.5.9 using the command below, imported through `Scripts/Editor/ImportEsikKiran.py` with PIE stopped, and ran `python Scripts/Editor/RunFightProbe.py <T041|T020|T042> --port 8001 --output Saved/T041/R02`. The fresh load used `UnrealEditor-Cmd.exe FighterPrototype.uproject -run=pythonscript -script=<cold-load script> -NullRHI -unattended -nop4`. The clean baseline was `9b83524`. To roll back this correction, revert the R02 commit and preview R01 with the original evidence below. T042 mesh approval remains pending before T043.
+
+## Original R01 delivery
 
 **Outcome** PASS · Imported and technically verified · Owner authorized progression to T042 · 2027-01-02.
 
@@ -24,7 +46,7 @@ The anatomy is derived from the free CC0 Blender Studio Human Base Meshes bundle
 
 ## Reproduce
 
-1. Build the original files in Blender 4.5.9 with `blender -b --factory-startup --python-exit-code 2 --python Scripts/Art/BuildEsikKiran.py -- <human_base_meshes_bundle.blend> --render`. The input digest is recorded in `T041-Blender.json`.
+1. Build the current revision in Blender 4.5.9 with `blender -b --factory-startup --python-exit-code 2 --python Scripts/Art/BuildEsikKiran.py -- <human_base_meshes_bundle.blend> --render`. The input digest is recorded in the Blender audit for the revision. Use the original T041 commit for the R01 recipe.
 2. Execute `Scripts/Editor/ImportEsikKiran.py` through Unreal MCP with PIE stopped and a clean destination. Use the imported asset listed above for review.
 3. Run `python Scripts/Editor/RunFightProbe.py T041 --port 8001 --output reports/evidence` for the transient camera test. Run `python Scripts/Editor/RunFightProbe.py T020 --port 8001 --output Saved/T041` for game parity.
 

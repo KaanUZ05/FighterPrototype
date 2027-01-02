@@ -6,16 +6,18 @@ assert not await call_tool('EditorToolset.EditorAppToolset.IsPIERunning'), 'Stop
 project = Path(unreal.Paths.project_dir()).resolve()
 slot = globals().get('fighter_slot', 'A')
 fighter, check_folder = {'A': ('EsikKiran', 'T041'), 'B': ('MuhurBekcisi', 'T042')}[slot]
-source = project / f'art/meshes/Fighter{slot}/{fighter}_Mesh_R01.glb'
+revision = globals().get('mesh_revision', 'R02' if slot == 'A' else 'R01')
+source = project / f'art/meshes/Fighter{slot}/{fighter}_Mesh_{revision}.glb'
 output = f'/Game/Fight/Characters/{slot}/Meshes'
-name = f'SM_{fighter}_R01'
+import_folder = f'{output}/{source.stem}'
+name = f'SM_{fighter}_{revision}'
 assert source.is_file(), source
 assets = unreal.get_editor_subsystem(unreal.EditorAssetSubsystem)
-existing = assets.list_assets(output) if assets.does_directory_exist(output) else []
+existing = assets.list_assets(import_folder) if assets.does_directory_exist(import_folder) else []
 retry = bool(globals().get('resume_staged_import', False))
 if existing:
-    assert retry and all(path.startswith(f'{output}/{source.stem}/') for path in existing), 'Choose a clean import folder'
-    assert not list((project / f'Content/Fight/Characters/{slot}/Meshes').rglob('*.uasset')), 'Already on disk'
+    assert retry, 'Choose a clean import folder'
+    assert not list((project / f'Content/Fight/Characters/{slot}/Meshes/{source.stem}').rglob('*.uasset')), 'Already on disk'
 
 task = unreal.AssetImportTask()
 task.set_editor_property('filename', str(source))
@@ -26,13 +28,13 @@ task.set_editor_property('replace_existing', retry)
 task.set_editor_property('save', False)
 unreal.AssetToolsHelpers.get_asset_tools().import_asset_tasks([task])
 assert task.get_objects(), 'Interchange did not return any imported assets'
-results = [assets.load_asset(path) for path in assets.list_assets(output)]
+results = [assets.load_asset(path) for path in assets.list_assets(import_folder)]
 assert all(results)
 meshes = [asset for asset in results if isinstance(asset, unreal.StaticMesh)]
 assert len(meshes) == 1, [item.get_path_name() for item in results]
 mesh = meshes[0]
 if mesh.get_name() != name:
-    assert assets.rename_asset(mesh.get_path_name(), f'{output}/{name}')
+    assert assets.rename_asset(mesh.get_path_name(), f'{import_folder}/StaticMeshes/{name}')
 
 box = mesh.get_bounds()
 dimensions = [2 * q for q in (box.box_extent.x, box.box_extent.y, box.box_extent.z)]
@@ -71,6 +73,8 @@ result = {
     'packages': [{'path': item.get_path_name(), 'class': item.get_class().get_name()} for item in results],
 }
 path = project / f'Saved/{check_folder}/Unreal-import.json'
+if revision != 'R01':
+    path = path.parent / revision / path.name
 path.parent.mkdir(parents=True, exist_ok=True)
 path.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
 result

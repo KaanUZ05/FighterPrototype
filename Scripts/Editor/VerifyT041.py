@@ -6,7 +6,8 @@ world = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_game_world
 pc = gs.get_player_controller(world, 0)
 mode = gs.get_game_mode(world)
 root = Path(unreal.Paths.project_dir()).resolve()
-mesh = unreal.load_asset('/Game/Fight/Characters/A/Meshes/EsikKiran_Mesh_R01/StaticMeshes/SM_EsikKiran_R01')
+revision = 'R02'
+mesh = unreal.load_asset(f'/Game/Fight/Characters/A/Meshes/EsikKiran_Mesh_{revision}/StaticMeshes/SM_EsikKiran_{revision}')
 assert mesh
 assert 'UEDPIE_' in world.get_path_name(), world.get_path_name()
 mode.get_fight_hud().remove_from_parent()
@@ -41,7 +42,7 @@ async def capture(angle, x, y, yaw):
                                                  unreal.Rotator(yaw=yaw), False, True)
     light.set_actor_rotation(unreal.Rotator(pitch=-35, yaw=yaw-28), False)
     directory = Path(probe_output_dir)
-    path = directory / f'T041-Unreal-{angle}.png'
+    path = directory / f'T041-{revision}-Unreal-{angle}.png'
     previous = path.stat().st_mtime_ns if path.exists() else None
     await asyncio.sleep(0.35)
     unreal.SystemLibrary.execute_console_command(world, f'shot filename="{path.as_posix()}" -nosuffix', pc)

@@ -23,8 +23,12 @@ ROOT = Path(__file__).resolve().parents[2]
 OUTPUT = ROOT / "art/meshes/FighterA"
 QA = ROOT / "Saved/T041"
 REFERENCE = ROOT / "art/concepts/FighterA/FighterA_EsikKiran_Turnaround_R03.png"
-MODEL = "EsikKiran_Mesh_R01"
+REVISION = "R02"
 TAU = math.tau
+LEG_DEPTH_CORRECTION = [
+    (0, 0), (.055, .010), (.11, .044), (.19, .047), (.28, .041),
+    (.37, .030), (.46, .018), (.55, .006), (.65, 0),
+]
 
 
 def material(name, color, roughness, texture=None, metal=0.0):
@@ -269,6 +273,8 @@ def load_body(model, library, skin, face, charcoal):
             x = x * (1 - .38 * boot_fit) + sign * .193 * .38 * boot_fit
             y = y * (1 - .28 * boot_fit) - .046 * .28 * boot_fit
             z = max(.030, z)
+        # Keep the underbody inside the corrected trouser and boot silhouette.
+        y -= sample(LEG_DEPTH_CORRECTION, z)[0]
         vertex.co = (x, y, z)
     ob.data.materials.clear()
     for mat in (skin, face, charcoal):
@@ -397,9 +403,9 @@ def clothes(model, mats):
         model.grid(f"Sash end {index+1}", rows, sash, thickness=.004, repeat=(1, 3))
 
     leg = [
-        (.20, .178, .064, .053, .063), (.28, .172, .060, .063, .073),
-        (.37, .168, .049, .078, .074), (.46, .154, .025, .072, .076),
-        (.50, .146, .003, .074, .085), (.55, .137, -.005, .077, .093),
+        (.20, .178, .014, .053, .060), (.28, .172, .019, .063, .069),
+        (.37, .168, .016, .076, .074), (.46, .154, .004, .072, .077),
+        (.50, .146, -.006, .074, .083), (.55, .137, -.012, .077, .091),
         (.65, .127, -.011, .099, .107), (.75, .120, -.026, .110, .122),
         (.84, .100, -.016, .114, .134), (.90, .096, -.007, .102, .136),
     ]
@@ -448,21 +454,24 @@ def clothes(model, mats):
                           for j in range(5)])
         model.grid(f"Linen winding {label}", helix, linen, thickness=.003, repeat=(1, 22))
 
-        boot = [(0,.195,-.047,.067,.132), (.020,.195,-.047,.067,.132),
-                (.036,.192,-.042,.066,.127), (.063,.188,-.026,.060,.110),
-                (.089,.183,.018,.059,.086), (.118,.181,.052,.052,.064),
-                (.173,.178,.063,.055,.064), (.225,.174,.061,.060,.070), (.254,.174,.060,.060,.074)]
-        model.grid(f"11 | Leather boot {label}", stations(boot, side, .018, .256, 30, 48, .40, .004),
+        # The front rolls into the toe while the rear stays over the heel.
+        # The upper shaft follows the centre of the trouser opening.
+        boot = [(0,.195,-.051,.067,.128), (.020,.195,-.051,.067,.128),
+                (.036,.192,-.049,.066,.124), (.063,.188,-.035,.062,.106),
+                (.089,.183,-.019,.059,.088), (.118,.181,-.004,.055,.070),
+                (.154,.179,.007,.054,.063), (.192,.177,.013,.056,.065),
+                (.230,.175,.016,.059,.069), (.265,.173,.018,.063,.073)]
+        model.grid(f"11 | Leather boot {label}", stations(boot, side, .018, .265, 30, 48, .25, .004),
                    leather, loop=True, capped=True, repeat=(2, 3))
         model.grid(f"Boot welt and sole {label}", stations(boot, side, 0, .027, 5, 48, 0, .010),
                    edge, loop=True, capped=True, repeat=(2, 1))
         for n in range(5):
             z = .117 + n * .030
             band = [[limb(boot, side, z + step * .004 + .007 * math.cos(TAU*j/48 + .4*n),
-                          TAU*j/48, .40, .008 + .001 * math.sin(math.pi*step/4)) for j in range(48)]
+                          TAU*j/48, .25, .008 + .001 * math.sin(math.pi*step/4)) for j in range(48)]
                     for step in range(5)]
             model.grid(f"Boot binding {label} {n+1}", band, sash, loop=True, thickness=.003, repeat=(3, 1))
-        seam = [limb(boot, side, .032 + .115*i/30, side*.77, .4, .006) for i in range(31)]
+        seam = [limb(boot, side, .032 + .115*i/30, side*.77, .25, .006) for i in range(31)]
         model.piping(f"Toe seam {label}", seam, .0017, stitch)
 
     for name, first, last in (
@@ -622,7 +631,8 @@ def main():
     body = load_body(model, library, mats["skin"], mats["face"], mats["charcoal"])
     clothes(model, mats)
     face_geometry(model, body, mats)
-    publish(model, body, library, REFERENCE, OUTPUT / MODEL, QA, "SM_EsikKiran_R01", render="--render" in args)
+    publish(model, body, library, REFERENCE, OUTPUT / f"EsikKiran_Mesh_{REVISION}", QA / REVISION,
+            f"SM_EsikKiran_{REVISION}", render="--render" in args)
 
 
 def publish(model, body, library, reference, output_stem, qa_directory, mesh_name, *, render):

@@ -9,8 +9,8 @@ mode = gs.get_game_mode(world)
 project = Path(unreal.Paths.project_dir()).resolve()
 folder = Path(probe_output_dir)
 meshes = [
-    unreal.load_asset(f'/Game/Fight/Characters/{slot}/Meshes/{name}_Mesh_R01/StaticMeshes/SM_{name}_R01')
-    for slot, name in (('A', 'EsikKiran'), ('B', 'MuhurBekcisi'))
+    unreal.load_asset(f'/Game/Fight/Characters/{slot}/Meshes/{name}_Mesh_{revision}/StaticMeshes/SM_{name}_{revision}')
+    for slot, name, revision in (('A', 'EsikKiran', 'R02'), ('B', 'MuhurBekcisi', 'R01'))
 ]
 assert all(meshes)
 heights = [2 * mesh.get_bounds().box_extent.z for mesh in meshes]

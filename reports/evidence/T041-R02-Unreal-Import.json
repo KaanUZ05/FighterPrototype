@@ -1,0 +1,125 @@
+{
+  "source": "art/meshes/FighterA/EsikKiran_Mesh_R02.glb",
+  "asset": "/Game/Fight/Characters/A/Meshes/EsikKiran_Mesh_R02/StaticMeshes/SM_EsikKiran_R02.SM_EsikKiran_R02",
+  "dimensions_cm": [
+    41.879234313964844,
+    93.53044891357422,
+    181.82130432128906
+  ],
+  "sole_z_cm": 0.0,
+  "triangles_render_fallback_lod0": 16916,
+  "triangles_nanite": 178208,
+  "uv_channels_lod0": 1,
+  "imported_tangents_preserved": true,
+  "simple_collision_shapes": 0,
+  "material_slots": [
+    "/Game/Fight/Characters/A/Meshes/EsikKiran_Mesh_R02/Materials/M_EK_Skin.M_EK_Skin",
+    "/Game/Fight/Characters/A/Meshes/EsikKiran_Mesh_R02/Materials/M_EK_Portrait.M_EK_Portrait",
+    "/Game/Fight/Characters/A/Meshes/EsikKiran_Mesh_R02/Materials/M_EK_CharcoalWeave.M_EK_CharcoalWeave",
+    "/Game/Fight/Characters/A/Meshes/EsikKiran_Mesh_R02/Materials/M_EK_OxideCloth.M_EK_OxideCloth",
+    "/Game/Fight/Characters/A/Meshes/EsikKiran_Mesh_R02/Materials/M_EK_Edge.M_EK_Edge",
+    "/Game/Fight/Characters/A/Meshes/EsikKiran_Mesh_R02/Materials/M_EK_UmberSash.M_EK_UmberSash",
+    "/Game/Fight/Characters/A/Meshes/EsikKiran_Mesh_R02/Materials/M_EK_Thread.M_EK_Thread",
+    "/Game/Fight/Characters/A/Meshes/EsikKiran_Mesh_R02/Materials/M_EK_IvoryLinen.M_EK_IvoryLinen",
+    "/Game/Fight/Characters/A/Meshes/EsikKiran_Mesh_R02/Materials/M_EK_WornLeather.M_EK_WornLeather",
+    "/Game/Fight/Characters/A/Meshes/EsikKiran_Mesh_R02/Materials/M_EK_IvoryClay.M_EK_IvoryClay",
+    "/Game/Fight/Characters/A/Meshes/EsikKiran_Mesh_R02/Materials/M_EK_Orb.M_EK_Orb",
+    "/Game/Fight/Characters/A/Meshes/EsikKiran_Mesh_R02/Materials/M_EK_Iris.M_EK_Iris",
+    "/Game/Fight/Characters/A/Meshes/EsikKiran_Mesh_R02/Materials/M_EK_Eyebrow.M_EK_Eyebrow",
+    "/Game/Fight/Characters/A/Meshes/EsikKiran_Mesh_R02/Materials/M_EK_DarkHair.M_EK_DarkHair"
+  ],
+  "packages": [
+    {
+      "path": "/Game/Fight/Characters/A/Meshes/EsikKiran_Mesh_R02/Materials/M_EK_CharcoalWeave.M_EK_CharcoalWeave",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/Fight/Characters/A/Meshes/EsikKiran_Mesh_R02/Materials/M_EK_DarkHair.M_EK_DarkHair",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/Fight/Characters/A/Meshes/EsikKiran_Mesh_R02/Materials/M_EK_Edge.M_EK_Edge",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/Fight/Characters/A/Meshes/EsikKiran_Mesh_R02/Materials/M_EK_Eyebrow.M_EK_Eyebrow",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/Fight/Characters/A/Meshes/EsikKiran_Mesh_R02/Materials/M_EK_Iris.M_EK_Iris",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/Fight/Characters/A/Meshes/EsikKiran_Mesh_R02/Materials/M_EK_IvoryClay.M_EK_IvoryClay",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/Fight/Characters/A/Meshes/EsikKiran_Mesh_R02/Materials/M_EK_IvoryLinen.M_EK_IvoryLinen",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/Fight/Characters/A/Meshes/EsikKiran_Mesh_R02/Materials/M_EK_Orb.M_EK_Orb",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/Fight/Characters/A/Meshes/EsikKiran_Mesh_R02/Materials/M_EK_OxideCloth.M_EK_OxideCloth",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/Fight/Characters/A/Meshes/EsikKiran_Mesh_R02/Materials/M_EK_Portrait.M_EK_Portrait",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/Fight/Characters/A/Meshes/EsikKiran_Mesh_R02/Materials/M_EK_Skin.M_EK_Skin",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/Fight/Characters/A/Meshes/EsikKiran_Mesh_R02/Materials/M_EK_Thread.M_EK_Thread",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/Fight/Characters/A/Meshes/EsikKiran_Mesh_R02/Materials/M_EK_UmberSash.M_EK_UmberSash",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/Fight/Characters/A/Meshes/EsikKiran_Mesh_R02/Materials/M_EK_WornLeather.M_EK_WornLeather",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/Fight/Characters/A/Meshes/EsikKiran_Mesh_R02/StaticMeshes/SM_EsikKiran_R02.SM_EsikKiran_R02",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/Fight/Characters/A/Meshes/EsikKiran_Mesh_R02/Textures/T_EK_ceramic.T_EK_ceramic",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/Fight/Characters/A/Meshes/EsikKiran_Mesh_R02/Textures/T_EK_charcoal.T_EK_charcoal",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/Fight/Characters/A/Meshes/EsikKiran_Mesh_R02/Textures/T_EK_hair.T_EK_hair",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/Fight/Characters/A/Meshes/EsikKiran_Mesh_R02/Textures/T_EK_leather.T_EK_leather",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/Fight/Characters/A/Meshes/EsikKiran_Mesh_R02/Textures/T_EK_linen.T_EK_linen",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/Fight/Characters/A/Meshes/EsikKiran_Mesh_R02/Textures/T_EK_oxide.T_EK_oxide",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/Fight/Characters/A/Meshes/EsikKiran_Mesh_R02/Textures/T_EK_Portrait.T_EK_Portrait",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/Fight/Characters/A/Meshes/EsikKiran_Mesh_R02/Textures/T_EK_sash.T_EK_sash",
+      "class": "Texture2D"
+    }
+  ]
+}

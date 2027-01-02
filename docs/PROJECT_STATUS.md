@@ -103,7 +103,7 @@
 
 `T040` — PASS. [Mühür Bekçisi turnaround R03 approved](../reports/TASK_040_RESULT.md).
 
-`T041` — PASS. [Eşik Kıran R01 imported and technically verified](../reports/TASK_041_RESULT.md). Owner authorized T042.
+`T041` — PASS. [Eşik Kıran R02 imported and technically verified](../reports/TASK_041_RESULT.md). R02 corrects the side-profile leg and boot transition and awaits visual approval.
 
 `T042` — PARTIAL. [Mühür Bekçisi R01 and same-scale Unreal comparison](../reports/TASK_042_RESULT.md) are ready for owner review.
 
