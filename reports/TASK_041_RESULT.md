@@ -1,6 +1,6 @@
 # T041 — Eşik Kıran production mesh R01
 
-**Outcome** PARTIAL · Imported and technically verified · Owner model review pending · 2027-01-02.
+**Outcome** PASS · Imported and technically verified · Owner authorized progression to T042 · 2027-01-02.
 
 The owner approved both R03 concept sheets, including T040's Mühür Bekçisi reference. T041 used the approved Eşik Kıran sheet to model the neutral A-pose version. The editable Blender source separates the underbody, clothes, wraps, boots, ceramic shoulder plates and hair. The GLB carries triangulated geometry, UVs, explicit tangents and eight packed color textures. Blender 4.5.9 LTS ran locally. The live Blender MCP was unavailable, so the Blender background executable built and reviewed the source.
 
@@ -16,7 +16,7 @@ The owner approved both R03 concept sheets, including T040's Mühür Bekçisi re
 | Unreal appearance | PASS in neutral pose | Three separate camera views checked the exposed elbows, trouser knees, sole height and asymmetric shoulder. The mesh uses the costume and silhouette of R03 with a simpler face and hair treatment. |
 | Shared baselines | PASS | T020 passed all 32 mirrored normal and movement-baseline cases through Unreal MCP after asset import. The art was inspected only in a transient copy of `/Game/Fight/Maps/Lvl_FightGreybox`. |
 | Deformation and C++ build | NOT RUN | Skin weights, animation and gameplay visuals belong to later integration tasks. This task changed no C++, game map or shared combat asset. |
-| Model approval | PENDING | Owner review is based on the three Unreal views above. |
+| Owner authorization to proceed | PASS | After the three Unreal views were presented, the owner replied “geç”, authorizing T042. |
 
 The first GLB import exposed an axis mismatch and an Unreal tangent rebuild warning. The source now exports the +X authoring direction, non-degenerate UVs and an orthogonal tangent basis. Unreal still reported non-blocking near-zero tangent and binormal warnings on its build. The saved import retains the authored tangent data. The three visual checks showed no blocking issue. Retest shading after rigging and deformation. See the [Blender audit](evidence/T041-Blender.json), [import manifest and every Unreal asset path](evidence/T041-Unreal-Import.json), [cold-load record](evidence/T041-Unreal-ColdLoad.json) and [live PIE trace](evidence/T041-Greybox-PIE.json).
 
@@ -28,4 +28,4 @@ The anatomy is derived from the free CC0 Blender Studio Human Base Meshes bundle
 2. Execute `Scripts/Editor/ImportEsikKiran.py` through Unreal MCP with PIE stopped and a clean destination. Use the imported asset listed above for review.
 3. Run `python Scripts/Editor/RunFightProbe.py T041 --port 8001 --output reports/evidence` for the transient camera test. Run `python Scripts/Editor/RunFightProbe.py T020 --port 8001 --output Saved/T041` for game parity.
 
-The revision adds the two authored mesh files, build recipe, importer, preview probe, 23 listed UE assets, review evidence and task/asset records. Checkpoint `cf2d2b9`. Reverting the T041 revision returns to the pre-model tree. Next task T042 after the owner reviews R01.
+The revision adds the two authored mesh files, build recipe, importer, preview probe, 23 listed UE assets, review evidence and task/asset records. Checkpoint `cf2d2b9`. Reverting the T041 revision returns to the pre-model tree. Next task T042.

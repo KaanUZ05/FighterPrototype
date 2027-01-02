@@ -51,4 +51,4 @@ Bağlantılar inceleme içindir. Yayıncı karakterleri, kostümler, logolar, ek
 
 ## Onay
 
-Dört mekanik özel hareket rolü, Kırık Eşik görsel yönü ve iki dövüşçünün R03 paftaları onaylı. T041’de Eşik Kıran’ın ilk UE modeli içe aktarıldı. R01 üç açıdan kullanıcı incelemesini bekliyor. [T041 mesh incelemesi](../reports/TASK_041_RESULT.md)
+Dört mekanik özel hareket rolü, Kırık Eşik görsel yönü ve iki dövüşçünün R03 paftaları onaylı. İki R01 model Unreal’a aktarıldı. T042 yan yana model incelemesi kullanıcı değerlendirmesinde. [Eşik Kıran mesh incelemesi](../reports/TASK_041_RESULT.md) · [T042 ikili model incelemesi](../reports/TASK_042_RESULT.md)

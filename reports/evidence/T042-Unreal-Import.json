@@ -1,0 +1,125 @@
+{
+  "source": "art/meshes/FighterB/MuhurBekcisi_Mesh_R01.glb",
+  "asset": "/Game/Fight/Characters/B/Meshes/MuhurBekcisi_Mesh_R01/StaticMeshes/SM_MuhurBekcisi_R01.SM_MuhurBekcisi_R01",
+  "dimensions_cm": [
+    40.12071990966797,
+    91.19412612915039,
+    180.6942596435547
+  ],
+  "sole_z_cm": 0.0,
+  "triangles_render_fallback_lod0": 16791,
+  "triangles_nanite": 200972,
+  "uv_channels_lod0": 1,
+  "imported_tangents_preserved": true,
+  "simple_collision_shapes": 0,
+  "material_slots": [
+    "/Game/Fight/Characters/B/Meshes/MuhurBekcisi_Mesh_R01/Materials/M_MB_Skin.M_MB_Skin",
+    "/Game/Fight/Characters/B/Meshes/MuhurBekcisi_Mesh_R01/Materials/M_MB_Portrait.M_MB_Portrait",
+    "/Game/Fight/Characters/B/Meshes/MuhurBekcisi_Mesh_R01/Materials/M_MB_Graphite.M_MB_Graphite",
+    "/Game/Fight/Characters/B/Meshes/MuhurBekcisi_Mesh_R01/Materials/M_MB_PetrolDamask.M_MB_PetrolDamask",
+    "/Game/Fight/Characters/B/Meshes/MuhurBekcisi_Mesh_R01/Materials/M_MB_OliveBinding.M_MB_OliveBinding",
+    "/Game/Fight/Characters/B/Meshes/MuhurBekcisi_Mesh_R01/Materials/M_MB_Edge.M_MB_Edge",
+    "/Game/Fight/Characters/B/Meshes/MuhurBekcisi_Mesh_R01/Materials/M_MB_Stitch.M_MB_Stitch",
+    "/Game/Fight/Characters/B/Meshes/MuhurBekcisi_Mesh_R01/Materials/M_MB_BurnishedLeather.M_MB_BurnishedLeather",
+    "/Game/Fight/Characters/B/Meshes/MuhurBekcisi_Mesh_R01/Materials/M_MB_VerdigrisSeal.M_MB_VerdigrisSeal",
+    "/Game/Fight/Characters/B/Meshes/MuhurBekcisi_Mesh_R01/Materials/M_MB_HempTies.M_MB_HempTies",
+    "/Game/Fight/Characters/B/Meshes/MuhurBekcisi_Mesh_R01/Materials/M_MB_Orb.M_MB_Orb",
+    "/Game/Fight/Characters/B/Meshes/MuhurBekcisi_Mesh_R01/Materials/M_MB_Iris.M_MB_Iris",
+    "/Game/Fight/Characters/B/Meshes/MuhurBekcisi_Mesh_R01/Materials/M_MB_Brow.M_MB_Brow",
+    "/Game/Fight/Characters/B/Meshes/MuhurBekcisi_Mesh_R01/Materials/M_MB_BlackBrownHair.M_MB_BlackBrownHair"
+  ],
+  "packages": [
+    {
+      "path": "/Game/Fight/Characters/B/Meshes/MuhurBekcisi_Mesh_R01/Materials/M_MB_BlackBrownHair.M_MB_BlackBrownHair",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/Fight/Characters/B/Meshes/MuhurBekcisi_Mesh_R01/Materials/M_MB_Brow.M_MB_Brow",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/Fight/Characters/B/Meshes/MuhurBekcisi_Mesh_R01/Materials/M_MB_BurnishedLeather.M_MB_BurnishedLeather",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/Fight/Characters/B/Meshes/MuhurBekcisi_Mesh_R01/Materials/M_MB_Edge.M_MB_Edge",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/Fight/Characters/B/Meshes/MuhurBekcisi_Mesh_R01/Materials/M_MB_Graphite.M_MB_Graphite",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/Fight/Characters/B/Meshes/MuhurBekcisi_Mesh_R01/Materials/M_MB_HempTies.M_MB_HempTies",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/Fight/Characters/B/Meshes/MuhurBekcisi_Mesh_R01/Materials/M_MB_Iris.M_MB_Iris",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/Fight/Characters/B/Meshes/MuhurBekcisi_Mesh_R01/Materials/M_MB_OliveBinding.M_MB_OliveBinding",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/Fight/Characters/B/Meshes/MuhurBekcisi_Mesh_R01/Materials/M_MB_Orb.M_MB_Orb",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/Fight/Characters/B/Meshes/MuhurBekcisi_Mesh_R01/Materials/M_MB_PetrolDamask.M_MB_PetrolDamask",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/Fight/Characters/B/Meshes/MuhurBekcisi_Mesh_R01/Materials/M_MB_Portrait.M_MB_Portrait",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/Fight/Characters/B/Meshes/MuhurBekcisi_Mesh_R01/Materials/M_MB_Skin.M_MB_Skin",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/Fight/Characters/B/Meshes/MuhurBekcisi_Mesh_R01/Materials/M_MB_Stitch.M_MB_Stitch",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/Fight/Characters/B/Meshes/MuhurBekcisi_Mesh_R01/Materials/M_MB_VerdigrisSeal.M_MB_VerdigrisSeal",
+      "class": "MaterialInstanceConstant"
+    },
+    {
+      "path": "/Game/Fight/Characters/B/Meshes/MuhurBekcisi_Mesh_R01/StaticMeshes/SM_MuhurBekcisi_R01.SM_MuhurBekcisi_R01",
+      "class": "StaticMesh"
+    },
+    {
+      "path": "/Game/Fight/Characters/B/Meshes/MuhurBekcisi_Mesh_R01/Textures/T_MB_BlackBrownHair.T_MB_BlackBrownHair",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/Fight/Characters/B/Meshes/MuhurBekcisi_Mesh_R01/Textures/T_MB_BurnishedLeather.T_MB_BurnishedLeather",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/Fight/Characters/B/Meshes/MuhurBekcisi_Mesh_R01/Textures/T_MB_Graphite.T_MB_Graphite",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/Fight/Characters/B/Meshes/MuhurBekcisi_Mesh_R01/Textures/T_MB_HempTies.T_MB_HempTies",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/Fight/Characters/B/Meshes/MuhurBekcisi_Mesh_R01/Textures/T_MB_OliveBinding.T_MB_OliveBinding",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/Fight/Characters/B/Meshes/MuhurBekcisi_Mesh_R01/Textures/T_MB_PetrolDamask.T_MB_PetrolDamask",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/Fight/Characters/B/Meshes/MuhurBekcisi_Mesh_R01/Textures/T_MB_Portrait.T_MB_Portrait",
+      "class": "Texture2D"
+    },
+    {
+      "path": "/Game/Fight/Characters/B/Meshes/MuhurBekcisi_Mesh_R01/Textures/T_MB_VerdigrisSeal.T_MB_VerdigrisSeal",
+      "class": "Texture2D"
+    }
+  ]
+}

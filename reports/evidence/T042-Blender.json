@@ -1,0 +1,40 @@
+{
+  "blender": "4.5.9 LTS",
+  "source": "human_base_meshes_bundle.blend",
+  "base_sha256": "d1049baddcb24d01d6ba60a21f0ee7bffc39a982b6fcf3241c7f21e83598489f",
+  "reference": "art/concepts/FighterB/FighterB_MuhurBekcisi_Turnaround_R03.png",
+  "editable_parts": 152,
+  "body_quad_faces": 10570,
+  "body_total_faces": 10590,
+  "zero_area_triangles": 0,
+  "vertices": 101422,
+  "triangles": 200972,
+  "size_m": [
+    0.40121,
+    0.91194,
+    1.80694
+  ],
+  "floor_m": 0.0,
+  "materials": [
+    "M_MB_Skin",
+    "M_MB_Portrait",
+    "M_MB_Graphite",
+    "M_MB_PetrolDamask",
+    "M_MB_OliveBinding",
+    "M_MB_Edge",
+    "M_MB_Stitch",
+    "M_MB_BurnishedLeather",
+    "M_MB_VerdigrisSeal",
+    "M_MB_HempTies",
+    "M_MB_Orb",
+    "M_MB_Iris",
+    "M_MB_Brow",
+    "M_MB_BlackBrownHair"
+  ],
+  "uv_layers": [
+    "UVMap"
+  ],
+  "uv_faces_repaired": 6240,
+  "degenerate_uv_faces": 0,
+  "armatures": 0
+}

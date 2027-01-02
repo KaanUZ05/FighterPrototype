@@ -1,0 +1,14 @@
+{
+  "A": {
+    "mesh": "/Game/Fight/Characters/A/Meshes/EsikKiran_Mesh_R01/StaticMeshes/SM_EsikKiran_R01.SM_EsikKiran_R01",
+    "loaded_packages": 23,
+    "material_slots": 14,
+    "texture_assets": 8
+  },
+  "B": {
+    "mesh": "/Game/Fight/Characters/B/Meshes/MuhurBekcisi_Mesh_R01/StaticMeshes/SM_MuhurBekcisi_R01.SM_MuhurBekcisi_R01",
+    "loaded_packages": 23,
+    "material_slots": 14,
+    "texture_assets": 8
+  }
+}

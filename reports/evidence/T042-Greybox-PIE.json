@@ -1,0 +1,32 @@
+{
+  "world": "/Game/Fight/Maps/UEDPIE_0_Lvl_FightGreybox.Lvl_FightGreybox",
+  "mesh_paths": [
+    "/Game/Fight/Characters/A/Meshes/EsikKiran_Mesh_R01/StaticMeshes/SM_EsikKiran_R01.SM_EsikKiran_R01",
+    "/Game/Fight/Characters/B/Meshes/MuhurBekcisi_Mesh_R01/StaticMeshes/SM_MuhurBekcisi_R01.SM_MuhurBekcisi_R01"
+  ],
+  "height_cm": [
+    181.82130432128906,
+    180.6942596435547
+  ],
+  "sole_z_cm": [
+    0.0,
+    0.0
+  ],
+  "capsule_radius_and_half_height_cm": [
+    [
+      38.0,
+      90.0
+    ],
+    [
+      38.0,
+      90.0
+    ]
+  ],
+  "shared_stats": "/Game/Fight/Core/DA_SharedFighterStats.DA_SharedFighterStats",
+  "shared_normals": "/Game/Fight/Core/DA_SharedNormalMoves.DA_SharedNormalMoves",
+  "unit_scale_and_no_display_collision": true,
+  "arena_stage_lighting": "reports/evidence/T042-Unreal-Arena.png",
+  "front_pair": "reports/evidence/T042-Unreal-FrontPair.png",
+  "three_quarter_pair": "reports/evidence/T042-Unreal-ThreeQuarter.png",
+  "pie_stopped": true
+}

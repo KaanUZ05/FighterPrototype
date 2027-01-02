@@ -4,16 +4,18 @@ from pathlib import Path
 
 assert not await call_tool('EditorToolset.EditorAppToolset.IsPIERunning'), 'Stop PIE before importing'
 project = Path(unreal.Paths.project_dir()).resolve()
-source = project / 'art/meshes/FighterA/EsikKiran_Mesh_R01.glb'
-output = '/Game/Fight/Characters/A/Meshes'
-name = 'SM_EsikKiran_R01'
+slot = globals().get('fighter_slot', 'A')
+fighter, check_folder = {'A': ('EsikKiran', 'T041'), 'B': ('MuhurBekcisi', 'T042')}[slot]
+source = project / f'art/meshes/Fighter{slot}/{fighter}_Mesh_R01.glb'
+output = f'/Game/Fight/Characters/{slot}/Meshes'
+name = f'SM_{fighter}_R01'
 assert source.is_file(), source
 assets = unreal.get_editor_subsystem(unreal.EditorAssetSubsystem)
 existing = assets.list_assets(output) if assets.does_directory_exist(output) else []
 retry = bool(globals().get('resume_staged_import', False))
 if existing:
     assert retry and all(path.startswith(f'{output}/{source.stem}/') for path in existing), 'Choose a clean import folder'
-    assert not list((project / 'Content/Fight/Characters/A/Meshes').rglob('*.uasset')), 'Already on disk'
+    assert not list((project / f'Content/Fight/Characters/{slot}/Meshes').rglob('*.uasset')), 'Already on disk'
 
 task = unreal.AssetImportTask()
 task.set_editor_property('filename', str(source))
@@ -68,7 +70,7 @@ result = {
     'material_slots': [material.get_path_name() for material in slots],
     'packages': [{'path': item.get_path_name(), 'class': item.get_class().get_name()} for item in results],
 }
-path = project / 'Saved/T041/Unreal-import.json'
+path = project / f'Saved/{check_folder}/Unreal-import.json'
 path.parent.mkdir(parents=True, exist_ok=True)
 path.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
 result

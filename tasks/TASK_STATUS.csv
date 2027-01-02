@@ -39,8 +39,8 @@ T037,04,G4,G4 Specials Fairness Approval,tasks/phase_04/T037_G4_SPECIALS_FAIRNES
 T038,05,G5,Art Bible And Original Roster Approval,tasks/phase_05/T038_ART_BIBLE_AND_ORIGINAL_ROSTER_APPROVAL.md,T037,PASS,"User picks art direction, two distinct looks, names optional."
 T039,05,G5,Fighter A Turnaround,tasks/phase_05/T039_FIGHTER_A_TURNAROUND.md,T038,PASS,Approve or request revisions to FighterA images.
 T040,05,G5,Fighter B Turnaround,tasks/phase_05/T040_FIGHTER_B_TURNAROUND.md,T039,PASS,Approve or revise FighterB concept.
-T041,05,G5,First Production 3D Mesh,tasks/phase_05/T041_FIRST_PRODUCTION_3D_MESH.md,T040,PARTIAL,Inspect full-body mesh in Unreal from three views.
-T042,05,G5,Second Production 3D Mesh,tasks/phase_05/T042_SECOND_PRODUCTION_3D_MESH.md,T041,NOT_STARTED,Inspect two fighters side by side in neutral pose.
+T041,05,G5,First Production 3D Mesh,tasks/phase_05/T041_FIRST_PRODUCTION_3D_MESH.md,T040,PASS,Inspect full-body mesh in Unreal from three views.
+T042,05,G5,Second Production 3D Mesh,tasks/phase_05/T042_SECOND_PRODUCTION_3D_MESH.md,T041,PARTIAL,Inspect two fighters side by side in neutral pose.
 T043,05,G5,Skeleton Rig And Retarget,tasks/phase_05/T043_SKELETON_RIG_AND_RETARGET.md,T042,NOT_STARTED,Check shoulders/hips/knees in animated preview.
 T044,05,G5,Shared Normal Animation Set,tasks/phase_05/T044_SHARED_NORMAL_ANIMATION_SET.md,T043,NOT_STARTED,Watch four normals per fighter in stage context.
 T045,05,G5,Special Animations And G5 Visual Qa,tasks/phase_05/T045_SPECIAL_ANIMATIONS_AND_G5_VISUAL_QA.md,T044,NOT_STARTED,Approve G5 art/animation quality before polish.

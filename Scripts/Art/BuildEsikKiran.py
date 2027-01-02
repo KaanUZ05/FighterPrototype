@@ -622,6 +622,12 @@ def main():
     body = load_body(model, library, mats["skin"], mats["face"], mats["charcoal"])
     clothes(model, mats)
     face_geometry(model, body, mats)
+    publish(model, body, library, REFERENCE, OUTPUT / MODEL, QA, "SM_EsikKiran_R01", render="--render" in args)
+
+
+def publish(model, body, library, reference, output_stem, qa_directory, mesh_name, *, render):
+    output_stem.parent.mkdir(parents=True, exist_ok=True)
+    qa_directory.mkdir(parents=True, exist_ok=True)
     # Author and review with +X forward, Z up and floor at zero.
     from mathutils import Matrix
     rotation = Matrix.Rotation(math.pi / 2, 4, 'Z')
@@ -632,6 +638,8 @@ def main():
     bpy.context.view_layer.update()
     uv_checks = {ob.name: clean_uvs(ob.data) for ob in model.parts}
     assert all(remaining == 0 for fixed, remaining in uv_checks.values()), uv_checks
+    zero_area = {ob.name: sum(tri.area <= 1.0e-12 for tri in ob.data.loop_triangles) for ob in model.parts}
+    assert not any(zero_area.values()), {name: count for name, count in zero_area.items() if count}
     points = [v.co for ob in model.parts for v in ob.data.vertices]
     low = [min(p[i] for p in points) for i in range(3)]
     high = [max(p[i] for p in points) for i in range(3)]
@@ -649,13 +657,13 @@ def main():
                 area.spaces.active.shading.color_type = 'MATERIAL'
     activate(body)
     bpy.context.preferences.filepaths.save_version = 0
-    bpy.ops.wm.save_as_mainfile(filepath=str(OUTPUT / f"{MODEL}.blend"))
-    if "--render" in args:
+    bpy.ops.wm.save_as_mainfile(filepath=str(output_stem.with_suffix(".blend")))
+    if render:
         scene = bpy.context.scene
         for name, location in (("Front", (4, 0, .91)), ("Side", (0, 4, .91)), ("Rear", (-4, 0, .91))):
             cam.location = location
             cam.rotation_euler = (Vector((0, 0, .91)) - cam.location).to_track_quat('-Z', 'Y').to_euler()
-            scene.render.filepath = str(QA / f"Blender-{name}.png")
+            scene.render.filepath = str(qa_directory / f"Blender-{name}.png")
             bpy.ops.render.render(write_still=True)
     bpy.ops.object.select_all(action="DESELECT")
     exports = []
@@ -668,7 +676,7 @@ def main():
     bpy.context.view_layer.objects.active = exports[0]
     bpy.ops.object.join()
     combined = bpy.context.object
-    combined.name = "SM_EsikKiran_R01"
+    combined.name = mesh_name
     bm = bmesh.new()
     bm.from_mesh(combined.data)
     bmesh.ops.triangulate(bm, faces=list(bm.faces), quad_method="FIXED", ngon_method="EAR_CLIP")
@@ -677,14 +685,16 @@ def main():
     combined.data.update()
     export_uv_repaired, export_uv_remaining = clean_uvs(combined.data)
     assert export_uv_remaining == 0
-    bpy.ops.export_scene.gltf(filepath=str(OUTPUT / f"{MODEL}.glb"), export_format="GLB",
+    bpy.ops.export_scene.gltf(filepath=str(output_stem.with_suffix(".glb")), export_format="GLB",
         use_selection=True, export_yup=True, export_normals=True, export_texcoords=True, export_tangents=True,
         export_materials="EXPORT")
     combined.data.calc_loop_triangles()
     qa = {
         "blender": bpy.app.version_string, "source": library.name,
         "base_sha256": hashlib.sha256(library.read_bytes()).hexdigest(),
-        "reference": REFERENCE.relative_to(ROOT).as_posix(), "editable_parts": len(model.parts),
+        "reference": reference.relative_to(ROOT).as_posix(), "editable_parts": len(model.parts),
+        "body_quad_faces": sum(len(poly.vertices) == 4 for poly in body.data.polygons),
+        "body_total_faces": len(body.data.polygons), "zero_area_triangles": sum(zero_area.values()),
         "vertices": len(combined.data.vertices), "triangles": len(combined.data.loop_triangles),
         "size_m": [round(b - a, 5) for a, b in zip(low, high)], "floor_m": round(low[2], 6),
         "materials": [m.name for m in combined.data.materials], "uv_layers": list(combined.data.uv_layers.keys()),
@@ -692,7 +702,7 @@ def main():
         "degenerate_uv_faces": sum(remaining for fixed, remaining in uv_checks.values()),
         "armatures": len([ob for ob in bpy.context.scene.objects if ob.type == "ARMATURE"]),
     }
-    (QA / "Blender-mesh.json").write_text(json.dumps(qa, indent=2) + "\n", encoding="utf-8")
+    (qa_directory / "Blender-mesh.json").write_text(json.dumps(qa, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(qa))
 
 
